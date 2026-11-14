@@ -289,6 +289,20 @@ export const loudGames: GameData[] = [
         event: "FFCM 2026",
         note: "A LOUD conquistou o título do Free Fire Clash Masters 2026, sendo campeã invicta, sem perder uma partida.",
       },
+
+      {
+        date: "18/07/2026",
+        place: "3º",
+        event: "Esports World Cup 2026",
+        note: "A LOUD terminou em 3º lugar na Esports World Cup 2026, mantendo-se entre os protagonistas do cenário internacional.",
+      },
+
+      {
+        date: "11/10/2026",
+        place: "2º",
+        event: "FFWS Brazil 2026 Split 2",
+        note: "A LOUD terminou em 2º lugar na FFWS Brazil 2026 Split 2, mantendo-se entre os protagonistas do cenário nacional.",
+      },
     ],
   },
   {
@@ -429,7 +443,7 @@ export const loudGames: GameData[] = [
     description:
       "A divisão mais internacionalmente vitoriosa da LOUD e um dos capítulos mais importantes da história do esporte eletrônico brasileiro.",
     status: "Ativa — segue no circuito VCT Americas, mesmo após grande reformulação em 2025 e 2026.",
-    currentRoster: ["Davih", "lukxo", "Tkzin", "-", "erde"],
+    currentRoster: ["Davih", "-", "Tkzin", "-", "-"],
     staff: ["Romanilly (head coach)", "Bati (assistant coach)", "Wenty (manager)"],
     achievements: [
       "Campeã do VCT Brazil Stage 1 2022.",
