@@ -298,7 +298,7 @@ export const loudGames: GameData[] = [
       "A divisão de LoL transformou a LOUD em referência de franquia no Brasil, com uma sequência histórica de títulos no CBLOL.",
     status: "Ativa — disputa o ecossistema regional sul-americano em meio à transição do CBLOL para o modelo LTA.",
     currentRoster: ["Xyno", "Sinatra", "Kaze", "Rabelo", "uZent"],
-    staff: ["Raise (head coach)", "Sephis (assistant/strategic staff)"],
+    staff: ["- (head coach)", "Sephis (assistant/strategic staff)"],
     achievements: [
       "Campeã do CBLOL 2022 Split 2.",
       "Campeã do CBLOL 2023 Split 1.",
@@ -312,8 +312,8 @@ export const loudGames: GameData[] = [
       "24/04/2026: uZent assumiu o suporte após a saída de RedBert.",
       "16/06/2026: Sinatra, o mais novo jogador da LOUD, se junta a equipe para seguir no lugar de Youngjae para o 2º split do CBLOL.",
       "01/07/2026: saídas confirmadas de Envy (mid) e Bull (ADC) da equipe.",
-      "10/07/2026: Chegada de Kaze, o novo mid laner da LOUD, para substituir Envy e Rabelo para o lugar do Bull."
-
+      "10/07/2026: Chegada de Kaze, o novo mid laner da LOUD, para substituir Envy e Rabelo para o lugar do Bull.",
+      "05/11/2026: A LOUD oficializa a saída do head coach Raise, após uma campanha instável no CBLOL 2026 Split 2, encerrando o ciclo do treinador na organização.",
     ],
     marketWatch:
       "Até junho de 2026, o que existe em fonte pública é basicamente janela já concluída: a LOUD já oficializou as últimas entradas e não apareceu rumor sólido extra que mereça ser tratado como provável reforço.",
@@ -415,6 +415,12 @@ export const loudGames: GameData[] = [
         event: "CBLOL 2026 Split 1",
         note: "Campanha instável após a nova reformulação do elenco.",
       },
+      {
+        date: "03/10/2026",
+        place: "3º",
+        event: "CBLOL 2026 Split 2",
+        note: "A equipe da LOUD terminou em 3º lugar no CBLOL 2026 Split 2 após uma campanha de altos e baixos.",
+      },
     ],
   },
   {
@@ -423,7 +429,7 @@ export const loudGames: GameData[] = [
     description:
       "A divisão mais internacionalmente vitoriosa da LOUD e um dos capítulos mais importantes da história do esporte eletrônico brasileiro.",
     status: "Ativa — segue no circuito VCT Americas, mesmo após grande reformulação em 2025 e 2026.",
-    currentRoster: ["Davih", "lukxo", "Tkzin", "Darker", "erde"],
+    currentRoster: ["Davih", "lukxo", "Tkzin", "-", "erde"],
     staff: ["Romanilly (head coach)", "Bati (assistant coach)", "Wenty (manager)"],
     achievements: [
       "Campeã do VCT Brazil Stage 1 2022.",
@@ -443,6 +449,7 @@ export const loudGames: GameData[] = [
       "04/05/2026: pANcada encerrou o ciclo mais recente com a organização.",
       "15/07/2026: Virtyy encerra ciclo no time e Tkzin entra por empréstimo no lugar como o novo duelista da equipe.",
       "16/07/2026: Davih é oficializado como novo Iniciador da LOUD, substituindo Cauanzin no roster principal.",
+      "13/11/2026: A LOUD oficializa a saída de Darker após uma grande campanha no Champions Shanghai 2026, encerrando o ciclo do jogador na organização.",
     ],
     marketWatch:
       "É a modalidade com mercado mais sensível da LOUD neste momento. Há sinais de janela ainda viva após a saída de pANcada, mas, até junho de 2026, a apuração pública não encontrou um novo nome fortemente confirmado além das entradas já oficializadas de Darker e erde. Este site não trata especulação fraca como fato.",
