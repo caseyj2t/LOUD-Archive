@@ -20,7 +20,7 @@ export type GameData = {
 };
 
 export const siteMeta = {
-  updatedAt: "Outubro de 2026",
+  updatedAt: "Novembro de 2026",
   headline: "LOUD — a maior potência de e-sports e gaming lifestyle da América Latina",
   summary:
     "Dossiê visual e interativo com história, conquistas, elencos ativos, redes oficiais, marcos institucionais e panorama competitivo da LOUD em Free Fire, League of Legends, VALORANT, Brawl Stars, Rainbow Six e Fortnite.",
