@@ -759,7 +759,7 @@ export const loudGames: GameData[] = [
     description:
       "Uma modalidade em ciclos: a LOUD entrou em 2020, saiu em 2022 e voltou em 2024 mirando a Esports World Cup e o alto nível competitivo brasileiro.",
     status: "Ativa — retomada oficial em 2024, com foco em atletas de ponta do cenário brasileiro.",
-    currentRoster: ["Diguera", "mack"],
+    currentRoster: ["Diguera", "-"],
     staff: ["-"],
     achievements: [
       "Campeã do Twitch Rivals LATAM Showdown 2021.",
@@ -774,6 +774,7 @@ export const loudGames: GameData[] = [
       "13/06/2024: retorno oficial da LOUD ao Fortnite para a EWC.",
       "10/02/2025: saídas de Night e Gabzera.",
       "30/04/2026: mack entrou para a line atual.",
+      "16/11/2026: A LOUD se despede de Mack, que deixa a organização após uma campanha de sucesso no FNCS Major 2 de 2026.",
     ],
     marketWatch:
       "A LOUD voltou a trabalhar com um núcleo menor. Na apuração pública não apareceram rumores fortes de terceira peça permanente para o projeto além do Diguera e do mack como faces mais visíveis do momento.",
