@@ -103,6 +103,43 @@ function SectionTitle({
   );
 }
 
+function LanguageSwitcher({
+  language,
+  onChange,
+  id,
+  className = "",
+}: {
+  language: Language;
+  onChange: (language: Language) => void;
+  id: string;
+  className?: string;
+}) {
+  const t = (text: string) => translate(text, language);
+
+  return (
+    <div
+      className={`relative inline-flex h-10 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 transition hover:border-[#A3FF12]/40 focus-within:border-[#A3FF12]/60 focus-within:ring-2 focus-within:ring-[#A3FF12]/20 ${className}`}
+    >
+      <Globe className="h-4 w-4 shrink-0 text-[#A3FF12]" aria-hidden="true" />
+      <label className="sr-only" htmlFor={id}>{t("Idioma")}</label>
+      <select
+        id={id}
+        value={language}
+        onChange={(event) => {
+          const value = event.currentTarget.value;
+          if (value === "pt" || value === "en" || value === "es") onChange(value);
+        }}
+        className="h-full min-w-0 flex-1 cursor-pointer appearance-none bg-transparent py-2 pr-5 text-xs font-black uppercase tracking-[0.12em] text-white outline-none"
+      >
+        <option className="bg-zinc-950 text-white" value="pt">Português</option>
+        <option className="bg-zinc-950 text-white" value="en">English</option>
+        <option className="bg-zinc-950 text-white" value="es">Español</option>
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-3 h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
+    </div>
+  );
+}
+
 export default function App() {
   const [language, setLanguage] = useState<Language>(getInitialLanguage);
   const t = (text: string) => translate(text, language);
@@ -226,17 +263,11 @@ export default function App() {
           </nav>
 
           <div className="hidden items-center gap-3 lg:flex">
-            <label className="sr-only" htmlFor="language-select">{t("Idioma")}</label>
-            <select
+            <LanguageSwitcher
               id="language-select"
-              value={language}
-              onChange={(event) => setLanguage(event.target.value as Language)}
-              className="rounded-full border border-white/10 bg-zinc-950 px-3 py-2 text-sm font-bold text-white"
-            >
-              <option value="pt">Português</option>
-              <option value="en">English</option>
-              <option value="es">Español</option>
-            </select>
+              language={language}
+              onChange={setLanguage}
+            />
             <a
               href="#arquivo-competitivo"
               className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-bold text-white transition hover:border-[#A3FF12]/60 hover:text-[#A3FF12]"
@@ -277,17 +308,12 @@ export default function App() {
                   {t(item.label)}
                 </a>
               ))}
-              <label className="sr-only" htmlFor="mobile-language-select">{t("Idioma")}</label>
-              <select
+              <LanguageSwitcher
                 id="mobile-language-select"
-                value={language}
-                onChange={(event) => setLanguage(event.target.value as Language)}
-                className="mt-2 rounded-full border border-white/10 bg-zinc-950 px-4 py-3 text-sm font-bold text-white"
-              >
-                <option value="pt">Português</option>
-                <option value="en">English</option>
-                <option value="es">Español</option>
-              </select>
+                language={language}
+                onChange={setLanguage}
+                className="mt-2 w-full"
+              />
               <a
                 href="#redes-fontes"
                 onClick={() => setMobileMenuOpen(false)}
