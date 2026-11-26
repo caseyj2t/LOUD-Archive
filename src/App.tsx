@@ -240,7 +240,7 @@ export default function App() {
 
       <header className="sticky top-0 z-50 border-b border-white/10 bg-zinc-950/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <a href="#hero" className="group inline-flex items-center gap-3">
+          <a href="#hero" className="group inline-flex shrink-0 items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#A3FF12]/35 bg-[#A3FF12]/10">
               <Trophy className="h-5 w-5 text-[#A3FF12]" aria-hidden="true" />
             </div>
@@ -250,19 +250,19 @@ export default function App() {
             </div>
           </a>
 
-          <nav className="hidden items-center gap-6 lg:flex" aria-label={t("Navegação principal")}>
+          <nav className="hidden shrink-0 items-center gap-4 2xl:flex" aria-label={t("Navegação principal")}>
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="text-sm font-semibold text-zinc-300 transition hover:text-[#A3FF12]"
+                className="whitespace-nowrap text-sm font-semibold text-zinc-300 transition hover:text-[#A3FF12]"
               >
                 {t(item.label)}
               </a>
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden shrink-0 items-center gap-3 2xl:flex">
             <LanguageSwitcher
               id="language-select"
               language={language}
@@ -270,13 +270,13 @@ export default function App() {
             />
             <a
               href="#arquivo-competitivo"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-bold text-white transition hover:border-[#A3FF12]/60 hover:text-[#A3FF12]"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/10 px-4 py-2 text-sm font-bold text-white transition hover:border-[#A3FF12]/60 hover:text-[#A3FF12]"
             >
               {t("Ver resultados")}
             </a>
             <a
               href="#redes-fontes"
-              className="inline-flex items-center gap-2 rounded-full bg-[#A3FF12] px-5 py-2 text-sm font-black text-zinc-950 shadow-[0_0_0_1px_rgba(163,255,18,0.2)] transition hover:brightness-110"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#A3FF12] px-5 py-2 text-sm font-black text-zinc-950 shadow-[0_0_0_1px_rgba(163,255,18,0.2)] transition hover:brightness-110"
             >
               {t("Redes oficiais")}
               <MoveRight className="h-4 w-4" aria-hidden="true" />
@@ -286,7 +286,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((value) => !value)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 text-white transition hover:border-[#A3FF12]/50 hover:text-[#A3FF12] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 text-white transition hover:border-[#A3FF12]/50 hover:text-[#A3FF12] 2xl:hidden"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileMenuOpen ? t("Fechar menu") : t("Abrir menu")}
@@ -296,7 +296,7 @@ export default function App() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="border-t border-white/10 bg-zinc-950 lg:hidden">
+          <div className="border-t border-white/10 bg-zinc-950 2xl:hidden">
             <nav id="mobile-navigation" className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 sm:px-6" aria-label={t("Menu móvel")}>
               {navItems.map((item) => (
                 <a

@@ -43,8 +43,8 @@ export const players: Player[] = [
     signaturePalette: palette(0),
   },
   {
-    id: "ff-guaxa7",
-    nickname: "GUAXA7",
+    id: "ff-guaxa",
+    nickname: "GUAXA",
     realName: "Lucas Lores",
     nationality: "Brasil",
     flag: "BR",
