@@ -1,0 +1,623 @@
+export type Language = "pt" | "en" | "es";
+
+const translations: Record<string, Partial<Record<Language, string>>> = {
+  "Casa dos Campeões": { en: "Home of Champions", es: "Casa de los Campeones" },
+  "Visão geral": { en: "Overview", es: "Resumen" },
+  "Linha do tempo": { en: "Timeline", es: "Línea de tiempo" },
+  Modalidades: { en: "Games", es: "Disciplinas" },
+  "Arquivo competitivo": { en: "Competitive archive", es: "Archivo competitivo" },
+  "Redes & fontes": { en: "Social & sources", es: "Redes y fuentes" },
+  "Ver resultados": { en: "View results", es: "Ver resultados" },
+  "Redes oficiais": { en: "Official channels", es: "Canales oficiales" },
+  "Fechar menu": { en: "Close menu", es: "Cerrar menú" },
+  "Abrir menu": { en: "Open menu", es: "Abrir menú" },
+  "Navegação principal": { en: "Main navigation", es: "Navegación principal" },
+  "Menu móvel": { en: "Mobile menu", es: "Menú móvil" },
+  "Pular para o conteúdo": { en: "Skip to content", es: "Saltar al contenido" },
+  "Dossiê verificado": { en: "Verified profile", es: "Perfil verificado" },
+  "Maior organização de e-sports da América Latina": { en: "Latin America's largest esports organization", es: "La organización de esports más grande de Latinoamérica" },
+  "História, títulos, elencos e legado": { en: "History, titles, rosters & legacy", es: "Historia, títulos, equipos y legado" },
+  "Ver conquistas por modalidade": { en: "Explore achievements by game", es: "Ver logros por disciplina" },
+  "Entender a organização": { en: "Learn about the organization", es: "Conoce la organización" },
+  "Resumo rápido": { en: "Quick overview", es: "Resumen rápido" },
+  "O que faz a LOUD ser gigante": { en: "What makes LOUD a giant", es: "Qué hace grande a LOUD" },
+  Fundadores: { en: "Founders", es: "Fundadores" },
+  "Sedes e operação": { en: "Headquarters & operations", es: "Sedes y operaciones" },
+  Marca: { en: "Brand", es: "Marca" },
+  "Fundação": { en: "Founded", es: "Fundación" },
+  "Alcance digital": { en: "Digital reach", es: "Alcance digital" },
+  "Marco histórico": { en: "Historic milestone", es: "Hito histórico" },
+  "Título global": { en: "Global title", es: "Título mundial" },
+  "O fenômeno LOUD em contexto": { en: "The LOUD phenomenon in context", es: "El fenómeno LOUD en contexto" },
+  "Segurança do usuário": { en: "User safety", es: "Seguridad del usuario" },
+  "Boas práticas aplicadas": { en: "Best practices in place", es: "Buenas prácticas aplicadas" },
+  "Modalidade": { en: "Game", es: "Disciplina" },
+  Ativa: { en: "Active", es: "Activa" },
+  "Elenco atual": { en: "Current roster", es: "Equipo actual" },
+  "Principais feitos": { en: "Key achievements", es: "Logros principales" },
+  "Explorar modalidade": { en: "Explore game", es: "Explorar disciplina" },
+  "Players Hub": { en: "Players Hub", es: "Players Hub" },
+  "Cada card abaixo abre a ficha completa do atleta, com função, nacionalidade, data de entrada e destaque de carreira. Filtre por modalidade ou categoria (jogadores, coaches e staff) para visualizar a estrutura competitiva atual da organização.": {
+    en: "Open a player card to see their role, nationality, join date and career highlight. Filter by game or category (players, coaches and staff) to explore the organization's current competitive structure.",
+    es: "Abre una tarjeta para ver el rol, la nacionalidad, la fecha de incorporación y un hito de carrera. Filtra por disciplina o categoría (jugadores, entrenadores y staff) para explorar la estructura competitiva actual.",
+  },
+  "Filtrar por modalidade": { en: "Filter by game", es: "Filtrar por disciplina" },
+  "Filtrar por papel": { en: "Filter by role", es: "Filtrar por rol" },
+  "Função": { en: "Role", es: "Rol" },
+  "Nacionalidade": { en: "Nationality", es: "Nacionalidad" },
+  "Na LOUD desde": { en: "With LOUD since", es: "En LOUD desde" },
+  "Destaque na trajetória": { en: "Career highlight", es: "Hito de carrera" },
+  "Nenhum integrante encontrado para o filtro selecionado.": { en: "No team members match the selected filters.", es: "No se encontraron integrantes con los filtros seleccionados." },
+  Roster: { en: "Roster", es: "Equipo" },
+  integrante: { en: "member", es: "integrante" },
+  integrantes: { en: "members", es: "integrantes" },
+  "Conheça quem veste a camisa da LOUD": { en: "Meet the people who represent LOUD", es: "Conoce a quienes representan a LOUD" },
+  "Fechar perfil do jogador": { en: "Close player profile", es: "Cerrar perfil del jugador" },
+  "Desde": { en: "Since", es: "Desde" },
+  "Selecione uma modalidade para ver descrição, status, elenco, staff, radar de mercado e uma tabela de resultados públicos verificados. Para histórico ainda mais extenso, o card também aponta para a base externa da modalidade.": {
+    en: "Choose a game to see its description, status, roster, staff, transfer outlook and verified public results. The card also links to the game's external results archive.",
+    es: "Elige una disciplina para consultar su descripción, estado, equipo, staff, mercado y resultados públicos verificados. La tarjeta también enlaza al archivo externo de resultados.",
+  },
+  "Escolha a modalidade": { en: "Choose a game", es: "Elige una disciplina" },
+  "nomes em destaque": { en: "featured names", es: "nombres destacados" },
+  "Abrir base completa": { en: "Open full archive", es: "Abrir archivo completo" },
+  "Elenco e staff": { en: "Roster & staff", es: "Equipo y staff" },
+  "Comissão / apoio": { en: "Coaching / support staff", es: "Cuerpo técnico / apoyo" },
+  "Conquistas e radar": { en: "Achievements & outlook", es: "Logros y mercado" },
+  "Possíveis novos players / mercado": { en: "Potential signings / transfer market", es: "Posibles fichajes / mercado" },
+  "Últimas movimentações oficiais": { en: "Latest official roster moves", es: "Últimos movimientos oficiales" },
+  "Resultados públicos verificados": { en: "Verified public results", es: "Resultados públicos verificados" },
+  "Arquivo resumido de": { en: "Results archive:", es: "Archivo resumido de" },
+  Data: { en: "Date", es: "Fecha" },
+  Colocação: { en: "Placement", es: "Puesto" },
+  Evento: { en: "Event", es: "Evento" },
+  "Leitura rápida": { en: "Overview", es: "Resumen" },
+  "Nenhum resultado dessa modalidade foi encontrado para o filtro de ano selecionado.": {
+    en: "No results for this game were found for the selected year.",
+    es: "No se encontraron resultados de esta disciplina para el año seleccionado.",
+  },
+  "Presença digital": { en: "Digital presence", es: "Presencia digital" },
+  "Redes e canais relevantes": { en: "Relevant social accounts & channels", es: "Redes y canales relevantes" },
+  "Transparência editorial": { en: "Editorial transparency", es: "Transparencia editorial" },
+  "Fontes consultadas": { en: "Sources", es: "Fuentes consultadas" },
+  Oficial: { en: "Official", es: "Oficial" },
+  "Creator associado": { en: "Associated creator", es: "Creador asociado" },
+  "Voltar ao topo": { en: "Back to top", es: "Volver arriba" },
+  Privacidade: { en: "Privacy", es: "Privacidad" },
+  "Termos de serviço": { en: "Terms of service", es: "Términos del servicio" },
+  "Preferências de privacidade": { en: "Privacy preferences", es: "Preferencias de privacidad" },
+  "Acessar LOUD oficial": { en: "Visit LOUD official site", es: "Visitar sitio oficial de LOUD" },
+  "Desenvolvido por:": { en: "Developed by:", es: "Desarrollado por:" },
+  "Privacidade e medição opcional": { en: "Privacy & optional analytics", es: "Privacidad y medición opcional" },
+  "Este site usa armazenamento local apenas para lembrar sua escolha. Não há Google Analytics ou cookies publicitários configurados. A medição de desempenho da Vercel só é ativada com sua autorização.": {
+    en: "This site uses local storage only to remember your choice. Google Analytics and advertising cookies are not configured. Vercel performance analytics is enabled only with your permission.",
+    es: "Este sitio solo usa almacenamiento local para recordar tu elección. No hay Google Analytics ni cookies publicitarias. Las métricas de rendimiento de Vercel solo se activan con tu autorización.",
+  },
+  "Necessário:": { en: "Essential:", es: "Necesario:" },
+  "salvar sua preferência de consentimento; sempre ativo.": { en: "save your consent preference; always active.", es: "guardar tu preferencia de consentimiento; siempre activo." },
+  "Medição de desempenho (opcional):": { en: "Performance analytics (optional):", es: "Medición de rendimiento (opcional):" },
+  " permite Vercel Speed Insights para métricas agregadas de desempenho. Nenhuma medição é carregada antes da autorização.": {
+    en: " enables Vercel Speed Insights for aggregated performance metrics. Analytics are not loaded before consent.",
+    es: " permite usar Vercel Speed Insights para métricas agregadas. No se carga ninguna medición antes del consentimiento.",
+  },
+  "Salvar preferências": { en: "Save preferences", es: "Guardar preferencias" },
+  "Apenas necessários": { en: "Essential only", es: "Solo necesarias" },
+  "Aceitar medição": { en: "Allow analytics", es: "Aceptar medición" },
+  "Saiba mais na Política de Privacidade": { en: "Learn more in the Privacy Policy", es: "Más información en la Política de privacidad" },
+  "Política de Privacidade": { en: "Privacy Policy", es: "Política de privacidad" },
+  "Termos de Serviço": { en: "Terms of Service", es: "Términos del servicio" },
+  "Privacidade · Atualizada em outubro de 2026": { en: "Privacy · Updated October 2026", es: "Privacidad · Actualizada en octubre de 2026" },
+  "Termos de Serviço · Atualizados em outubro de 2026": { en: "Terms of Service · Updated October 2026", es: "Términos del servicio · Actualizados en octubre de 2026" },
+  "Dados, finalidades e bases legais": { en: "Data, purposes and legal basis", es: "Datos, finalidades y bases legales" },
+  "Consentimento para medição opcional": { en: "Consent for optional analytics", es: "Consentimiento para medición opcional" },
+  "Compartilhamento, links e transferências": { en: "Sharing, links and transfers", es: "Compartición, enlaces y transferencias" },
+  "Seus direitos e contato": { en: "Your rights and contact", es: "Tus derechos y contacto" },
+  "Uso do conteúdo e fontes": { en: "Use of content and sources", es: "Uso del contenido y las fuentes" },
+  "Disponibilidade e responsabilidade": { en: "Availability and liability", es: "Disponibilidad y responsabilidad" },
+  "Alterações e legislação": { en: "Changes and applicable law", es: "Cambios y legislación" },
+  "Conteúdo consolidado com base em fontes públicas verificáveis até ": { en: "Content compiled from verifiable public sources through ", es: "Contenido basado en fuentes públicas verificables hasta " },
+  "Este site evita transformar especulação em fato e usa apenas links externos destacados e protegidos.": { en: "This site does not present speculation as fact and uses clearly identified, protected external links.", es: "Este sitio no presenta especulaciones como hechos y solo utiliza enlaces externos identificados y protegidos." },
+  "Não foi possível ler sua preferência neste navegador. Nenhuma medição opcional será ativada.": {
+    en: "Your preference could not be read in this browser. Optional analytics will remain disabled.",
+    es: "No se pudo leer tu preferencia en este navegador. La medición opcional permanecerá desactivada.",
+  },
+  "Não foi possível salvar sua preferência. As medições opcionais permanecerão desativadas.": {
+    en: "Your preference could not be saved. Optional analytics will remain disabled.",
+    es: "No se pudo guardar tu preferencia. La medición opcional permanecerá desactivada.",
+  },
+  Idioma: { en: "Language", es: "Idioma" },
+  "Da org de conteúdo à casa dos campeões": { en: "From content creator org to home of champions", es: "De organización de contenido a casa de campeones" },
+  "A cronologia abaixo resume os momentos mais importantes da LOUD desde a fundação até a fase atual. O objetivo é mostrar evolução de marca, títulos, novas modalidades e movimentos institucionais que ajudaram a construir o que a LOUD representa hoje.": {
+    en: "This timeline highlights LOUD's most important moments, from its founding to the present. It traces the brand's growth, titles, new games and organizational moves that shaped what LOUD represents today.",
+    es: "Esta cronología resume los momentos más importantes de LOUD, desde su fundación hasta hoy. Muestra la evolución de la marca, los títulos, las nuevas disciplinas y los movimientos institucionales que construyeron lo que LOUD representa.",
+  },
+  "Onde a LOUD compete hoje": { en: "Where LOUD competes today", es: "Dónde compite LOUD hoy" },
+  "As modalidades abaixo reúnem elenco atual, staff, conquistas verificadas, últimas movimentações de mercado e contexto competitivo. O bloco em destaque abaixo funciona como um explorador interativo para acompanhar cada frente da org.": {
+    en: "These games feature current rosters, staff, verified achievements, recent transfer moves and competitive context. Use the interactive explorer to follow each part of the organization.",
+    es: "Estas disciplinas reúnen equipos actuales, staff, logros verificados, últimos movimientos del mercado y contexto competitivo. Usa el explorador interactivo para seguir cada área de la organización.",
+  },
+  "Explorador interativo da história da LOUD": { en: "Explore LOUD's competitive history", es: "Explora la historia competitiva de LOUD" },
+  "Canais oficiais, creators associados e base de pesquisa": { en: "Official channels, associated creators & research sources", es: "Canales oficiales, creadores asociados y fuentes" },
+  "As redes abaixo ajudam o usuário a chegar às páginas legítimas da marca. As fontes listadas são as bases públicas usadas para montar este arquivo. Quando o histórico completo de cada modalidade extrapola o espaço de uma landing page, os links diretos levam para o repositório consultado.": {
+    en: "These social links direct visitors to the brand's legitimate pages. The listed sources are the public references used to build this archive. Direct links provide fuller results histories when they exceed the scope of this page.",
+    es: "Estas redes llevan a las páginas oficiales de la marca. Las fuentes listadas son las referencias públicas utilizadas para crear este archivo. Los enlaces directos ofrecen historiales más completos cuando superan el alcance de esta página.",
+  },
+  "Avatar gerado de forma estilizada para preservar o uso correto de imagem dos atletas. Para fotos oficiais, consulte os canais oficiais da LOUD.": {
+    en: "This stylized avatar avoids unauthorized use of athlete photographs. For official photos, visit LOUD's official channels.",
+    es: "Este avatar estilizado evita el uso no autorizado de fotografías de los atletas. Para ver fotos oficiales, visita los canales oficiales de LOUD.",
+  },
+  "Todas modalidades": { en: "All games", es: "Todas las disciplinas" },
+  Todos: { en: "All", es: "Todos" },
+  Coaches: { en: "Coaches", es: "Entrenadores" },
+  Staff: { en: "Staff", es: "Staff" },
+  Brasil: { en: "Brazil", es: "Brasil" },
+  Espanha: { en: "Spain", es: "España" },
+  "Rusher": { en: "Entry fragger", es: "Fragger de entrada" },
+  Support: { en: "Support", es: "Apoyo" },
+  Coach: { en: "Coach", es: "Entrenador" },
+  "Assistant Coach": { en: "Assistant Coach", es: "Entrenador asistente" },
+  "Head Coach": { en: "Head Coach", es: "Entrenador principal" },
+  Suporte: { en: "Support", es: "Apoyo" },
+  Jogador: { en: "Player", es: "Jugador" },
+  "Creator Oficial": { en: "Official Creator", es: "Creador oficial" },
+  Capitão: { en: "Captain", es: "Capitán" },
+  "Pro Player": { en: "Pro Player", es: "Jugador profesional" },
+  "Top Laner": { en: "Top Laner", es: "Toplaner" },
+  Jungler: { en: "Jungler", es: "Jungla" },
+  "Mid Laner": { en: "Mid Laner", es: "Midlaner" },
+  "Bot Laner": { en: "Bot Laner", es: "Botlaner" },
+  Vice: { en: "Runner-up", es: "Subcampeón" },
+  Campeã: { en: "Champion", es: "Campeón" },
+  "campanha de estreia internacional": { en: "international debut campaign", es: "campaña de debut internacional" },
+  "Ativa — equipe joga sob a nomenclatura LOUD Snickers em 2026 por motivo de patrocínio.": {
+    en: "Active — the team competes as LOUD Snickers in 2026 due to sponsorship.",
+    es: "Activa — el equipo compite como LOUD Snickers en 2026 por motivos de patrocinio.",
+  },
+  "Ativa — disputa o ecossistema regional sul-americano em meio à transição do CBLOL para o modelo LTA.": {
+    en: "Active — competing in the South American regional ecosystem as CBLOL transitions to the LTA format.",
+    es: "Activa — compite en el ecosistema regional sudamericano durante la transición de CBLOL al formato LTA.",
+  },
+  "Ativa — segue no circuito VCT Americas, mesmo após grande reformulação em 2025 e 2026.": {
+    en: "Active — remains in the VCT Americas circuit after major roster changes in 2025 and 2026.",
+    es: "Activa — continúa en el circuito VCT Americas tras importantes cambios de equipo en 2025 y 2026.",
+  },
+  "Ativa — projeto estreou em 2025 e já colocou a LOUD entre os nomes fortes da América do Sul.": {
+    en: "Active — the project debuted in 2025 and has already made LOUD a leading name in South America.",
+    es: "Activa — el proyecto debutó en 2025 y ya posicionó a LOUD entre los equipos destacados de Sudamérica.",
+  },
+  "Ativa — projeto iniciado em 2025 e ainda buscando estabilização no cenário sul-americano.": {
+    en: "Active — launched in 2025 and still working to establish itself in South America.",
+    es: "Activa — comenzó en 2025 y todavía busca consolidarse en Sudamérica.",
+  },
+  "Ativa — retomada oficial em 2024, com foco em atletas de ponta do cenário brasileiro.": {
+    en: "Active — officially returned in 2024, focusing on top Brazilian talent.",
+    es: "Activa — regresó oficialmente en 2024, con foco en los mejores jugadores de Brasil.",
+  },
+  "O LOUD Archive é um arquivo independente, informativo e não oficial, sem afiliação ou endosso da LOUD. Esta política explica o tratamento de dados neste site à luz da Lei nº 13.709/2018 (LGPD).": {
+    en: "LOUD Archive is an independent, informational and unofficial archive, with no affiliation with or endorsement by LOUD. This policy explains how this site handles data under Brazil's Law No. 13,709/2018 (LGPD).",
+    es: "LOUD Archive es un archivo independiente, informativo y no oficial, sin afiliación ni respaldo de LOUD. Esta política explica el tratamiento de datos en este sitio conforme a la Ley brasileña n.º 13.709/2018 (LGPD).",
+  },
+  "O site não oferece cadastro, formulário ou compra e não solicita dados pessoais diretamente. O provedor de hospedagem pode tratar dados técnicos de conexão (como endereço IP, data/hora, navegador e registros de segurança) para entregar o site e prevenir abuso, conforme suas próprias obrigações e políticas. O LOUD Archive não controla os prazos de retenção desses registros do provedor.": {
+    en: "The site has no accounts, forms or purchases and does not directly request personal data. The hosting provider may process technical connection data (such as IP address, date/time, browser and security logs) to deliver the site and prevent abuse, under its own obligations and policies. LOUD Archive does not control the provider's retention periods.",
+    es: "El sitio no ofrece cuentas, formularios ni compras, y no solicita datos personales directamente. El proveedor de alojamiento puede procesar datos técnicos de conexión (como dirección IP, fecha y hora, navegador y registros de seguridad) para ofrecer el sitio y prevenir abusos, conforme a sus propias obligaciones y políticas. LOUD Archive no controla los plazos de conservación del proveedor.",
+  },
+  "Google Analytics, Google Tag Manager e cookies publicitários não estão configurados. A medição de desempenho Vercel Speed Insights permanece desativada até que você a autorize no painel de preferências. A escolha é opcional, pode ser recusada sem afetar o acesso e pode ser alterada a qualquer momento em “Preferências de privacidade”. O site usa armazenamento local do navegador para guardar essa escolha; não instala cookie próprio para essa finalidade.": {
+    en: "Google Analytics, Google Tag Manager and advertising cookies are not configured. Vercel Speed Insights remains disabled until you enable it in the preferences panel. This optional choice can be declined without affecting access and changed at any time under “Privacy preferences.” The site uses browser local storage to remember your choice and does not set a cookie for this purpose.",
+    es: "Google Analytics, Google Tag Manager y las cookies publicitarias no están configurados. Vercel Speed Insights permanece desactivado hasta que lo autorices en el panel de preferencias. Esta opción es voluntaria, puede rechazarse sin afectar el acceso y modificarse en cualquier momento en “Preferencias de privacidad”. El sitio utiliza el almacenamiento local del navegador para recordar tu elección y no instala cookies para este fin.",
+  },
+  "A hospedagem e, somente após autorização, a ferramenta de medição de desempenho podem receber dados técnicos necessários aos seus serviços. Links para redes sociais e outros sites são externos; ao acessá-los, aplicam-se os termos e políticas desses terceiros. Seus tratamentos e eventuais transferências internacionais são regidos por eles, não por este site.": {
+    en: "The hosting provider and, only after consent, the performance analytics tool may receive technical data necessary for their services. Social media and other website links are external; their terms and policies apply when you visit them. Their data processing and any international transfers are governed by those third parties, not this site.",
+    es: "El proveedor de alojamiento y, solo tras tu autorización, la herramienta de medición pueden recibir datos técnicos necesarios para sus servicios. Los enlaces a redes sociales y otros sitios son externos; al visitarlos se aplican los términos y políticas de terceros. Ellos rigen el tratamiento de datos y las posibles transferencias internacionales, no este sitio.",
+  },
+  "A LGPD prevê direitos como confirmação e acesso, correção, anonimização, bloqueio ou eliminação quando cabível, informação sobre compartilhamentos e revogação do consentimento. Para exercer esses direitos ou apresentar solicitação, use o canal de contato do controlador responsável pelo LOUD Archive. A identificação jurídica e um canal direto de privacidade não foram informados no projeto e devem ser publicados pelo responsável antes da divulgação do site.": {
+    en: "The LGPD provides rights including confirmation and access, correction, anonymization, blocking or deletion where applicable, information about data sharing, and withdrawal of consent. To exercise these rights or submit a request, use the contact channel of the controller responsible for LOUD Archive. The project's legal entity and direct privacy contact have not been provided and should be published by the responsible party before the site launches.",
+    es: "La LGPD reconoce derechos como confirmación y acceso, rectificación, anonimización, bloqueo o eliminación cuando corresponda, información sobre el intercambio de datos y revocación del consentimiento. Para ejercerlos o presentar una solicitud, utiliza el canal de contacto del responsable de LOUD Archive. El proyecto no ha informado la identificación jurídica ni un contacto directo de privacidad; el responsable debe publicarlos antes del lanzamiento.",
+  },
+  "O responsável deve revisar esta política, confirmar a configuração do provedor e informar um canal de atendimento antes da publicação. Esta página é informativa e não substitui orientação jurídica nem, por si só, certifica conformidade legal.": {
+    en: "The responsible party should review this policy, confirm the provider's configuration and publish a contact channel before launch. This page is informational, does not replace legal advice and does not by itself certify legal compliance.",
+    es: "El responsable debe revisar esta política, confirmar la configuración del proveedor e informar un canal de contacto antes de publicar el sitio. Esta página es informativa, no sustituye el asesoramiento jurídico ni certifica por sí sola el cumplimiento legal.",
+  },
+  "Ao acessar o LOUD Archive, você concorda com estes termos. O site é um projeto independente, sem vínculo oficial com a LOUD, e oferece conteúdo histórico e informativo sem garantia de atualização, completude ou disponibilidade contínua.": {
+    en: "By accessing LOUD Archive, you agree to these terms. The site is an independent project with no official affiliation with LOUD, providing historical and informational content without guarantees of updates, completeness or continuous availability.",
+    es: "Al acceder a LOUD Archive, aceptas estos términos. El sitio es un proyecto independiente, sin vínculo oficial con LOUD, que ofrece contenido histórico e informativo sin garantizar su actualización, integridad o disponibilidad continua.",
+  },
+  "Use o conteúdo de forma lícita e não prejudicial. Informações de terceiros são apresentadas com finalidade informativa e podem mudar; consulte as fontes oficiais vinculadas para confirmação. Marcas, nomes, imagens e materiais de terceiros pertencem a seus respectivos titulares. A inclusão de links externos não implica aprovação ou responsabilidade pelo conteúdo, segurança ou práticas de privacidade desses sites.": {
+    en: "Use the content lawfully and without causing harm. Third-party information is provided for informational purposes and may change; consult linked official sources for confirmation. Third-party trademarks, names, images and materials belong to their respective owners. External links do not imply endorsement or responsibility for those sites' content, security or privacy practices.",
+    es: "Utiliza el contenido de forma lícita y sin causar daño. La información de terceros es informativa y puede cambiar; consulta las fuentes oficiales enlazadas para confirmarla. Las marcas, nombres, imágenes y materiales de terceros pertenecen a sus titulares. Los enlaces externos no implican respaldo ni responsabilidad por el contenido, la seguridad o las prácticas de privacidad de esos sitios.",
+  },
+  "O serviço é fornecido “como está”. Na máxima extensão permitida pela legislação aplicável, o operador não garante acesso ininterrupto nem responde por indisponibilidade ou conteúdo de terceiros. Nada nestes termos limita direitos que não possam ser excluídos por lei.": {
+    en: "The service is provided “as is.” To the fullest extent permitted by applicable law, the operator does not guarantee uninterrupted access or accept responsibility for third-party content or unavailability. Nothing in these terms limits rights that cannot be excluded by law.",
+    es: "El servicio se ofrece “tal cual”. En la máxima medida permitida por la legislación aplicable, el operador no garantiza el acceso ininterrumpido ni responde por la disponibilidad o el contenido de terceros. Estos términos no limitan los derechos que la ley no permita excluir.",
+  },
+  "Estes termos podem ser atualizados; a data de revisão será indicada nesta página. Aplica-se a legislação brasileira, respeitadas as normas de proteção obrigatória ao consumidor e demais direitos aplicáveis. Para questões sobre o site, procure o canal de contato do operador, que deve ser informado nesta página antes da publicação.": {
+    en: "These terms may be updated; the revision date will appear on this page. Brazilian law applies, subject to mandatory consumer protections and other applicable rights. For questions about the site, contact the operator through the channel that must be published here before launch.",
+    es: "Estos términos pueden actualizarse; la fecha de revisión se indicará en esta página. Se aplica la legislación brasileña, respetando las normas obligatorias de protección al consumidor y demás derechos aplicables. Para consultas, contacta al operador mediante el canal que debe publicarse aquí antes del lanzamiento.",
+  },
+  "Novembro de 2026": { en: "November 2026", es: "Noviembre de 2026" },
+  "Dossiê visual e interativo com história, conquistas, elencos ativos, redes oficiais, marcos institucionais e panorama competitivo da LOUD em Free Fire, League of Legends, VALORANT, Brawl Stars, Rainbow Six e Fortnite.": {
+    en: "An interactive visual archive of LOUD's history, achievements, active rosters, official channels, milestones and competitive presence in Free Fire, League of Legends, VALORANT, Brawl Stars, Rainbow Six and Fortnite.",
+    es: "Un archivo visual e interactivo de la historia, los logros, equipos activos, canales oficiales, hitos y panorama competitivo de LOUD en Free Fire, League of Legends, VALORANT, Brawl Stars, Rainbow Six y Fortnite.",
+  },
+  "Criada por PlayHard, Jean Ortega e Matthew Ho em São Paulo.": { en: "Founded in São Paulo by PlayHard, Jean Ortega and Matthew Ho.", es: "Fundada en São Paulo por PlayHard, Jean Ortega y Matthew Ho." },
+  "A LOUD ultrapassou a marca de 50 milhões de seguidores nas plataformas da marca, segundo registros públicos consultados.": {
+    en: "LOUD surpassed 50 million followers across its platforms, according to public records reviewed.",
+    es: "LOUD superó los 50 millones de seguidores en sus plataformas, según los registros públicos consultados.",
+  },
+  "Primeira marca de e-sports a bater 1 bilhão de visualizações no YouTube em 2020.": {
+    en: "The first esports brand to reach 1 billion YouTube views, in 2020.",
+    es: "La primera marca de esports en alcanzar mil millones de visualizaciones en YouTube, en 2020.",
+  },
+  "A LOUD venceu o mundial de VALORANT em Istambul e entrou definitivamente na elite global.": {
+    en: "LOUD won the VALORANT world championship in Istanbul, securing its place among the global elite.",
+    es: "LOUD ganó el campeonato mundial de VALORANT en Estambul y se consolidó entre la élite mundial.",
+  },
+  "A LOUD nasceu como uma organização orientada por conteúdo, comunidade e competitividade — e não apenas por performance em campeonato.": {
+    en: "LOUD was built around content, community and competition—not just tournament results.",
+    es: "LOUD nació como una organización centrada en el contenido, la comunidad y la competencia, no solo en los resultados.",
+  },
+  "Foi a primeira grande org brasileira de e-sports a transformar jogadores, streamers e creators em personagens centrais do produto de mídia.": {
+    en: "It was the first major Brazilian esports organization to put players, streamers and creators at the heart of its media offering.",
+    es: "Fue la primera gran organización brasileña de esports en colocar a jugadores, streamers y creadores en el centro de su propuesta de medios.",
+  },
+  "A marca ampliou sua estrutura para lifestyle, collabs, vestuário, embaixadores e novos negócios esportivos, incluindo a entrada da LOUD Sports Club.": {
+    en: "The brand expanded into lifestyle, collaborations, apparel, ambassadors and new sports ventures, including LOUD Sports Club.",
+    es: "La marca se expandió al lifestyle, las colaboraciones, la ropa, los embajadores y nuevos negocios deportivos, incluida LOUD Sports Club.",
+  },
+  "Vinícius Júnior entrou como sócio e embaixador em dezembro de 2023; Coringa passou a integrar a sociedade em 2024.": {
+    en: "Vinícius Júnior became a partner and ambassador in December 2023; Coringa joined the ownership group in 2024.",
+    es: "Vinícius Júnior se incorporó como socio y embajador en diciembre de 2023; Coringa se unió a la sociedad en 2024.",
+  },
+  "Entre parceiros e patrocinadores já associados à marca em ciclos recentes aparecem H2bet, Snickers, Uniasselvi, AOC, POCO, Aztro Energy, Itaú, Mentos, Samsung, TIM Brasil e oBoticário.": {
+    en: "Recent partners and sponsors associated with the brand include H2bet, Snickers, Uniasselvi, AOC, POCO, Aztro Energy, Itaú, Mentos, Samsung, TIM Brasil and oBoticário.",
+    es: "Entre los socios y patrocinadores asociados recientemente con la marca figuran H2bet, Snickers, Uniasselvi, AOC, POCO, Aztro Energy, Itaú, Mentos, Samsung, TIM Brasil y oBoticário.",
+  },
+  "Fundação em 28 de fevereiro. A primeira grande frente competitiva foi no Free Fire, modalidade que ajudou a construir a identidade da organização.": {
+    en: "Founded on February 28. Free Fire was its first major competitive division and helped shape the organization's identity.",
+    es: "Fundada el 28 de febrero. Free Fire fue su primera gran división competitiva y ayudó a definir la identidad de la organización.",
+  },
+  "A LOUD venceu a Copa América de Free Fire e virou a primeira marca de e-sports a ultrapassar 1 bilhão de views no YouTube.": {
+    en: "LOUD won the Free Fire Copa América and became the first esports brand to surpass 1 billion YouTube views.",
+    es: "LOUD ganó la Copa América de Free Fire y se convirtió en la primera marca de esports en superar mil millones de visualizaciones en YouTube.",
+  },
+  "A org consolidou o Free Fire em cenário internacional com vice mundial no FFWS 2021 e seguiu ganhando tração nas redes e no streaming.": {
+    en: "The organization established itself internationally in Free Fire with a runner-up finish at FFWS 2021, while continuing to grow on social media and streaming platforms.",
+    es: "La organización se consolidó internacionalmente en Free Fire con el subcampeonato del FFWS 2021 y siguió creciendo en redes sociales y plataformas de streaming.",
+  },
+  "Entrada no VALORANT, título mundial no Champions 2022, primeiro CBLOL da história da LOUD e prêmios internacionais de melhor equipe/creative team.": {
+    en: "LOUD entered VALORANT, won Champions 2022, claimed its first CBLOL title and earned international team and creative-team awards.",
+    es: "LOUD debutó en VALORANT, ganó Champions 2022, obtuvo su primer título de CBLOL y recibió premios internacionales como equipo y equipo creativo.",
+  },
+  "Títulos consecutivos no CBLOL, título do VCT Americas, vice do LOCK//IN São Paulo, bronze no Champions 2023 e entrada de Vinícius Júnior na sociedade.": {
+    en: "Consecutive CBLOL titles, a VCT Americas title, a runner-up finish at LOCK//IN São Paulo, third place at Champions 2023 and Vinícius Júnior joining the ownership group.",
+    es: "Títulos consecutivos de CBLOL, campeonato de VCT Americas, subcampeonato de LOCK//IN São Paulo, tercer puesto en Champions 2023 y la incorporación de Vinícius Júnior como socio.",
+  },
+  "A LOUD voltou/entrou em Fortnite, Rocket League e EA FC para a EWC, venceu o CBLOL Split 1 e seguiu ampliando sua presença institucional.": {
+    en: "LOUD returned to or entered Fortnite, Rocket League and EA FC for EWC, won CBLOL Split 1 and continued expanding its institutional presence.",
+    es: "LOUD regresó o debutó en Fortnite, Rocket League y EA FC para la EWC, ganó CBLOL Split 1 y siguió ampliando su presencia institucional.",
+  },
+  "A organização abriu novas frentes competitivas, levou a divisão de Brawl Stars ao World Finals e iniciou sua trajetória no Rainbow Six.": {
+    en: "The organization opened new competitive divisions, sent its Brawl Stars team to the World Finals and began competing in Rainbow Six.",
+    es: "La organización abrió nuevas divisiones competitivas, clasificó a su equipo de Brawl Stars para World Finals e inició su trayectoria en Rainbow Six.",
+  },
+  "No início de 2026, a LOUD venceu a CBLOL Cup, conquistou a FFWS Brazil Split 1 e manteve a renovação de elencos em várias modalidades.": {
+    en: "In early 2026, LOUD won the CBLOL Cup and FFWS Brazil Split 1 while continuing roster rebuilds across several games.",
+    es: "A comienzos de 2026, LOUD ganó la CBLOL Cup y FFWS Brazil Split 1, mientras renovaba equipos en varias disciplinas.",
+  },
+  "Sem formulários, cadastros, trackers invasivos ou embeds de terceiros: o site é estático e informativo, reduzindo a superfície de risco para o usuário.": {
+    en: "No forms, accounts, invasive trackers or third-party embeds: this static, informational site reduces users' exposure to risk.",
+    es: "Sin formularios, cuentas, rastreadores invasivos ni contenido incrustado de terceros: este sitio estático e informativo reduce los riesgos para los usuarios.",
+  },
+  "Links externos devem ser abertos com proteção contra tabnabbing (noopener/noreferrer), evitando acesso indevido à aba original.": {
+    en: "External links use tabnabbing protections (noopener/noreferrer) to prevent access to the originating tab.",
+    es: "Los enlaces externos incluyen protección contra tabnabbing (noopener/noreferrer) para impedir el acceso a la pestaña de origen.",
+  },
+  "Política de segurança de conteúdo via meta (CSP), política de referência restrita e permissões do navegador reduzidas no documento HTML.": {
+    en: "The HTML document applies a Content Security Policy (CSP), a restrictive referrer policy and limited browser permissions.",
+    es: "El documento HTML aplica una política de seguridad de contenido (CSP), una política de referencia restrictiva y permisos limitados del navegador.",
+  },
+  "Nada de HTML inseguro injetado dinamicamente: todo o conteúdo exibido é estruturado em dados estáticos dentro da aplicação.": {
+    en: "No dynamically injected unsafe HTML: all displayed content is structured as static application data.",
+    es: "No se inyecta HTML inseguro dinámicamente: todo el contenido mostrado está estructurado como datos estáticos de la aplicación.",
+  },
+  "Modalidade fundadora da história competitiva da LOUD e uma das maiores responsáveis pelo crescimento da marca no Brasil.": {
+    en: "The founding game in LOUD's competitive history and one of the biggest drivers of its growth in Brazil.",
+    es: "La disciplina fundacional de la historia competitiva de LOUD y uno de los principales motores de su crecimiento en Brasil.",
+  },
+  "A divisão de LoL transformou a LOUD em referência de franquia no Brasil, com uma sequência histórica de títulos no CBLOL.": {
+    en: "The LoL division made LOUD a leading Brazilian franchise, with a historic run of CBLOL titles.",
+    es: "La división de LoL convirtió a LOUD en un referente brasileño, con una histórica racha de títulos de CBLOL.",
+  },
+  "A divisão mais internacionalmente vitoriosa da LOUD e um dos capítulos mais importantes da história do esporte eletrônico brasileiro.": {
+    en: "LOUD's most internationally successful division and one of the most important chapters in Brazilian esports history.",
+    es: "La división con más éxitos internacionales de LOUD y uno de los capítulos más importantes de la historia de los esports brasileños.",
+  },
+  "Frente competitiva recente e já extremamente relevante, com classificação para o World Finals logo no primeiro ano do projeto.": {
+    en: "A recent but already prominent competitive division that qualified for the World Finals in its first year.",
+    es: "Una división competitiva reciente pero ya destacada, clasificada para World Finals en su primer año.",
+  },
+  "Entrada recente da LOUD no R6, ainda em fase de consolidação, mas com várias mudanças de roster em pouco tempo.": {
+    en: "LOUD's recent entry into R6 is still taking shape, with several roster changes in a short time.",
+    es: "La reciente entrada de LOUD en R6 aún está consolidándose, tras varios cambios de equipo en poco tiempo.",
+  },
+  "Uma modalidade em ciclos: a LOUD entrou em 2020, saiu em 2022 e voltou em 2024 mirando a Esports World Cup e o alto nível competitivo brasileiro.": {
+    en: "A game of cycles: LOUD entered in 2020, exited in 2022 and returned in 2024 targeting the Esports World Cup and Brazil's top competitive level.",
+    es: "Una disciplina por ciclos: LOUD debutó en 2020, salió en 2022 y regresó en 2024 con la Esports World Cup y la élite brasileña en la mira.",
+  },
+  "Argentina": { en: "Argentina", es: "Argentina" },
+  "Portugal": { en: "Portugal", es: "Portugal" },
+  "Integra o elenco que conquistou a FFWS Brazil 2026 Split 1.": {
+    en: "Part of the roster that won FFWS Brazil 2026 Split 1.",
+    es: "Forma parte del equipo campeón de FFWS Brazil 2026 Split 1.",
+  },
+  "Reforço da nova base montada para a temporada 2026 sob a alcunha LOUD Snickers.": {
+    en: "Joined the new roster assembled for the 2026 season as LOUD Snickers.",
+    es: "Se incorporó al nuevo equipo de 2026, conocido como LOUD Snickers.",
+  },
+  "Peça central da nova line após a grande reformulação no fim de 2025.": {
+    en: "A key member of the new lineup following the major rebuild at the end of 2025.",
+    es: "Pieza clave de la nueva alineación tras la gran renovación de finales de 2025.",
+  },
+  "Anunciado no pacote de chegadas oficial de janeiro de 2026.": {
+    en: "Announced as part of the official January 2026 signings.",
+    es: "Anunciado como parte de las incorporaciones oficiales de enero de 2026.",
+  },
+  "Completou o squad inicial da LOUD Snickers para a temporada 2026.": {
+    en: "Completed LOUD Snickers' opening squad for the 2026 season.",
+    es: "Completó la plantilla inicial de LOUD Snickers para la temporada 2026.",
+  },
+  "Responsável pela estratégia e preparo competitivo do projeto 2026.": {
+    en: "Responsible for strategy and competitive preparation for the 2026 project.",
+    es: "Responsable de la estrategia y preparación competitiva del proyecto de 2026.",
+  },
+  "Analista recém-contratado responsável por métricas, VODs e performance da equipe de Free Fire.": {
+    en: "Recently hired analyst responsible for metrics, VOD reviews and Free Fire team performance.",
+    es: "Analista recién contratado, responsable de métricas, revisión de VOD y rendimiento del equipo de Free Fire.",
+  },
+  "Promovido para a equipe principal e campeão da CBLOL Cup 2026.": {
+    en: "Promoted to the main roster and champion of the 2026 CBLOL Cup.",
+    es: "Ascendió al equipo principal y fue campeón de la CBLOL Cup 2026.",
+  },
+  "Jovem promessa que chegou da Estral Esports para ser o novo dono da selva da LOUD na sequência da temporada 2026.": {
+    en: "A promising young player from Estral Esports who joined as LOUD's jungler for the rest of the 2026 season.",
+    es: "Joven promesa procedente de Estral Esports que llegó para ser el jungla de LOUD durante el resto de 2026.",
+  },
+  "Chega ao mid lane da LOUD para substituir Envy e reforçar a equipe para o 2º split do CBLOL 2026.": {
+    en: "Joins LOUD's mid lane to replace Envy and strengthen the team for CBLOL 2026 Split 2.",
+    es: "Llega a la mid lane de LOUD para reemplazar a Envy y reforzar al equipo en CBLOL 2026 Split 2.",
+  },
+  "AD Carry que chega para subistituir Bull e reforçar a equipe para o 2º split do CBLOL 2026.": {
+    en: "AD carry who joined to replace Bull and strengthen the team for CBLOL 2026 Split 2.",
+    es: "AD carry que llegó para reemplazar a Bull y reforzar al equipo en CBLOL 2026 Split 2.",
+  },
+  "Anunciado como novo suporte do elenco após a saída de RedBert.": {
+    en: "Announced as the roster's new support after RedBert's departure.",
+    es: "Anunciado como nuevo support del equipo tras la salida de RedBert.",
+  },
+  "Campeão do Champions Shanghai 2026 e Iniciador da equipe.": {
+    en: "2026 Champions Shanghai winner and the team's Initiator.",
+    es: "Campeón de Champions Shanghai 2026 e iniciador del equipo.",
+  },
+  "Campeão do Champions Shanghai 2026 e Duelista da equipe.": {
+    en: "2026 Champions Shanghai winner and the team's Duelist.",
+    es: "Campeón de Champions Shanghai 2026 y duelista del equipo.",
+  },
+  "Entra no lugar do Darker e se torna o novo Flex da equipe.": {
+    en: "Takes Darker's place as the team's new Flex.",
+    es: "Reemplaza a Darker como nuevo Flex del equipo.",
+  },
+  "Assume o papel de IGL da equipe após a saída de Erde.": {
+    en: "Takes over as the team's IGL after Erde's departure.",
+    es: "Asume el rol de IGL del equipo tras la salida de Erde.",
+  },
+  "Integra o trio que levou a LOUD ao World Finals 2025 já na temporada de estreia.": {
+    en: "Part of the trio that took LOUD to the 2025 World Finals in its debut season.",
+    es: "Forma parte del trío que llevó a LOUD a World Finals 2025 en su temporada de debut.",
+  },
+  "Uma das figuras-chave da campanha campeã do Pre-Season Invitational 2026.": {
+    en: "One of the key players in the 2026 Pre-Season Invitational title run.",
+    es: "Una de las figuras clave del título del Pre-Season Invitational 2026.",
+  },
+  "Capitão da equipe desde a chegada da line da RazaH Company Academy.": {
+    en: "Team captain since the roster joined from RazaH Company Academy.",
+    es: "Capitán del equipo desde la llegada de la plantilla de RazaH Company Academy.",
+  },
+  "O novo Head Coach da equipe, que assume o lugar de Raise e passa a comandar a equipe.": {
+    en: "The team's new Head Coach, taking over from Raise.",
+    es: "Nuevo entrenador principal del equipo, toma el lugar de Raise.",
+  },
+  "O novo Assistant Coach da equipe, que assume o lugar do Sephis e passa a comandar a equipe.": {
+    en: "The team's new Assistant Coach, taking over from Sephis.",
+    es: "Nuevo entrenador asistente del equipo, toma el lugar de Sephis.",
+  },
+  "O novo Sentinela da equipe, que subistitui Lukxo e assume a função.": {
+    en: "The team's new Sentinel, replacing Lukxo in the role.",
+    es: "Nuevo centinela del equipo, reemplaza a Lukxo en el rol.",
+  },
+  "Coach da equipe.": { en: "Team coach.", es: "Entrenador del equipo." },
+  "Aceitou o desafio anunciado oficialmente pela org em abril de 2026.": {
+    en: "Accepted the challenge officially announced by the organization in April 2026.",
+    es: "Aceptó el desafío anunciado oficialmente por la organización en abril de 2026.",
+  },
+  "Gestor responsável pela operação diária do time desde dezembro de 2024.": {
+    en: "Manager responsible for the team's daily operations since December 2024.",
+    es: "Responsable de la gestión diaria del equipo desde diciembre de 2024.",
+  },
+  "Completa o trio competitivo da modalidade desde a chegada da LOUD ao jogo.": {
+    en: "Completes the competitive trio since LOUD entered the game.",
+    es: "Completa el trío competitivo desde la llegada de LOUD al juego.",
+  },
+  "Devolta como Assistant Coach com a volta do Role ao time.": {
+    en: "Returns as Assistant Coach as Role rejoins the team.",
+    es: "Regresa como entrenador asistente con la vuelta de Role al equipo.",
+  },
+  "De volta como Coach da equipe de Brawl Stars.": {
+    en: "Back as coach of the Brawl Stars team.",
+    es: "De vuelta como entrenador del equipo de Brawl Stars.",
+  },
+  "Representa o conteúdo do projeto Brawl Stars dentro da LOUD.": {
+    en: "Represents LOUD's Brawl Stars content program.",
+    es: "Representa el contenido del proyecto de Brawl Stars de LOUD.",
+  },
+  "Reforço de meio de 2025, premiado em rodadas da Copa Sul-Americana.": {
+    en: "A mid-2025 signing who earned individual recognition during the South American Cup.",
+    es: "Incorporación de mediados de 2025, reconocida en varias jornadas de la Copa Sudamericana.",
+  },
+  "Parte da reformulação que entrou em março de 2026.": {
+    en: "Part of the roster rebuild that joined in March 2026.",
+    es: "Parte de la renovación del equipo que llegó en marzo de 2026.",
+  },
+  "Anunciado junto a Gabu e Stemp no novo ciclo competitivo da LOUD.": {
+    en: "Announced alongside Gabu and Stemp for LOUD's new competitive cycle.",
+    es: "Anunciado junto a Gabu y Stemp para el nuevo ciclo competitivo de LOUD.",
+  },
+  "Mais um nome jovem inserido na nova base da equipe de R6.": {
+    en: "Another young player added to the new R6 roster.",
+    es: "Otro joven jugador incorporado a la nueva plantilla de R6.",
+  },
+  "Comanda a equipe desde a estreia oficial da org no Rainbow Six.": {
+    en: "Has coached the team since the organization's Rainbow Six debut.",
+    es: "Dirige al equipo desde el debut oficial de la organización en Rainbow Six.",
+  },
+  "Faz a gestão operacional do projeto de R6 desde o início.": {
+    en: "Has managed R6 project operations since its launch.",
+    es: "Gestiona las operaciones del proyecto de R6 desde su inicio.",
+  },
+  "Reforço na estrutura administrativa do time de R6 em 2025.": {
+    en: "Added to the R6 team's management staff in 2025.",
+    es: "Se incorporó al staff administrativo del equipo de R6 en 2025.",
+  },
+  "LOUD Archive | História, títulos e modalidades": {
+    en: "LOUD Archive | History, titles & games",
+    es: "LOUD Archive | Historia, títulos y disciplinas",
+  },
+  "Site moderno e profissional sobre a LOUD com história, títulos, modalidades, elencos, redes oficiais e panorama competitivo atualizado com base em fontes públicas verificáveis.": {
+    en: "A modern, professional site about LOUD, featuring its history, titles, games, rosters, official channels and competitive overview based on verifiable public sources.",
+    es: "Un sitio moderno y profesional sobre LOUD, con su historia, títulos, disciplinas, equipos, canales oficiales y panorama competitivo basado en fuentes públicas verificables.",
+  },
+  "A apuração pública até novembro de 2026 mostra a LOUD já reconstruída para a temporada; não apareceu rumor confiável e amplamente corroborado de novo reforço além do elenco oficial de janeiro.": {
+    en: "Public reporting through November 2026 shows LOUD's roster rebuild for the season is complete; no reliable, widely corroborated signing rumors have emerged beyond the official January roster.",
+    es: "La información pública hasta noviembre de 2026 indica que LOUD ya completó la reconstrucción del equipo; no han surgido rumores fiables y ampliamente confirmados de nuevos fichajes más allá de la plantilla oficial de enero.",
+  },
+  "Até novembro de 2026, o que existe em fonte pública é basicamente janela já concluída: a LOUD já oficializou as últimas entradas e não apareceu rumor sólido extra que mereça ser tratado como provável reforço.": {
+    en: "As of November 2026, public reporting indicates the transfer window is essentially complete: LOUD has announced its latest signings and no additional solid rumors suggest a likely acquisition.",
+    es: "Hasta noviembre de 2026, la información pública indica que el mercado está prácticamente cerrado: LOUD anunció sus últimas incorporaciones y no hay rumores sólidos de nuevos fichajes.",
+  },
+  "É a modalidade com mercado mais sensível da LOUD neste momento. Há sinais de janela ainda viva após a saída de Darker, mas, até novembro de 2026, a apuração pública não encontrou um novo nome fortemente confirmado além das entradas já oficializadas de Darker e erde. Este site não trata especulação fraca como fato.": {
+    en: "This is currently LOUD's most active transfer market. The window may remain open following Darker's departure, but as of November 2026 no new signing is strongly confirmed beyond the already announced arrivals of Darker and erde. This site does not present weak speculation as fact.",
+    es: "Este es actualmente el mercado de fichajes más activo de LOUD. La ventana podría seguir abierta tras la salida de Darker, pero hasta noviembre de 2026 no hay nuevos nombres confirmados más allá de las incorporaciones ya anunciadas de Darker y erde. Este sitio no presenta especulaciones débiles como hechos.",
+  },
+  "O projeto está relativamente estável. Até a data da apuração, não há rumor público forte e recorrente de nova contratação; o cenário mais claro é a continuidade do trio competitivo com suporte técnico do Trekking.": {
+    en: "The project is relatively stable. As of the latest review, there are no strong, recurring public rumors of a new signing; the clearest outlook is continuity for the competitive trio with Trekking providing coaching support.",
+    es: "El proyecto es relativamente estable. Hasta la fecha de revisión no hay rumores públicos sólidos y recurrentes de nuevas incorporaciones; el escenario más claro es la continuidad del trío competitivo con el apoyo técnico de Trekking.",
+  },
+  "O R6 é uma das frentes mais mutáveis da LOUD. Mesmo assim, até novembro de 2026, o que aparece de forma pública e sólida são as mudanças já confirmadas em março; não surgiu, na apuração, um novo nome tratado amplamente como contratação iminente.": {
+    en: "R6 is one of LOUD's most changeable divisions. Still, as of November 2026, the only solid public information is the roster change confirmed in March; no new signing is widely considered imminent.",
+    es: "R6 es una de las divisiones más cambiantes de LOUD. Aun así, hasta noviembre de 2026 la única información pública sólida son los cambios confirmados en marzo; no hay nuevos fichajes considerados inminentes.",
+  },
+  "A LOUD voltou a trabalhar com um núcleo menor. Na apuração pública não apareceram rumores fortes de segunda peça permanente para o projeto além do Diguera como faces mais visíveis do momento.": {
+    en: "LOUD has returned to a smaller core roster. Public reporting has not identified a strong candidate for a second permanent signing beyond Diguera, currently the project's most visible player.",
+    es: "LOUD volvió a trabajar con un equipo más reducido. La información pública no señala un candidato sólido para una segunda incorporación permanente aparte de Diguera, la figura más visible del proyecto.",
+  },
+  "Site, loja, metadados da organização e links sociais oficiais.": { en: "Official website, store, organization information and social links.", es: "Sitio web oficial, tienda, información de la organización y redes sociales." },
+  "Comunicados oficiais da marca, inclusive expansões para EWC.": { en: "Official brand announcements, including expansion into EWC.", es: "Comunicados oficiales de la marca, incluida su expansión a EWC." },
+  "Visão institucional consolidada e linha do tempo macro da organização.": { en: "Consolidated organization overview and high-level timeline.", es: "Resumen institucional y cronología general de la organización." },
+  "Resultados históricos e composição recente do elenco de Free Fire.": { en: "Historical results and recent Free Fire roster information.", es: "Resultados históricos e información reciente del equipo de Free Fire." },
+  "Temporadas, títulos e campanhas internacionais de League of Legends.": { en: "League of Legends seasons, titles and international runs.", es: "Temporadas, títulos y participaciones internacionales de League of Legends." },
+  "Resultados do projeto mais internacional da LOUD.": { en: "Results for LOUD's most internationally successful division.", es: "Resultados de la división con más éxitos internacionales de LOUD." },
+  "Entrada da org na modalidade, roster e resultados iniciais.": { en: "The organization's entry into the game, roster and early results.", es: "Llegada de la organización a la disciplina, equipo y primeros resultados." },
+  "Elenco, trocas e resultados do projeto de R6.": { en: "R6 roster, transfers and results.", es: "Equipo, cambios y resultados del proyecto de R6." },
+  "Retorno ao Fortnite, jogadores e resultados por ciclo.": { en: "Fortnite return, players and results by competitive cycle.", es: "Regreso a Fortnite, jugadores y resultados por ciclo." },
+  "Contexto histórico, sócios, modalidades e marcos públicos amplamente citados.": { en: "Historical context, owners, games and widely reported milestones.", es: "Contexto histórico, socios, disciplinas e hitos ampliamente conocidos." },
+  "Apoio para rosters e transações recentes de VALORANT.": { en: "Reference for VALORANT rosters and recent transfers.", es: "Referencia para equipos y fichajes recientes de VALORANT." },
+  "Eleito melhor jogador de Fortnite do Brasil em 2023; rosto da volta da LOUD ao jogo.": {
+    en: "Named Brazil's best Fortnite player in 2023; the face of LOUD's return to the game.",
+    es: "Elegido mejor jugador de Fortnite de Brasil en 2023; es la imagen del regreso de LOUD al juego.",
+  },
+  "O foco aqui é registrar a trajetória da org com base em fontes públicas, sem inventar boatos e sem mascarar períodos ruins. Quando existe rumor fraco, o site diz claramente que rumor é rumor.": {
+    en: "This archive documents the organization using public sources, without inventing rumors or hiding difficult periods. Unverified rumors are clearly identified as such.",
+    es: "Este archivo registra la trayectoria de la organización con fuentes públicas, sin inventar rumores ni ocultar etapas difíciles. Los rumores sin confirmar se identifican claramente.",
+  },
+  "Bruno “PlayHard” Bittencourt, Jean Ortega e Matthew Ho. Mais tarde, Vinícius Júnior e Coringa passaram a integrar a sociedade da marca.": {
+    en: "Bruno “PlayHard” Bittencourt, Jean Ortega and Matthew Ho. Vinícius Júnior and Coringa later joined the brand's ownership group.",
+    es: "Bruno “PlayHard” Bittencourt, Jean Ortega y Matthew Ho. Más tarde, Vinícius Júnior y Coringa se unieron a la sociedad de la marca.",
+  },
+  "Base principal em São Paulo, com operação internacional ligada ao VALORANT nas Américas.": {
+    en: "Headquartered in São Paulo, with an international VALORANT operation across the Americas.",
+    es: "Con sede principal en São Paulo y una operación internacional de VALORANT en las Américas.",
+  },
+  "Conteúdo + competição + creators + lifestyle. Essa mistura é o núcleo do modelo LOUD desde 2019.": {
+    en: "Content + competition + creators + lifestyle. This combination has been at the core of LOUD's model since 2019.",
+    es: "Contenido + competencia + creadores + lifestyle. Esta combinación es la esencia del modelo LOUD desde 2019.",
+  },
+  "A LOUD não virou potência apenas porque venceu campeonatos; ela virou gigante porque combinou performance, creators, linguagem pop e distribuição massiva de conteúdo. Isso moldou a identidade da organização dentro e fora do competitivo.": {
+    en: "LOUD became a powerhouse not only by winning championships, but by combining performance, creators, pop culture and massive content distribution. This shaped the organization's identity both inside and outside competition.",
+    es: "LOUD se convirtió en una potencia no solo por ganar campeonatos, sino por combinar rendimiento, creadores, cultura pop y una gran distribución de contenido. Esto definió la identidad de la organización dentro y fuera de la competición.",
+  },
+  "Este site não solicita dados pessoais por formulários, login ou compras. A hospedagem pode processar registros técnicos de conexão; a medição opcional só funciona após consentimento.": {
+    en: "This site does not request personal data through forms, logins or purchases. The hosting provider may process technical connection logs; optional analytics run only with consent.",
+    es: "Este sitio no solicita datos personales mediante formularios, inicios de sesión o compras. El proveedor de alojamiento puede procesar registros técnicos; la medición opcional solo funciona con consentimiento.",
+  },
+  "Nascimento da LOUD": { en: "LOUD is founded", es: "Nace LOUD" },
+  "Explosão de alcance e primeiro grande título continental": { en: "Rapid growth and first major continental title", es: "Gran crecimiento y primer gran título continental" },
+  "Fortalecimento competitivo": { en: "Competitive growth", es: "Consolidación competitiva" },
+  "Ano de virada global": { en: "A global breakthrough", es: "El año del salto global" },
+  "Domínio regional e expansão de legado": { en: "Regional dominance and a growing legacy", es: "Dominio regional y expansión del legado" },
+  "EWC, novas modalidades e fortalecimento de marca": { en: "EWC, new games and brand growth", es: "EWC, nuevas disciplinas y crecimiento de marca" },
+  "Chegada ao Brawl Stars e Rainbow Six": { en: "Entry into Brawl Stars and Rainbow Six", es: "Llegada a Brawl Stars y Rainbow Six" },
+  "Nova fase de reconstrução e títulos recentes": { en: "A new rebuild and recent titles", es: "Nueva etapa de reconstrucción y títulos recientes" },
+  "Notícias oficiais": { en: "Official news", es: "Noticias oficiales" },
+  "Site oficial": { en: "Official website", es: "Sitio oficial" },
+  "YouTube LOUD Coringa": { en: "LOUD Coringa on YouTube", es: "YouTube de LOUD Coringa" },
+  "Twitch Coringa": { en: "Coringa on Twitch", es: "Twitch de Coringa" },
+  "Campeã da Copa América 2020.": { en: "2020 Copa América champion.", es: "Campeón de la Copa América 2020." },
+  "Vice-campeã do Free Fire World Series 2021 Singapore.": { en: "Runner-up at the Free Fire World Series 2021 Singapore.", es: "Subcampeón del Free Fire World Series 2021 Singapore." },
+  "Campeã da LBFF 2022 Série A - Etapa 1.": { en: "LBFF 2022 Series A Stage 1 champion.", es: "Campeón de LBFF 2022 Serie A - Etapa 1." },
+  "Campeã da LBFF 2023 Série A - Etapa 1.": { en: "LBFF 2023 Series A Stage 1 champion.", es: "Campeón de LBFF 2023 Serie A - Etapa 1." },
+  "Campeã da Free Fire World Series Brazil 2026 Split 1.": { en: "Free Fire World Series Brazil 2026 Split 1 champion.", es: "Campeón de Free Fire World Series Brazil 2026 Split 1." },
+  "Campeã do CBLOL 2022 Split 2.": { en: "CBLOL 2022 Split 2 champion.", es: "Campeón de CBLOL 2022 Split 2." },
+  "Campeã do CBLOL 2023 Split 1.": { en: "CBLOL 2023 Split 1 champion.", es: "Campeón de CBLOL 2023 Split 1." },
+  "Campeã do CBLOL 2023 Split 2.": { en: "CBLOL 2023 Split 2 champion.", es: "Campeón de CBLOL 2023 Split 2." },
+  "Campeã do CBLOL 2024 Split 1.": { en: "CBLOL 2024 Split 1 champion.", es: "Campeón de CBLOL 2024 Split 1." },
+  "Campeã da CBLOL Cup 2026.": { en: "2026 CBLOL Cup champion.", es: "Campeón de la CBLOL Cup 2026." },
+  "Campeã do VCT Brazil Stage 1 2022.": { en: "VCT Brazil Stage 1 2022 champion.", es: "Campeón de VCT Brazil Stage 1 2022." },
+  "Vice do Masters Reykjavík 2022.": { en: "Runner-up at Masters Reykjavík 2022.", es: "Subcampeón de Masters Reykjavík 2022." },
+  "Campeã do VCT Brazil Stage 2 2022.": { en: "VCT Brazil Stage 2 2022 champion.", es: "Campeón de VCT Brazil Stage 2 2022." },
+  "Campeã do VALORANT Champions 2022.": { en: "VALORANT Champions 2022 winner.", es: "Campeón de VALORANT Champions 2022." },
+  "Vice do LOCK//IN São Paulo 2023.": { en: "Runner-up at LOCK//IN São Paulo 2023.", es: "Subcampeón de LOCK//IN São Paulo 2023." },
+  "Campeã do VCT Americas 2023.": { en: "VCT Americas 2023 champion.", es: "Campeón de VCT Americas 2023." },
+  "3º lugar no VALORANT Champions 2023.": { en: "3rd place at VALORANT Champions 2023.", es: "3.º puesto en VALORANT Champions 2023." },
+  "Vice do VCT Americas Stage 2 2026.": { en: "Runner-up at VCT Americas Stage 2 2026.", es: "Subcampeón de VCT Americas Stage 2 2026." },
+  "Campeão do Champions Shanghai 2026.": { en: "Champions Shanghai 2026 winner.", es: "Campeón de Champions Shanghai 2026." },
+  "Vice da South America Monthly Finals de fevereiro de 2025.": { en: "Runner-up at the February 2025 South America Monthly Finals.", es: "Subcampeón de South America Monthly Finals de febrero de 2025." },
+  "Campeã da South America Monthly Finals de abril de 2025.": { en: "April 2025 South America Monthly Finals champion.", es: "Campeón de South America Monthly Finals de abril de 2025." },
+  "Campeã da CBBS Season 8.": { en: "CBBS Season 8 champion.", es: "Campeón de CBBS Season 8." },
+  "Campeã da South America Monthly Finals de junho de 2025.": { en: "June 2025 South America Monthly Finals champion.", es: "Campeón de South America Monthly Finals de junio de 2025." },
+  "Campeã da CBBS Season 10.": { en: "CBBS Season 10 champion.", es: "Campeón de CBBS Season 10." },
+  "Top 8 do Brawl Stars World Finals 2025.": { en: "Top 8 at Brawl Stars World Finals 2025.", es: "Top 8 en Brawl Stars World Finals 2025." },
+  "Campeã do Pre-Season Invitational South America 2026.": { en: "Pre-Season Invitational South America 2026 champion.", es: "Campeón de Pre-Season Invitational South America 2026." },
+  "Top 3 da Copa Sul-Americana 2025.": { en: "Top 3 at the 2025 South American Cup.", es: "Top 3 en la Copa Sudamericana 2025." },
+  "6º lugar no South America League 2025 Regional Finals.": { en: "6th place at South America League 2025 Regional Finals.", es: "6.º puesto en South America League 2025 Regional Finals." },
+  "4º lugar no Six Invitational 2026 South America LCQ.": { en: "4th place at Six Invitational 2026 South America LCQ.", es: "4.º puesto en Six Invitational 2026 South America LCQ." },
+  "Campeã do Twitch Rivals LATAM Showdown 2021.": { en: "Twitch Rivals LATAM Showdown 2021 champion.", es: "Campeón de Twitch Rivals LATAM Showdown 2021." },
+  "Vice da FNCS Chapter 2 Season 7 Brasil.": { en: "Runner-up at FNCS Chapter 2 Season 7 Brazil.", es: "Subcampeón de FNCS Chapter 2 Season 7 Brasil." },
+  "Campeã do Twitch Rivals Zero Build Showdown LATAM 2022.": { en: "Twitch Rivals Zero Build Showdown LATAM 2022 champion.", es: "Campeón de Twitch Rivals Zero Build Showdown LATAM 2022." },
+  "Vice da FNCS 2024 Major 3 Brasil.": { en: "Runner-up at FNCS 2024 Major 3 Brazil.", es: "Subcampeón de FNCS 2024 Major 3 Brasil." },
+  "Vice da FNCS 2025 Major 1 Brasil.": { en: "Runner-up at FNCS 2025 Major 1 Brazil.", es: "Subcampeón de FNCS 2025 Major 1 Brasil." },
+  "Campeã da Unreal Cup Brazil 2025.": { en: "Unreal Cup Brazil 2025 champion.", es: "Campeón de Unreal Cup Brazil 2025." },
+  "Campeã da FNCS Major 2 em 2026.": { en: "FNCS Major 2 2026 champion.", es: "Campeón de FNCS Major 2 en 2026." },
+};
+
+export function translate(text: string, language: Language): string {
+  const normalized = text.replace(/\s+/g, " ").trim();
+  return translations[normalized]?.[language] ?? normalized;
+}
+
+export function getInitialLanguage(): Language {
+  try {
+    const stored = window.localStorage.getItem("loud-archive-language");
+    if (stored === "pt" || stored === "en" || stored === "es") return stored;
+  } catch {
+    // Language selection still works for the current page when storage is unavailable.
+  }
+  return "pt";
+}

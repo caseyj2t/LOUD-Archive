@@ -16,6 +16,7 @@ import {
   players,
   type Player,
 } from "../data/playerData";
+import { translate, type Language } from "../i18n";
 
 const playerThemeClassMap: Record<string, string> = {
   "#A3FF12|#0a3a05": "player-theme-0",
@@ -31,7 +32,6 @@ function getPlayerThemeClass(player: Player) {
 }
 
 function PlayerAvatar({ player, size = "md" }: { player: Player; size?: "sm" | "md" | "lg" }) {
-  const [accent] = player.signaturePalette;
   const themeClass = getPlayerThemeClass(player);
   const dimension = size === "lg" ? "h-32 w-32" : size === "sm" ? "h-12 w-12" : "h-20 w-20";
   const fontSize = size === "lg" ? "text-4xl" : size === "sm" ? "text-base" : "text-2xl";
@@ -52,7 +52,8 @@ function PlayerAvatar({ player, size = "md" }: { player: Player; size?: "sm" | "
   );
 }
 
-function PlayerCard({ player, onSelect }: { player: Player; onSelect: (player: Player) => void }) {
+function PlayerCard({ player, onSelect, language }: { player: Player; onSelect: (player: Player) => void; language: Language }) {
+  const t = (text: string) => translate(text, language);
   const RoleIcon =
     player.roleCategory === "coach"
       ? ShieldHalf
@@ -69,33 +70,34 @@ function PlayerCard({ player, onSelect }: { player: Player; onSelect: (player: P
       <div className="flex items-start gap-4">
         <PlayerAvatar player={player} />
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500">{player.modality}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500">{t(player.modality)}</p>
           <h3 className="mt-1 truncate text-xl font-black uppercase text-white">{player.nickname}</h3>
           <p className="mt-1 truncate text-sm text-zinc-400">{player.realName}</p>
           <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#A3FF12]/25 bg-[#A3FF12]/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#A3FF12]">
             <RoleIcon className="h-3 w-3" aria-hidden="true" />
-            {player.role}
+            {t(player.role)}
           </div>
         </div>
       </div>
 
-      <p className="mt-4 line-clamp-3 text-sm leading-6 text-zinc-300">{player.highlight}</p>
+      <p className="mt-4 line-clamp-3 text-sm leading-6 text-zinc-300">{t(player.highlight)}</p>
 
       <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-4 text-xs text-zinc-500">
         <span className="inline-flex items-center gap-1.5">
           <Flag className="h-3.5 w-3.5" aria-hidden="true" />
-          {player.nationality}
+          {t(player.nationality)}
         </span>
         <span className="inline-flex items-center gap-1.5">
           <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
-          Desde {player.joinDate}
+          {t("Desde")} {player.joinDate}
         </span>
       </div>
     </button>
   );
 }
 
-function PlayerModal({ player, onClose }: { player: Player; onClose: () => void }) {
+function PlayerModal({ player, onClose, language }: { player: Player; onClose: () => void; language: Language }) {
+  const t = (text: string) => translate(text, language);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const RoleIcon =
@@ -173,7 +175,7 @@ function PlayerModal({ player, onClose }: { player: Player; onClose: () => void 
           type="button"
           onClick={onClose}
           className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-zinc-900 text-white transition hover:border-[#A3FF12]/50 hover:text-[#A3FF12]"
-          aria-label="Fechar perfil do jogador"
+          aria-label={t("Fechar perfil do jogador")}
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -184,7 +186,7 @@ function PlayerModal({ player, onClose }: { player: Player; onClose: () => void 
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end">
             <PlayerAvatar player={player} size="lg" />
             <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#A3FF12]">{player.modality}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#A3FF12]">{t(player.modality)}</p>
               <h3 id={`player-${player.id}-title`} className="text-4xl font-black uppercase text-white">
                 {player.nickname}
               </h3>
@@ -194,21 +196,21 @@ function PlayerModal({ player, onClose }: { player: Player; onClose: () => void 
 
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Função</p>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">{t("Função")}</p>
               <p className="mt-2 inline-flex items-center gap-2 text-sm font-bold text-white">
                 <RoleIcon className="h-4 w-4 text-[#A3FF12]" aria-hidden="true" />
-                {player.role}
+                {t(player.role)}
               </p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Nacionalidade</p>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">{t("Nacionalidade")}</p>
               <p className="mt-2 inline-flex items-center gap-2 text-sm font-bold text-white">
                 <Flag className="h-4 w-4 text-[#A3FF12]" aria-hidden="true" />
-                {player.nationality}
+                {t(player.nationality)}
               </p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Na LOUD desde</p>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">{t("Na LOUD desde")}</p>
               <p className="mt-2 inline-flex items-center gap-2 text-sm font-bold text-white">
                 <CalendarDays className="h-4 w-4 text-[#A3FF12]" aria-hidden="true" />
                 {player.joinDate}
@@ -219,14 +221,13 @@ function PlayerModal({ player, onClose }: { player: Player; onClose: () => void 
           <div className="mt-6 rounded-2xl border border-[#A3FF12]/25 bg-[#A3FF12]/10 p-5">
             <div className="flex items-center gap-2 text-[#A3FF12]">
               <Award className="h-4 w-4" aria-hidden="true" />
-              <p className="text-[11px] font-black uppercase tracking-[0.22em]">Destaque na trajetória</p>
+              <p className="text-[11px] font-black uppercase tracking-[0.22em]">{t("Destaque na trajetória")}</p>
             </div>
-            <p className="mt-3 text-sm leading-7 text-zinc-100">{player.highlight}</p>
+            <p className="mt-3 text-sm leading-7 text-zinc-100">{t(player.highlight)}</p>
           </div>
 
           <p className="mt-6 text-xs leading-6 text-zinc-500">
-            Avatar gerado de forma estilizada para preservar o uso correto de imagem dos atletas. Para fotos
-            oficiais, consulte os canais oficiais da LOUD.
+            {t("Avatar gerado de forma estilizada para preservar o uso correto de imagem dos atletas. Para fotos oficiais, consulte os canais oficiais da LOUD.")}
           </p>
         </div>
       </div>
@@ -234,7 +235,8 @@ function PlayerModal({ player, onClose }: { player: Player; onClose: () => void 
   );
 }
 
-export default function PlayersHub() {
+export default function PlayersHub({ language }: { language: Language }) {
+  const t = (text: string) => translate(text, language);
   const [activeModality, setActiveModality] = useState("all");
   const [activeCategory, setActiveCategory] = useState("all");
   const [selected, setSelected] = useState<Player | null>(null);
@@ -265,18 +267,16 @@ export default function PlayersHub() {
             Players Hub
           </span>
           <h2 className="text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">
-            Conheça quem veste a camisa da LOUD
+            {t("Conheça quem veste a camisa da LOUD")}
           </h2>
           <p className="text-sm leading-7 text-zinc-300 sm:text-base">
-            Cada card abaixo abre a ficha completa do atleta, com função, nacionalidade, data de entrada e
-            destaque de carreira. Filtre por modalidade ou categoria (jogadores, coaches e staff) para
-            visualizar a estrutura competitiva atual da organização.
+            {t("Cada card abaixo abre a ficha completa do atleta, com função, nacionalidade, data de entrada e destaque de carreira. Filtre por modalidade ou categoria (jogadores, coaches e staff) para visualizar a estrutura competitiva atual da organização.")}
           </p>
         </div>
 
         <div className="mt-10 grid gap-4 rounded-[26px] border border-white/10 bg-white/[0.03] p-5 lg:grid-cols-2">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-zinc-500">Filtrar por modalidade</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-zinc-500">{t("Filtrar por modalidade")}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {playerModalities.map((modality) => {
                 const isActive = modality.id === activeModality;
@@ -292,7 +292,7 @@ export default function PlayersHub() {
                         : "border border-white/10 bg-zinc-950/80 text-zinc-300 hover:border-[#A3FF12]/40 hover:text-[#A3FF12]"
                     }`}
                   >
-                    {modality.label}
+                    {t(modality.label)}
                   </button>
                 );
               })}
@@ -300,7 +300,7 @@ export default function PlayersHub() {
           </div>
 
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-zinc-500">Filtrar por papel</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-zinc-500">{t("Filtrar por papel")}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {playerCategories.map((category) => {
                 const isActive = category.id === activeCategory;
@@ -316,7 +316,7 @@ export default function PlayersHub() {
                         : "border border-white/10 bg-zinc-950/80 text-zinc-300 hover:border-[#A3FF12]/40 hover:text-[#A3FF12]"
                     }`}
                   >
-                    {category.label}
+                    {t(category.label)}
                   </button>
                 );
               })}
@@ -327,7 +327,7 @@ export default function PlayersHub() {
         <div className="mt-10 space-y-12">
           {grouped.length === 0 ? (
             <div className="rounded-[26px] border border-white/10 bg-white/[0.03] px-6 py-10 text-center text-sm text-zinc-300">
-              Nenhum integrante encontrado para o filtro selecionado.
+              {t("Nenhum integrante encontrado para o filtro selecionado.")}
             </div>
           ) : (
             grouped.map(([modality, list]) => (
@@ -338,18 +338,18 @@ export default function PlayersHub() {
                       <Users className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-zinc-500">Roster</p>
-                      <h3 className="text-2xl font-black uppercase text-white">{modality}</h3>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-zinc-500">{t("Roster")}</p>
+                      <h3 className="text-2xl font-black uppercase text-white">{t(modality)}</h3>
                     </div>
                   </div>
                   <p className="hidden text-xs font-bold uppercase tracking-[0.22em] text-zinc-500 sm:block">
-                    {list.length} {list.length === 1 ? "integrante" : "integrantes"}
+                    {list.length} {t(list.length === 1 ? "integrante" : "integrantes")}
                   </p>
                 </div>
 
                 <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                   {list.map((player) => (
-                    <PlayerCard key={player.id} player={player} onSelect={setSelected} />
+                    <PlayerCard key={player.id} player={player} onSelect={setSelected} language={language} />
                   ))}
                 </div>
               </div>
@@ -357,7 +357,7 @@ export default function PlayersHub() {
           )}
         </div>
 
-        {selected && <PlayerModal player={selected} onClose={() => setSelected(null)} />}
+        {selected && <PlayerModal player={selected} onClose={() => setSelected(null)} language={language} />}
       </div>
     </section>
   );

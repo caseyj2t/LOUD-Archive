@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { translate, type Language } from "../i18n";
 
 export type ConsentChoice = "essential" | "analytics";
 
@@ -6,9 +7,12 @@ const CONSENT_KEY = "loud-archive-consent-v1";
 
 export default function CookieConsent({
   onConsentChange,
+  language,
 }: {
   onConsentChange: (choice: ConsentChoice | null) => void;
+  language: Language;
 }) {
+  const t = (text: string) => translate(text, language);
   const [choice, setChoice] = useState<ConsentChoice | null>(null);
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -23,13 +27,13 @@ export default function CookieConsent({
         onConsentChange(storedChoice);
       }
     } catch {
-      setError("Não foi possível ler sua preferência neste navegador. Nenhuma medição opcional será ativada.");
+      setError(t("Não foi possível ler sua preferência neste navegador. Nenhuma medição opcional será ativada."));
     }
 
     const openSettings = () => setSettingsOpen(true);
     window.addEventListener("open-cookie-preferences", openSettings);
     return () => window.removeEventListener("open-cookie-preferences", openSettings);
-  }, [onConsentChange]);
+  }, [onConsentChange, language]);
 
   const saveChoice = (nextChoice: ConsentChoice) => {
     try {
@@ -40,7 +44,7 @@ export default function CookieConsent({
       setError("");
       onConsentChange(nextChoice);
     } catch {
-      setError("Não foi possível salvar sua preferência. As medições opcionais permanecerão desativadas.");
+      setError(t("Não foi possível salvar sua preferência. As medições opcionais permanecerão desativadas."));
       onConsentChange(null);
     }
   };
@@ -52,7 +56,7 @@ export default function CookieConsent({
         onClick={() => setSettingsOpen(true)}
         className="fixed bottom-4 left-4 z-[80] rounded-full border border-white/20 bg-zinc-900 px-4 py-3 text-sm font-bold text-white shadow-xl hover:border-[#A3FF12] hover:text-[#A3FF12]"
       >
-        Preferências de privacidade
+        {t("Preferências de privacidade")}
       </button>
     );
   }
@@ -66,18 +70,16 @@ export default function CookieConsent({
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 id="cookie-consent-title" className="text-lg font-black">
-            Privacidade e medição opcional
+            {t("Privacidade e medição opcional")}
           </h2>
           <p id="cookie-consent-description" className="mt-2 text-sm leading-6 text-zinc-200">
-            Este site usa armazenamento local apenas para lembrar sua escolha. Não há Google Analytics ou
-            cookies publicitários configurados. A medição de desempenho da Vercel só é ativada com sua
-            autorização.
+            {t("Este site usa armazenamento local apenas para lembrar sua escolha. Não há Google Analytics ou cookies publicitários configurados. A medição de desempenho da Vercel só é ativada com sua autorização.")}
           </p>
         </div>
       </div>
 
       <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-6">
-        <p><strong>Necessário:</strong> salvar sua preferência de consentimento; sempre ativo.</p>
+        <p><strong>{t("Necessário:")}</strong> {t("salvar sua preferência de consentimento; sempre ativo.")}</p>
         <label className="mt-3 flex cursor-pointer items-start gap-3">
           <input
             type="checkbox"
@@ -86,8 +88,7 @@ export default function CookieConsent({
             className="mt-1 h-4 w-4 accent-[#A3FF12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A3FF12]"
           />
           <span>
-            <strong>Medição de desempenho (opcional):</strong> permite Vercel Speed Insights para métricas
-            agregadas de desempenho. Nenhuma medição é carregada antes da autorização.
+            <strong>{t("Medição de desempenho (opcional):")}</strong>{t(" permite Vercel Speed Insights para métricas agregadas de desempenho. Nenhuma medição é carregada antes da autorização.")}
           </span>
         </label>
       </div>
@@ -100,25 +101,25 @@ export default function CookieConsent({
           onClick={() => saveChoice(analyticsEnabled ? "analytics" : "essential")}
           className="rounded-full bg-[#A3FF12] px-5 py-3 text-sm font-black text-zinc-950 hover:brightness-110"
         >
-          Salvar preferências
+          {t("Salvar preferências")}
         </button>
         <button
           type="button"
           onClick={() => saveChoice("essential")}
           className="rounded-full border border-white/25 px-5 py-3 text-sm font-bold text-white hover:border-white/60"
         >
-          Apenas necessários
+          {t("Apenas necessários")}
         </button>
         <button
           type="button"
           onClick={() => saveChoice("analytics")}
           className="rounded-full border border-white/25 px-5 py-3 text-sm font-bold text-white hover:border-[#A3FF12] hover:text-[#A3FF12]"
         >
-          Aceitar medição
+          {t("Aceitar medição")}
         </button>
       </div>
       <a href="#politica-de-privacidade" className="mt-4 inline-block text-sm font-semibold text-[#A3FF12] underline">
-        Saiba mais na Política de Privacidade
+        {t("Saiba mais na Política de Privacidade")}
       </a>
     </section>
   );

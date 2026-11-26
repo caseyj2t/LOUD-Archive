@@ -36,6 +36,7 @@ import {
 import PlayersHub from "./components/PlayersHub";
 import CookieConsent, { type ConsentChoice } from "./components/CookieConsent";
 import LegalPages from "./components/LegalPages";
+import { getInitialLanguage, translate, type Language } from "./i18n";
 
 type SocialIconMap = Record<string, LucideIcon>;
 
@@ -103,6 +104,8 @@ function SectionTitle({
 }
 
 export default function App() {
+  const [language, setLanguage] = useState<Language>(getInitialLanguage);
+  const t = (text: string) => translate(text, language);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedGameId, setSelectedGameId] = useState("valorant");
   const [selectedYear, setSelectedYear] = useState("Todos");
@@ -110,6 +113,20 @@ export default function App() {
   const handleConsentChange = useCallback((choice: ConsentChoice | null) => {
     setConsentChoice(choice);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = language === "pt" ? "pt-BR" : language;
+    document.title = t("LOUD Archive | História, títulos e modalidades");
+    document.querySelector('meta[name="description"]')?.setAttribute(
+      "content",
+      t("Site moderno e profissional sobre a LOUD com história, títulos, modalidades, elencos, redes oficiais e panorama competitivo atualizado com base em fontes públicas verificáveis.")
+    );
+    try {
+      window.localStorage.setItem("loud-archive-language", language);
+    } catch {
+      // The selected language remains active for this page view.
+    }
+  }, [language]);
 
   useEffect(() => {
     if (
@@ -181,7 +198,7 @@ export default function App() {
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#A3FF12] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-zinc-950"
       >
-        Pular para o conteúdo
+        {t("Pular para o conteúdo")}
       </a>
 
       <header className="sticky top-0 z-50 border-b border-white/10 bg-zinc-950/90 backdrop-blur-xl">
@@ -191,35 +208,46 @@ export default function App() {
               <Trophy className="h-5 w-5 text-[#A3FF12]" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#A3FF12]">Casa dos Campeões</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#A3FF12]">{t("Casa dos Campeões")}</p>
               <h1 className="text-lg font-black uppercase tracking-[0.18em] text-white">LOUD Archive</h1>
             </div>
           </a>
 
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Navegação principal">
+          <nav className="hidden items-center gap-6 lg:flex" aria-label={t("Navegação principal")}>
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 className="text-sm font-semibold text-zinc-300 transition hover:text-[#A3FF12]"
               >
-                {item.label}
+                {t(item.label)}
               </a>
             ))}
           </nav>
 
           <div className="hidden items-center gap-3 lg:flex">
+            <label className="sr-only" htmlFor="language-select">{t("Idioma")}</label>
+            <select
+              id="language-select"
+              value={language}
+              onChange={(event) => setLanguage(event.target.value as Language)}
+              className="rounded-full border border-white/10 bg-zinc-950 px-3 py-2 text-sm font-bold text-white"
+            >
+              <option value="pt">Português</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
             <a
               href="#arquivo-competitivo"
               className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-bold text-white transition hover:border-[#A3FF12]/60 hover:text-[#A3FF12]"
             >
-              Ver resultados
+              {t("Ver resultados")}
             </a>
             <a
               href="#redes-fontes"
               className="inline-flex items-center gap-2 rounded-full bg-[#A3FF12] px-5 py-2 text-sm font-black text-zinc-950 shadow-[0_0_0_1px_rgba(163,255,18,0.2)] transition hover:brightness-110"
             >
-              Redes oficiais
+              {t("Redes oficiais")}
               <MoveRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
@@ -230,7 +258,7 @@ export default function App() {
             className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 text-white transition hover:border-[#A3FF12]/50 hover:text-[#A3FF12] lg:hidden"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
-            aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-label={mobileMenuOpen ? t("Fechar menu") : t("Abrir menu")}
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -238,7 +266,7 @@ export default function App() {
 
         {mobileMenuOpen && (
           <div className="border-t border-white/10 bg-zinc-950 lg:hidden">
-            <nav id="mobile-navigation" className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 sm:px-6" aria-label="Menu móvel">
+            <nav id="mobile-navigation" className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 sm:px-6" aria-label={t("Menu móvel")}>
               {navItems.map((item) => (
                 <a
                   key={item.href}
@@ -246,15 +274,26 @@ export default function App() {
                   onClick={() => setMobileMenuOpen(false)}
                   className="rounded-2xl px-4 py-3 text-sm font-semibold text-zinc-200 transition hover:bg-white/5 hover:text-[#A3FF12]"
                 >
-                  {item.label}
+                  {t(item.label)}
                 </a>
               ))}
+              <label className="sr-only" htmlFor="mobile-language-select">{t("Idioma")}</label>
+              <select
+                id="mobile-language-select"
+                value={language}
+                onChange={(event) => setLanguage(event.target.value as Language)}
+                className="mt-2 rounded-full border border-white/10 bg-zinc-950 px-4 py-3 text-sm font-bold text-white"
+              >
+                <option value="pt">Português</option>
+                <option value="en">English</option>
+                <option value="es">Español</option>
+              </select>
               <a
                 href="#redes-fontes"
                 onClick={() => setMobileMenuOpen(false)}
                 className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#A3FF12] px-5 py-3 text-sm font-black text-zinc-950"
               >
-                Redes oficiais
+                {t("Redes oficiais")}
                 <MoveRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </nav>
@@ -269,19 +308,17 @@ export default function App() {
             <div className="relative space-y-8">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#A3FF12]/25 bg-[#A3FF12]/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.28em] text-[#A3FF12]">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                Dossiê verificado · {siteMeta.updatedAt}
+                {t("Dossiê verificado")} · {t(siteMeta.updatedAt)}
               </div>
 
               <div className="space-y-5">
-                <p className="text-sm font-semibold uppercase tracking-[0.3em] text-zinc-400">Maior organização de e-sports da América Latina</p>
+                <p className="text-sm font-semibold uppercase tracking-[0.3em] text-zinc-400">{t("Maior organização de e-sports da América Latina")}</p>
                 <h2 className="max-w-4xl text-4xl font-black uppercase leading-none tracking-tight text-white sm:text-5xl lg:text-7xl">
                   LOUD
-                  <span className="mt-2 block text-[#A3FF12]">História, títulos, elencos e legado</span>
+                  <span className="mt-2 block text-[#A3FF12]">{t("História, títulos, elencos e legado")}</span>
                 </h2>
                 <p className="max-w-3xl text-base leading-8 text-zinc-300 sm:text-lg">
-                  {siteMeta.summary} O foco aqui é registrar a trajetória da org com base em fontes públicas,
-                  sem inventar boatos e sem mascarar períodos ruins. Quando existe rumor fraco, o site diz
-                  claramente que rumor é rumor.
+                  {t(siteMeta.summary)} {t("O foco aqui é registrar a trajetória da org com base em fontes públicas, sem inventar boatos e sem mascarar períodos ruins. Quando existe rumor fraco, o site diz claramente que rumor é rumor.")}
                 </p>
               </div>
 
@@ -290,14 +327,14 @@ export default function App() {
                   href="#arquivo-competitivo"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-[#A3FF12] px-6 py-3 text-sm font-black text-zinc-950 transition hover:brightness-110"
                 >
-                  Ver conquistas por modalidade
+                  {t("Ver conquistas por modalidade")}
                   <MoveRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href="#visao-geral"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 px-6 py-3 text-sm font-bold text-white transition hover:border-[#A3FF12]/50 hover:text-[#A3FF12]"
                 >
-                  Entender a organização
+                  {t("Entender a organização")}
                 </a>
               </div>
             </div>
@@ -305,8 +342,8 @@ export default function App() {
             <aside className="relative rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-2xl shadow-black/30 backdrop-blur-sm">
               <div className="mb-6 flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.26em] text-zinc-400">Resumo rápido</p>
-                  <h3 className="mt-2 text-2xl font-black uppercase text-white">O que faz a LOUD ser gigante</h3>
+                  <p className="text-xs font-semibold uppercase tracking-[0.26em] text-zinc-400">{t("Resumo rápido")}</p>
+                  <h3 className="mt-2 text-2xl font-black uppercase text-white">{t("O que faz a LOUD ser gigante")}</h3>
                 </div>
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#A3FF12] text-zinc-950">
                   <Gamepad2 className="h-5 w-5" aria-hidden="true" />
@@ -315,20 +352,20 @@ export default function App() {
 
               <div className="space-y-4">
                 <div className="rounded-3xl border border-white/10 bg-zinc-950/80 p-5">
-                  <p className="text-xs uppercase tracking-[0.24em] text-zinc-500">Fundadores</p>
+                  <p className="text-xs uppercase tracking-[0.24em] text-zinc-500">{t("Fundadores")}</p>
                   <p className="mt-2 text-sm leading-7 text-zinc-200">
                     Bruno “PlayHard” Bittencourt, Jean Ortega e Matthew Ho. Mais tarde, Vinícius Júnior e
                     Coringa passaram a integrar a sociedade da marca.
                   </p>
                 </div>
                 <div className="rounded-3xl border border-white/10 bg-zinc-950/80 p-5">
-                  <p className="text-xs uppercase tracking-[0.24em] text-zinc-500">Sedes e operação</p>
+                  <p className="text-xs uppercase tracking-[0.24em] text-zinc-500">{t("Sedes e operação")}</p>
                   <p className="mt-2 text-sm leading-7 text-zinc-200">
                     Base principal em São Paulo, com operação internacional ligada ao VALORANT nas Américas.
                   </p>
                 </div>
                 <div className="rounded-3xl border border-white/10 bg-zinc-950/80 p-5">
-                  <p className="text-xs uppercase tracking-[0.24em] text-zinc-500">Marca</p>
+                  <p className="text-xs uppercase tracking-[0.24em] text-zinc-500">{t("Marca")}</p>
                   <p className="mt-2 text-sm leading-7 text-zinc-200">
                     Conteúdo + competição + creators + lifestyle. Essa mistura é o núcleo do modelo LOUD desde
                     2019.
@@ -346,9 +383,9 @@ export default function App() {
                 key={fact.label}
                 className="rounded-[26px] border border-white/10 bg-white/[0.03] p-5 transition hover:border-[#A3FF12]/35 hover:bg-white/[0.05]"
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">{fact.label}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">{t(fact.label)}</p>
                 <p className="mt-3 text-3xl font-black uppercase tracking-tight text-white">{fact.value}</p>
-                <p className="mt-3 text-sm leading-7 text-zinc-300">{fact.detail}</p>
+                <p className="mt-3 text-sm leading-7 text-zinc-300">{t(fact.detail)}</p>
               </article>
             ))}
           </div>
@@ -358,9 +395,9 @@ export default function App() {
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
             <div className="space-y-8">
               <SectionTitle
-                kicker="Visão geral"
-                title="O fenômeno LOUD em contexto"
-                description="A LOUD não virou potência apenas porque venceu campeonatos; ela virou gigante porque combinou performance, creators, linguagem pop e distribuição massiva de conteúdo. Isso moldou a identidade da organização dentro e fora do competitivo."
+                kicker={t("Visão geral")}
+                title={t("O fenômeno LOUD em contexto")}
+                description={t("A LOUD não virou potência apenas porque venceu campeonatos; ela virou gigante porque combinou performance, creators, linguagem pop e distribuição massiva de conteúdo. Isso moldou a identidade da organização dentro e fora do competitivo.")}
               />
 
               <div className="grid gap-4">
@@ -370,7 +407,7 @@ export default function App() {
                       <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#A3FF12] text-zinc-950">
                         <Star className="h-4 w-4" aria-hidden="true" />
                       </div>
-                      <p className="text-sm leading-7 text-zinc-200">{item}</p>
+                      <p className="text-sm leading-7 text-zinc-200">{t(item)}</p>
                     </div>
                   </div>
                 ))}
@@ -383,8 +420,8 @@ export default function App() {
                   <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">Segurança do usuário</p>
-                  <h3 className="text-2xl font-black uppercase text-white">Boas práticas aplicadas</h3>
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">{t("Segurança do usuário")}</p>
+                  <h3 className="text-2xl font-black uppercase text-white">{t("Boas práticas aplicadas")}</h3>
                 </div>
               </div>
 
@@ -393,7 +430,7 @@ export default function App() {
                   <div key={item} className="rounded-[24px] border border-white/10 bg-zinc-950/70 p-4">
                     <div className="flex items-start gap-3">
                       <ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-[#A3FF12]" aria-hidden="true" />
-                      <p className="text-sm leading-7 text-zinc-200">{item}</p>
+                      <p className="text-sm leading-7 text-zinc-200">{t(item)}</p>
                     </div>
                   </div>
                 ))}
@@ -412,9 +449,9 @@ export default function App() {
         <section id="linha-do-tempo" className="scroll-mt-28 border-b border-white/10 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionTitle
-              kicker="Linha do tempo"
-              title="Da org de conteúdo à casa dos campeões"
-              description="A cronologia abaixo resume os momentos mais importantes da LOUD desde a fundação até a fase atual. O objetivo é mostrar evolução de marca, títulos, novas modalidades e movimentos institucionais que ajudaram a construir o que a LOUD representa hoje."
+              kicker={t("Linha do tempo")}
+              title={t("Da org de conteúdo à casa dos campeões")}
+              description={t("A cronologia abaixo resume os momentos mais importantes da LOUD desde a fundação até a fase atual. O objetivo é mostrar evolução de marca, títulos, novas modalidades e movimentos institucionais que ajudaram a construir o que a LOUD representa hoje.")}
             />
 
             <div className="mt-12 grid gap-5 lg:grid-cols-2">
@@ -426,8 +463,8 @@ export default function App() {
                   <div className="absolute inset-y-0 left-0 w-1 bg-[#A3FF12]" aria-hidden="true" />
                   <div className="pl-4">
                     <p className="text-sm font-black uppercase tracking-[0.24em] text-[#A3FF12]">{item.year}</p>
-                    <h3 className="mt-3 text-2xl font-black uppercase text-white">{item.title}</h3>
-                    <p className="mt-4 text-sm leading-7 text-zinc-300">{item.description}</p>
+                    <h3 className="mt-3 text-2xl font-black uppercase text-white">{t(item.title)}</h3>
+                    <p className="mt-4 text-sm leading-7 text-zinc-300">{t(item.description)}</p>
                   </div>
                 </article>
               ))}
@@ -438,9 +475,9 @@ export default function App() {
         <section id="modalidades" className="scroll-mt-28 border-b border-white/10 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionTitle
-              kicker="Modalidades"
-              title="Onde a LOUD compete hoje"
-              description="As modalidades abaixo reúnem elenco atual, staff, conquistas verificadas, últimas movimentações de mercado e contexto competitivo. O bloco em destaque abaixo funciona como um explorador interativo para acompanhar cada frente da org."
+              kicker={t("Modalidades")}
+              title={t("Onde a LOUD compete hoje")}
+              description={t("As modalidades abaixo reúnem elenco atual, staff, conquistas verificadas, últimas movimentações de mercado e contexto competitivo. O bloco em destaque abaixo funciona como um explorador interativo para acompanhar cada frente da org.")}
             />
 
             <div className="mt-12 grid gap-5 xl:grid-cols-3">
@@ -451,19 +488,19 @@ export default function App() {
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">Modalidade</p>
+                      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">{t("Modalidade")}</p>
                       <h3 className="mt-2 text-2xl font-black uppercase text-white">{game.label}</h3>
                     </div>
                     <div className="rounded-full border border-[#A3FF12]/30 bg-[#A3FF12]/10 px-3 py-1 text-[11px] font-black uppercase tracking-[0.2em] text-[#A3FF12]">
-                      Ativa
+                      {t("Ativa")}
                     </div>
                   </div>
 
-                  <p className="mt-4 text-sm leading-7 text-zinc-300">{game.description}</p>
+                  <p className="mt-4 text-sm leading-7 text-zinc-300">{t(game.description)}</p>
 
                   <div className="mt-6 space-y-4">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">Elenco atual</p>
+                      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">{t("Elenco atual")}</p>
                       <div className="mt-3 flex flex-wrap gap-2">
                         {game.currentRoster.map((player) => (
                           <span
@@ -477,12 +514,12 @@ export default function App() {
                     </div>
 
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">Principais feitos</p>
+                      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">{t("Principais feitos")}</p>
                       <ul className="mt-3 space-y-2 text-sm leading-7 text-zinc-200">
                         {game.achievements.slice(0, 3).map((achievement) => (
                           <li key={achievement} className="flex gap-2">
                             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A3FF12]" aria-hidden="true" />
-                            <span>{achievement}</span>
+                            <span>{t(achievement)}</span>
                           </li>
                         ))}
                       </ul>
@@ -499,7 +536,7 @@ export default function App() {
                       }}
                       className="inline-flex items-center gap-2 rounded-full bg-[#A3FF12] px-5 py-3 text-sm font-black text-zinc-950 transition hover:brightness-110"
                     >
-                      Explorar modalidade
+                      {t("Explorar modalidade")}
                       <MoveRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
@@ -509,20 +546,20 @@ export default function App() {
           </div>
         </section>
 
-        <PlayersHub />
+        <PlayersHub language={language} />
 
         <section id="arquivo-competitivo" className="scroll-mt-28 border-b border-white/10 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionTitle
-              kicker="Arquivo competitivo"
-              title="Explorador interativo da história da LOUD"
-              description="Selecione uma modalidade para ver descrição, status, elenco, staff, radar de mercado e uma tabela de resultados públicos verificados. Para histórico ainda mais extenso, o card também aponta para a base externa da modalidade."
+              kicker={t("Arquivo competitivo")}
+              title={t("Explorador interativo da história da LOUD")}
+              description={t("Selecione uma modalidade para ver descrição, status, elenco, staff, radar de mercado e uma tabela de resultados públicos verificados. Para histórico ainda mais extenso, o card também aponta para a base externa da modalidade.")}
             />
 
             <div className="mt-12 grid gap-8 lg:grid-cols-[0.34fr_0.66fr]">
               <aside className="space-y-4 rounded-[30px] border border-white/10 bg-white/[0.03] p-5">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">Escolha a modalidade</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">{t("Escolha a modalidade")}</p>
                 </div>
 
                 <div className="space-y-3">
@@ -543,7 +580,7 @@ export default function App() {
                         <div className="flex items-center justify-between gap-3">
                           <div>
                             <p className="text-lg font-black uppercase">{game.label}</p>
-                            <p className="mt-1 text-xs uppercase tracking-[0.2em] text-zinc-500">{game.currentRoster.length} nomes em destaque</p>
+                            <p className="mt-1 text-xs uppercase tracking-[0.2em] text-zinc-500">{game.currentRoster.length} {t("nomes em destaque")}</p>
                           </div>
                           <ChevronDown
                             className={`h-4 w-4 transition ${isActive ? "rotate-180 text-[#A3FF12]" : "text-zinc-500"}`}
@@ -561,17 +598,17 @@ export default function App() {
                   <div className="flex flex-col gap-5 border-b border-white/10 pb-6 lg:flex-row lg:items-start lg:justify-between">
                     <div className="space-y-3">
                       <span className="inline-flex items-center rounded-full border border-[#A3FF12]/25 bg-[#A3FF12]/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.22em] text-[#A3FF12]">
-                        {selectedGame.status}
+                        {t(selectedGame.status)}
                       </span>
                       <h3 className="text-3xl font-black uppercase text-white">{selectedGame.label}</h3>
-                      <p className="max-w-3xl text-sm leading-7 text-zinc-300">{selectedGame.description}</p>
+                      <p className="max-w-3xl text-sm leading-7 text-zinc-300">{t(selectedGame.description)}</p>
                     </div>
 
                     <ExternalAnchor
                       href={selectedGame.archiveUrl}
                       className="inline-flex items-center justify-center gap-2 rounded-full bg-[#A3FF12] px-5 py-3 text-sm font-black text-zinc-950 transition hover:brightness-110"
                     >
-                      Abrir base completa
+                      {t("Abrir base completa")}
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
                     </ExternalAnchor>
                   </div>
@@ -580,10 +617,10 @@ export default function App() {
                     <div className="rounded-[26px] border border-white/10 bg-zinc-950/70 p-5">
                       <div className="flex items-center gap-3">
                         <Users className="h-5 w-5 text-[#A3FF12]" aria-hidden="true" />
-                        <h4 className="text-lg font-black uppercase text-white">Elenco e staff</h4>
+                        <h4 className="text-lg font-black uppercase text-white">{t("Elenco e staff")}</h4>
                       </div>
                       <div className="mt-4">
-                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500">Jogadores</p>
+                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500">{t("Jogadores")}</p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {selectedGame.currentRoster.map((player) => (
                             <span
@@ -597,7 +634,7 @@ export default function App() {
                       </div>
 
                       <div className="mt-5">
-                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500">Comissão / apoio</p>
+                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500">{t("Comissão / apoio")}</p>
                         <ul className="mt-3 space-y-2 text-sm leading-7 text-zinc-300">
                           {selectedGame.staff.map((person) => (
                             <li key={person} className="flex gap-2">
@@ -612,13 +649,13 @@ export default function App() {
                     <div className="rounded-[26px] border border-white/10 bg-zinc-950/70 p-5">
                       <div className="flex items-center gap-3">
                         <Trophy className="h-5 w-5 text-[#A3FF12]" aria-hidden="true" />
-                        <h4 className="text-lg font-black uppercase text-white">Conquistas e radar</h4>
+                        <h4 className="text-lg font-black uppercase text-white">{t("Conquistas e radar")}</h4>
                       </div>
                       <ul className="mt-4 space-y-2 text-sm leading-7 text-zinc-200">
                         {selectedGame.achievements.map((item) => (
                           <li key={item} className="flex gap-2">
                             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A3FF12]" aria-hidden="true" />
-                            <span>{item}</span>
+                            <span>{t(item)}</span>
                           </li>
                         ))}
                       </ul>
@@ -626,9 +663,9 @@ export default function App() {
                       <div className="mt-5 rounded-[22px] border border-[#A3FF12]/25 bg-[#A3FF12]/10 p-4">
                         <div className="flex items-center gap-2">
                           <Radar className="h-4 w-4 text-[#A3FF12]" aria-hidden="true" />
-                          <p className="text-xs font-black uppercase tracking-[0.22em] text-[#A3FF12]">Possíveis novos players / mercado</p>
+                          <p className="text-xs font-black uppercase tracking-[0.22em] text-[#A3FF12]">{t("Possíveis novos players / mercado")}</p>
                         </div>
-                        <p className="mt-3 text-sm leading-7 text-zinc-100">{selectedGame.marketWatch}</p>
+                        <p className="mt-3 text-sm leading-7 text-zinc-100">{t(selectedGame.marketWatch)}</p>
                       </div>
                     </div>
                   </div>
@@ -636,12 +673,12 @@ export default function App() {
                   <div className="mt-6 rounded-[26px] border border-white/10 bg-zinc-950/70 p-5">
                     <div className="flex items-center gap-3">
                       <CalendarRange className="h-5 w-5 text-[#A3FF12]" aria-hidden="true" />
-                      <h4 className="text-lg font-black uppercase text-white">Últimas movimentações oficiais</h4>
+                      <h4 className="text-lg font-black uppercase text-white">{t("Últimas movimentações oficiais")}</h4>
                     </div>
                     <div className="mt-4 grid gap-3 lg:grid-cols-2">
                       {selectedGame.recentMoves.map((move) => (
                         <div key={move} className="rounded-[20px] border border-white/10 bg-white/[0.03] p-4 text-sm leading-7 text-zinc-200">
-                          {move}
+                          {t(move)}
                         </div>
                       ))}
                     </div>
@@ -651,8 +688,8 @@ export default function App() {
                 <article className="rounded-[30px] border border-white/10 bg-white/[0.03] p-6">
                   <div className="flex flex-col gap-5 border-b border-white/10 pb-5 lg:flex-row lg:items-end lg:justify-between">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">Resultados públicos verificados</p>
-                      <h4 className="mt-2 text-2xl font-black uppercase text-white">Arquivo resumido de {selectedGame.label}</h4>
+                      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">{t("Resultados públicos verificados")}</p>
+                      <h4 className="mt-2 text-2xl font-black uppercase text-white">{t("Arquivo resumido de")} {selectedGame.label}</h4>
                     </div>
 
                     <div className="flex flex-wrap gap-2">
@@ -679,10 +716,10 @@ export default function App() {
 
                   <div className="mt-6 overflow-hidden rounded-[24px] border border-white/10">
                     <div className="hidden grid-cols-[0.92fr_0.72fr_1.15fr_1.8fr] gap-4 border-b border-white/10 bg-zinc-950/80 px-5 py-4 text-[11px] font-black uppercase tracking-[0.22em] text-zinc-500 md:grid">
-                      <span>Data</span>
-                      <span>Colocação</span>
-                      <span>Evento</span>
-                      <span>Leitura rápida</span>
+                      <span>{t("Data")}</span>
+                      <span>{t("Colocação")}</span>
+                      <span>{t("Evento")}</span>
+                      <span>{t("Leitura rápida")}</span>
                     </div>
 
                     <div className="divide-y divide-white/10">
@@ -690,28 +727,28 @@ export default function App() {
                         filteredResults.map((result) => (
                           <div key={result.date + result.event} className="grid gap-3 bg-white/[0.02] px-5 py-5 md:grid-cols-[0.92fr_0.72fr_1.15fr_1.8fr] md:items-start md:gap-4">
                             <div>
-                              <p className="text-[11px] font-black uppercase tracking-[0.2em] text-zinc-500 md:hidden">Data</p>
+                              <p className="text-[11px] font-black uppercase tracking-[0.2em] text-zinc-500 md:hidden">{t("Data")}</p>
                               <p className="text-sm font-bold text-white">{result.date}</p>
                             </div>
                             <div>
-                              <p className="text-[11px] font-black uppercase tracking-[0.2em] text-zinc-500 md:hidden">Colocação</p>
+                              <p className="text-[11px] font-black uppercase tracking-[0.2em] text-zinc-500 md:hidden">{t("Colocação")}</p>
                               <p className="inline-flex rounded-full border border-[#A3FF12]/25 bg-[#A3FF12]/10 px-3 py-1 text-xs font-black uppercase text-[#A3FF12]">
-                                {result.place}
+                                {t(result.place)}
                               </p>
                             </div>
                             <div>
-                              <p className="text-[11px] font-black uppercase tracking-[0.2em] text-zinc-500 md:hidden">Evento</p>
+                              <p className="text-[11px] font-black uppercase tracking-[0.2em] text-zinc-500 md:hidden">{t("Evento")}</p>
                               <p className="text-sm font-bold text-white">{result.event}</p>
                             </div>
                             <div>
-                              <p className="text-[11px] font-black uppercase tracking-[0.2em] text-zinc-500 md:hidden">Leitura rápida</p>
-                              <p className="text-sm leading-7 text-zinc-300">{result.note}</p>
+                              <p className="text-[11px] font-black uppercase tracking-[0.2em] text-zinc-500 md:hidden">{t("Leitura rápida")}</p>
+                              <p className="text-sm leading-7 text-zinc-300">{t(result.note)}</p>
                             </div>
                           </div>
                         ))
                       ) : (
                         <div className="px-5 py-10 text-sm text-zinc-300">
-                          Nenhum resultado dessa modalidade foi encontrado para o filtro de ano selecionado.
+                          {t("Nenhum resultado dessa modalidade foi encontrado para o filtro de ano selecionado.")}
                         </div>
                       )}
                     </div>
@@ -725,9 +762,9 @@ export default function App() {
         <section id="redes-fontes" className="scroll-mt-28 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionTitle
-              kicker="Redes & fontes"
-              title="Canais oficiais, creators associados e base de pesquisa"
-              description="As redes abaixo ajudam o usuário a chegar às páginas legítimas da marca. As fontes listadas são as bases públicas usadas para montar este arquivo. Quando o histórico completo de cada modalidade extrapola o espaço de uma landing page, os links diretos levam para o repositório consultado."
+              kicker={t("Redes & fontes")}
+              title={t("Canais oficiais, creators associados e base de pesquisa")}
+              description={t("As redes abaixo ajudam o usuário a chegar às páginas legítimas da marca. As fontes listadas são as bases públicas usadas para montar este arquivo. Quando o histórico completo de cada modalidade extrapola o espaço de uma landing page, os links diretos levam para o repositório consultado.")}
             />
 
             <div className="mt-12 grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
@@ -737,8 +774,8 @@ export default function App() {
                     <Globe className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">Presença digital</p>
-                    <h3 className="text-2xl font-black uppercase text-white">Redes e canais relevantes</h3>
+                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">{t("Presença digital")}</p>
+                    <h3 className="text-2xl font-black uppercase text-white">{t("Redes e canais relevantes")}</h3>
                   </div>
                 </div>
 
@@ -757,7 +794,7 @@ export default function App() {
                               <Icon className="h-5 w-5" aria-hidden="true" />
                             </div>
                             <div>
-                              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">{item.kind}</p>
+                              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">{t(item.kind)}</p>
                               <h4 className="mt-1 text-lg font-black uppercase text-white">{item.label}</h4>
                               <p className="mt-2 text-sm text-zinc-300">{item.handle}</p>
                             </div>
@@ -776,8 +813,8 @@ export default function App() {
                     <Newspaper className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">Transparência editorial</p>
-                    <h3 className="text-2xl font-black uppercase text-white">Fontes consultadas</h3>
+                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">{t("Transparência editorial")}</p>
+                    <h3 className="text-2xl font-black uppercase text-white">{t("Fontes consultadas")}</h3>
                   </div>
                 </div>
 
@@ -791,7 +828,7 @@ export default function App() {
                       <div className="flex items-start justify-between gap-4">
                         <div>
                           <h4 className="text-base font-black uppercase text-white">{source.name}</h4>
-                          <p className="mt-3 text-sm leading-7 text-zinc-300">{source.note}</p>
+                          <p className="mt-3 text-sm leading-7 text-zinc-300">{t(source.note)}</p>
                         </div>
                         <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-zinc-500" aria-hidden="true" />
                       </div>
@@ -802,7 +839,7 @@ export default function App() {
             </div>
           </div>
         </section>
-        <LegalPages />
+        <LegalPages language={language} />
       </main>
 
       <footer className="border-t border-white/10 bg-black/40">
@@ -811,8 +848,7 @@ export default function App() {
             <div className="space-y-3">
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">LOUD Archive</p>
               <p className="max-w-3xl text-sm leading-7 text-zinc-300">
-                Conteúdo consolidado com base em fontes públicas verificáveis até {siteMeta.updatedAt}. Este site
-                evita transformar especulação em fato e usa apenas links externos destacados e protegidos.
+                {t("Conteúdo consolidado com base em fontes públicas verificáveis até ")}{t(siteMeta.updatedAt)}. {t("Este site evita transformar especulação em fato e usa apenas links externos destacados e protegidos.")}
               </p>
             </div>
 
@@ -821,32 +857,32 @@ export default function App() {
                 href="#hero"
                 className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-bold text-white transition hover:border-[#A3FF12]/40 hover:text-[#A3FF12]"
               >
-                Voltar ao topo
+                {t("Voltar ao topo")}
               </a>
               <a
                 href="#politica-de-privacidade"
                 className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-bold text-white transition hover:border-[#A3FF12]/40 hover:text-[#A3FF12]"
               >
-                Privacidade
+                {t("Privacidade")}
               </a>
               <a
                 href="#termos-de-servico"
                 className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-bold text-white transition hover:border-[#A3FF12]/40 hover:text-[#A3FF12]"
               >
-                Termos de serviço
+                {t("Termos de serviço")}
               </a>
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new Event("open-cookie-preferences"))}
                 className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-bold text-white transition hover:border-[#A3FF12]/40 hover:text-[#A3FF12]"
               >
-                Preferências de privacidade
+                {t("Preferências de privacidade")}
               </button>
               <ExternalAnchor
                 href="https://loud.gg/"
                 className="inline-flex items-center gap-2 rounded-full bg-[#A3FF12] px-4 py-2 text-sm font-black text-zinc-950 transition hover:brightness-110"
               >
-                Acessar LOUD oficial
+                {t("Acessar LOUD oficial")}
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </ExternalAnchor>
             </div>
@@ -854,7 +890,7 @@ export default function App() {
 
           <div className="border-t border-white/10 pt-6">
             <div className="space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">Desenvolvido por:</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">{t("Desenvolvido por:")}</p>
               <div>
                 <ExternalAnchor
                   href="https://x.com/nmixbay"
@@ -869,7 +905,7 @@ export default function App() {
           </div>
         </div>
       </footer>
-      <CookieConsent onConsentChange={handleConsentChange} />
+      <CookieConsent language={language} onConsentChange={handleConsentChange} />
     </div>
     </>
   );
