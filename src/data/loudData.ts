@@ -435,6 +435,7 @@ export const loudGames: GameData[] = [
         event: "CBLOL 2026 Split 2",
         note: "A equipe da LOUD terminou em 3º lugar no CBLOL 2026 Split 2 após uma campanha de altos e baixos.",
       },
+
     ],
   },
   {
