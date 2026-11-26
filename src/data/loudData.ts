@@ -189,7 +189,7 @@ export const loudGames: GameData[] = [
       "16/06/2026: Jhan, novo assistant coach, entrou no dia 16 de junho de 2026, logo após a conquista da FFWS Brazil Split 1.",
     ],
     marketWatch:
-      "A apuração pública até setembro de 2026 mostra a LOUD já reconstruída para a temporada; não apareceu rumor confiável e amplamente corroborado de novo reforço além do elenco oficial de janeiro.",
+      "A apuração pública até novembro de 2026 mostra a LOUD já reconstruída para a temporada; não apareceu rumor confiável e amplamente corroborado de novo reforço além do elenco oficial de janeiro.",
     archiveUrl: "https://liquipedia.net/freefire/LOUD/Results",
     results: [
       {
@@ -330,7 +330,7 @@ export const loudGames: GameData[] = [
       "05/11/2026: A LOUD oficializa a saída do head coach Raise, após uma campanha instável no CBLOL 2026 Split 2, encerrando o ciclo do treinador na organização.",
     ],
     marketWatch:
-      "Até junho de 2026, o que existe em fonte pública é basicamente janela já concluída: a LOUD já oficializou as últimas entradas e não apareceu rumor sólido extra que mereça ser tratado como provável reforço.",
+      "Até novembro de 2026, o que existe em fonte pública é basicamente janela já concluída: a LOUD já oficializou as últimas entradas e não apareceu rumor sólido extra que mereça ser tratado como provável reforço.",
     archiveUrl: "https://liquipedia.net/leagueoflegends/LOUD/Results",
     results: [
       {
@@ -467,7 +467,7 @@ export const loudGames: GameData[] = [
       "13/11/2026: A LOUD oficializa a saída de Darker após uma grande campanha no Champions Shanghai 2026, encerrando o ciclo do jogador na organização.",
     ],
     marketWatch:
-      "É a modalidade com mercado mais sensível da LOUD neste momento. Há sinais de janela ainda viva após a saída de pANcada, mas, até junho de 2026, a apuração pública não encontrou um novo nome fortemente confirmado além das entradas já oficializadas de Darker e erde. Este site não trata especulação fraca como fato.",
+      "É a modalidade com mercado mais sensível da LOUD neste momento. Há sinais de janela ainda viva após a saída de Darker, mas, até novembro de 2026, a apuração pública não encontrou um novo nome fortemente confirmado além das entradas já oficializadas de Darker e erde. Este site não trata especulação fraca como fato.",
     archiveUrl: "https://liquipedia.net/valorant/LOUD/Results",
     results: [
       {
@@ -719,7 +719,7 @@ export const loudGames: GameData[] = [
       "20/03/2026: chegaram Gabu, resetz e Stemp.",
     ],
     marketWatch:
-      "O R6 é uma das frentes mais mutáveis da LOUD. Mesmo assim, até junho de 2026, o que aparece de forma pública e sólida são as mudanças já confirmadas em março; não surgiu, na apuração, um novo nome tratado amplamente como contratação iminente.",
+      "O R6 é uma das frentes mais mutáveis da LOUD. Mesmo assim, até novembro de 2026, o que aparece de forma pública e sólida são as mudanças já confirmadas em março; não surgiu, na apuração, um novo nome tratado amplamente como contratação iminente.",
     archiveUrl: "https://liquipedia.net/rainbowsix/LOUD",
     results: [
       {
@@ -778,7 +778,7 @@ export const loudGames: GameData[] = [
       "16/11/2026: A LOUD se despede de Mack, que deixa a organização após uma campanha de sucesso no FNCS Major 2 de 2026.",
     ],
     marketWatch:
-      "A LOUD voltou a trabalhar com um núcleo menor. Na apuração pública não apareceram rumores fortes de terceira peça permanente para o projeto além do Diguera e do mack como faces mais visíveis do momento.",
+      "A LOUD voltou a trabalhar com um núcleo menor. Na apuração pública não apareceram rumores fortes de segunda peça permanente para o projeto além do Diguera como faces mais visíveis do momento.",
     archiveUrl: "https://liquipedia.net/fortnite/LOUD",
     results: [
       {
