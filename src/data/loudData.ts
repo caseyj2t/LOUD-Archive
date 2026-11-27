@@ -311,8 +311,8 @@ export const loudGames: GameData[] = [
     description:
       "A divisão de LoL transformou a LOUD em referência de franquia no Brasil, com uma sequência histórica de títulos no CBLOL.",
     status: "Ativa — disputa o ecossistema regional sul-americano em meio à transição do CBLOL para o modelo LTA.",
-    currentRoster: ["Xyno", "Sinatra", "Kaze", "Rabelo", "uZent"],
-    staff: ["- (head coach)", "-(assistant/strategic staff)"],
+    currentRoster: ["Xyno", "Sinatra", "Kaze", "Ceo", "uZent"],
+    staff: ["Tiobenlol (head coach)", "Croc (assistant/strategic staff)"],
     achievements: [
       "Campeã do CBLOL 2022 Split 2.",
       "Campeã do CBLOL 2023 Split 1.",
