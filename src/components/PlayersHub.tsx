@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   Award,
   CalendarDays,
@@ -152,7 +153,7 @@ function PlayerModal({ player, onClose, language }: { player: Player; onClose: (
     };
   }, [onClose]);
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-md"
       role="dialog"
@@ -231,7 +232,8 @@ function PlayerModal({ player, onClose, language }: { player: Player; onClose: (
           </p>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
