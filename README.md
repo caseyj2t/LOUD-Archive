@@ -72,45 +72,6 @@ O conteúdo é organizado a partir de dados estáticos da aplicação e apresent
 - PostCSS e Autoprefixer
 - ESLint não está configurado no projeto atual.
 
-## Como executar
-
-Pré-requisitos:
-
-- Node.js 24 ou versão compatível.
-- npm.
-
-Instale as dependências:
-
-```bash
-npm install
-```
-
-Inicie o servidor de desenvolvimento:
-
-```bash
-npm run dev
-```
-
-Crie a versão de produção:
-
-```bash
-npm run build
-```
-
-Visualize a build de produção:
-
-```bash
-npm run preview
-```
-
-## Scripts disponíveis
-
-| Comando | Descrição |
-| --- | --- |
-| `npm run dev` | Inicia o servidor de desenvolvimento do Vite. |
-| `npm run build` | Gera os arquivos otimizados para produção. |
-| `npm run preview` | Disponibiliza localmente a build gerada. |
-
 ## Estrutura do projeto
 
 ```text
