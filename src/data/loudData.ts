@@ -328,6 +328,7 @@ export const loudGames: GameData[] = [
       "01/07/2026: saídas confirmadas de Envy (mid) e Bull (ADC) da equipe.",
       "10/07/2026: Chegada de Kaze, o novo mid laner da LOUD, para substituir Envy e Rabelo para o lugar do Bull.",
       "05/11/2026: A LOUD oficializa a saída do head coach Raise, após uma campanha instável no CBLOL 2026 Split 2, encerrando o ciclo do treinador na organização.",
+      "02/12/2026: A LOUD anuncia a saída de Rabelo da equipe.",
     ],
     marketWatch:
       "Até novembro de 2026, o que existe em fonte pública é basicamente janela já concluída: a LOUD já oficializou as últimas entradas e não apareceu rumor sólido extra que mereça ser tratado como provável reforço.",
