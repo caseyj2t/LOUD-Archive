@@ -303,6 +303,13 @@ export const loudGames: GameData[] = [
         event: "FFWS Brazil 2026 Split 2",
         note: "A LOUD terminou em 2º lugar na FFWS Brazil 2026 Split 2, mantendo-se entre os protagonistas do cenário nacional.",
       },
+
+      {
+        date: "28/11/2026",
+        place: "3º",
+        event: "Free Fire World Series - Global Finals 2026",
+        note: "A LOUD terminou em 3º lugar na Free Fire World Series - Global Finals 2026, mantendo-se entre os protagonistas do cenário internacional.",
+      },
     ],
   },
   {
