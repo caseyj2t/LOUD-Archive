@@ -445,7 +445,7 @@ export const loudGames: GameData[] = [
     description:
       "A divisão mais internacionalmente vitoriosa da LOUD e um dos capítulos mais importantes da história do esporte eletrônico brasileiro.",
     status: "Ativa — segue no circuito VCT Americas, mesmo após grande reformulação em 2025 e 2026.",
-    currentRoster: ["Davih", "Cortezia", "Tkzin", "Basic", "Artzim"],
+    currentRoster: ["Davih", "Cortezia", "Tkzin", "Basic", "Artzin"],
     staff: ["Romanilly (head coach)", "Bati (assistant coach)", "Wenty (manager)"],
     achievements: [
       "Campeã do VCT Brazil Stage 1 2022.",
@@ -467,6 +467,7 @@ export const loudGames: GameData[] = [
       "16/07/2026: Davih é oficializado como novo Iniciador da LOUD, substituindo Cauanzin no roster principal.",
       "13/11/2026: A LOUD oficializa a saída de Darker após uma grande campanha no Champions Shanghai 2026, encerrando o ciclo do jogador na organização.",
       '26/11/2026: A LOUD anunciou a saída de Lukxo e Erde da equipe de valorant, assim finalizando o ciclo de ambos na organização.',
+      "04/12/2026: Cortezia, Basic e Artzin entram no roster principal da LOUD, completando a reformulação do time de VALORANT para o ano de 2027.",
     ],
     marketWatch:
       "É a modalidade com mercado mais sensível da LOUD neste momento. Há sinais de janela ainda viva após a saída de Darker, mas, até novembro de 2026, a apuração pública não encontrou um novo nome fortemente confirmado além das entradas já oficializadas de Darker e erde. Este site não trata especulação fraca como fato.",
