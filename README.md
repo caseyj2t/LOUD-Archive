@@ -70,7 +70,6 @@ O conteúdo é organizado a partir de dados estáticos da aplicação e apresent
 - Node.js
 - npm
 - PostCSS e Autoprefixer
-- ESLint não está configurado no projeto atual.
 
 ## Estrutura do projeto
 
