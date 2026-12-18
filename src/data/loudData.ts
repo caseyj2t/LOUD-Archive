@@ -181,6 +181,7 @@ export const loudGames: GameData[] = [
       "Campeã da LBFF 2022 Série A - Etapa 1.",
       "Campeã da LBFF 2023 Série A - Etapa 1.",
       "Campeã da Free Fire World Series Brazil 2026 Split 1.",
+      "Campeã do Free Fire Clash Masters Split 1 2026.",
     ],
     recentMoves: [
       "16/12/2025: grande reformulação do elenco anterior.",
@@ -312,6 +313,15 @@ export const loudGames: GameData[] = [
         event: "Free Fire World Series - Global Finals 2026",
         note: "A LOUD terminou em 3º lugar na Free Fire World Series - Global Finals 2026, mantendo-se entre os protagonistas do cenário internacional.",
       },
+
+      {
+        date: "16/12/2026",
+        place: "4º",
+        event: "FFCM 2026 Split 2",
+        note: "A LOUD terminou em 4º lugar na FFCM 2026 Split 2, encerrando o ciclo do time de Free Fire no ano de 2026.",
+      },
+
+
     ],
   },
   {
@@ -615,6 +625,14 @@ export const loudGames: GameData[] = [
         event: "Champions Shanghai 2026",
         note: "A LOUD conquista o Champions e consolida o Bi Campeonato Mundial de VALORANT, derrotando a Vitallity por 3-1 na final.",
       },
+
+      {
+        date: "12/12/2026",
+        place: "4º",
+        event: "RedBull Home Ground 2026",
+        note: "A LOUD terminou em 4º lugar no RedBull Home Ground 2026, após perder para a equipe da Fnatic, encerrando o ciclo do torneio para a organização.",
+      },
+
     ],
   },
   {
