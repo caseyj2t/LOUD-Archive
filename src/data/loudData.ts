@@ -187,7 +187,7 @@ export const loudGames: GameData[] = [
       "28/01/2026: entrada de Bzp10, Hak, Trap, GUAXA7, Nickz7 e JOKER.",
       "31/05/2026: título da FFWS Brazil 2026 Split 1.",
       "16/06/2026: Jhan, novo assistant coach, entrou no dia 16 de junho de 2026, logo após a conquista da FFWS Brazil Split 1.",
-      "16/12/2026: a LOUD cai para a Alpha7 e é eliminada da FFCM split 2, encerrando o ciclo do time de Free Fire em no ano de 2026.",
+      "16/12/2026: a LOUD cai para a Alpha7 e é eliminada da FFCM split 2, encerrando o ciclo do time de Free Fire no ano de 2026.",
       "18/12/2026: a LOUD anuncia a saída de Hak, o reserva da equipe de Free Fire, encerrando o ciclo do jogador na organização.",
     ],
     marketWatch:
