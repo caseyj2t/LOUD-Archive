@@ -173,7 +173,7 @@ export const loudGames: GameData[] = [
     description:
       "Modalidade fundadora da história competitiva da LOUD e uma das maiores responsáveis pelo crescimento da marca no Brasil.",
     status: "Ativa — equipe joga sob a nomenclatura LOUD Snickers em 2026 por motivo de patrocínio.",
-    currentRoster: ["Bzp10", "GUAXA7", "Hak", "Nickz7", "Trap"],
+    currentRoster: ["Bzp10", "GUAXA7", "-", "Nickz7", "Trap"],
     staff: ["JOKER (coach) ", "Jhan (assistant coach)"],
     achievements: [
       "Campeã da Copa América 2020.",
@@ -187,6 +187,8 @@ export const loudGames: GameData[] = [
       "28/01/2026: entrada de Bzp10, Hak, Trap, GUAXA7, Nickz7 e JOKER.",
       "31/05/2026: título da FFWS Brazil 2026 Split 1.",
       "16/06/2026: Jhan, novo assistant coach, entrou no dia 16 de junho de 2026, logo após a conquista da FFWS Brazil Split 1.",
+      "16/12/2026: a LOUD cai para a Alpha7 e é eliminada da FFCM split 2, encerrando o ciclo do time de Free Fire em no ano de 2026.",
+      "18/12/2026: a LOUD anuncia a saída de Hak, o reserva da equipe de Free Fire, encerrando o ciclo do jogador na organização.",
     ],
     marketWatch:
       "A apuração pública até novembro de 2026 mostra a LOUD já reconstruída para a temporada; não apareceu rumor confiável e amplamente corroborado de novo reforço além do elenco oficial de janeiro.",
@@ -475,6 +477,7 @@ export const loudGames: GameData[] = [
       "13/11/2026: A LOUD oficializa a saída de Darker após uma grande campanha no Champions Shanghai 2026, encerrando o ciclo do jogador na organização.",
       '26/11/2026: A LOUD anunciou a saída de Lukxo e Erde da equipe de valorant, assim finalizando o ciclo de ambos na organização.',
       "04/12/2026: Cortezia, Basic e Artzin entram no roster principal da LOUD, completando a reformulação do time de VALORANT para o ano de 2027.",
+      "12/12/2026: A LOUD encerra a sua participação no RedBull Home Ground em 4º lugar, após perder para a equipe da Fnatic, encerrando o ciclo do torneio para a organização.",
     ],
     marketWatch:
       "É a modalidade com mercado mais sensível da LOUD neste momento. Há sinais de janela ainda viva após a saída de Darker, mas, até novembro de 2026, a apuração pública não encontrou um novo nome fortemente confirmado além das entradas já oficializadas de Darker e erde. Este site não trata especulação fraca como fato.",
