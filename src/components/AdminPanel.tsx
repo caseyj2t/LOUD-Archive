@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { ArrowLeft, LogOut, Plus, Save, ShieldCheck, Trash2 } from "lucide-react";
@@ -26,6 +26,7 @@ const inputClass =
   "w-full rounded-xl border border-white/10 bg-zinc-950 px-4 py-3 text-sm text-white outline-none transition focus:border-[#A3FF12]/60 focus:ring-2 focus:ring-[#A3FF12]/15";
 const buttonClass =
   "inline-flex items-center justify-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-sm font-bold text-white transition hover:border-[#A3FF12]/40 hover:text-[#A3FF12] disabled:cursor-not-allowed disabled:opacity-50";
+type MfaStage = "none" | "enroll" | "challenge";
 
 function entriesFor(content: SiteContent, section: ContentSection): ContentItem[] {
   switch (section) {
@@ -89,6 +90,11 @@ export default function AdminPanel() {
   const [password, setPassword] = useState("");
   const [recoveryMode, setRecoveryMode] = useState(false);
   const [recoverySent, setRecoverySent] = useState(false);
+  const [mfaStage, setMfaStage] = useState<MfaStage>("none");
+  const [mfaFactorId, setMfaFactorId] = useState("");
+  const [mfaQrCode, setMfaQrCode] = useState("");
+  const [mfaSecret, setMfaSecret] = useState("");
+  const [mfaCode, setMfaCode] = useState("");
   const [content, setContent] = useState<SiteContent>(createDefaultContent);
   const [hasRemoteContent, setHasRemoteContent] = useState(false);
   const [section, setSection] = useState<ContentSection>("modalities");
@@ -98,17 +104,69 @@ export default function AdminPanel() {
   const [errorMessage, setErrorMessage] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
+  const initialSessionHandled = useRef(false);
 
   const loadSession = useCallback(async (nextSession: Session | null) => {
     setSession(nextSession);
     setIsAdmin(false);
     if (!nextSession || !supabase) {
+      setMfaStage("none");
+      setMfaFactorId("");
+      setMfaQrCode("");
+      setMfaSecret("");
+      setMfaCode("");
       setCheckingSession(false);
       return;
     }
 
     setCheckingSession(true);
     try {
+      const { data: assurance, error: assuranceError } =
+        await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (assuranceError) throw assuranceError;
+
+      if (assurance.currentLevel !== "aal2") {
+        const { data: factors, error: factorsError } = await supabase.auth.mfa.listFactors();
+        if (factorsError) throw factorsError;
+
+        const verifiedTotp = factors.totp[0];
+        if (verifiedTotp) {
+          setMfaStage("challenge");
+          setMfaFactorId(verifiedTotp.id);
+          setMfaQrCode("");
+          setMfaSecret("");
+          setMfaCode("");
+          setErrorMessage("");
+          return;
+        }
+
+        const pendingTotpFactors = factors.all.filter(
+          (factor) => factor.factor_type === "totp" && factor.status === "unverified"
+        );
+        for (const factor of pendingTotpFactors) {
+          const { error } = await supabase.auth.mfa.unenroll({ factorId: factor.id });
+          if (error) throw error;
+        }
+
+        const { data: enrollment, error: enrollmentError } = await supabase.auth.mfa.enroll({
+          factorType: "totp",
+          friendlyName: "LOUD Archive Admin",
+        });
+        if (enrollmentError) throw enrollmentError;
+
+        setMfaStage("enroll");
+        setMfaFactorId(enrollment.id);
+        setMfaQrCode(enrollment.totp.qr_code);
+        setMfaSecret(enrollment.totp.secret);
+        setMfaCode("");
+        setErrorMessage("");
+        return;
+      }
+
+      setMfaStage("none");
+      setMfaFactorId("");
+      setMfaQrCode("");
+      setMfaSecret("");
       const { data, error } = await supabase.rpc("is_site_admin");
       if (error) throw error;
       if (!data) {
@@ -129,6 +187,7 @@ export default function AdminPanel() {
       );
     } catch (error) {
       console.error("Falha ao validar acesso administrativo ou carregar o conteúdo.", error);
+      setMfaStage("none");
       setErrorMessage(error instanceof Error ? error.message : "Não foi possível validar seu acesso.");
     } finally {
       setCheckingSession(false);
@@ -144,7 +203,11 @@ export default function AdminPanel() {
     let active = true;
     const { data: authListener } = supabase.auth.onAuthStateChange((event, nextSession) => {
       if (!active) return;
-      if (event === "INITIAL_SESSION" || event === "SIGNED_OUT") {
+      if (event === "INITIAL_SESSION") {
+        if (initialSessionHandled.current) return;
+        initialSessionHandled.current = true;
+        window.setTimeout(() => void loadSession(nextSession), 0);
+      } else if (event === "SIGNED_OUT") {
         void loadSession(nextSession);
       } else {
         setSession(nextSession);
@@ -178,6 +241,31 @@ export default function AdminPanel() {
     } catch (error) {
       console.error("Falha no login administrativo.", error);
       setErrorMessage(error instanceof Error ? error.message : "Não foi possível entrar.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function verifyMfa(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase || !mfaFactorId) return;
+    setBusy(true);
+    setErrorMessage("");
+    try {
+      const { error } = await supabase.auth.mfa.challengeAndVerify({
+        factorId: mfaFactorId,
+        code: mfaCode,
+      });
+      if (error) throw error;
+
+      setMfaCode("");
+      const { data, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError) throw sessionError;
+      if (!data.session) throw new Error("A sessão MFA não foi criada. Entre novamente.");
+      await loadSession(data.session);
+    } catch (error) {
+      console.error("Falha na verificação MFA.", error);
+      setErrorMessage(error instanceof Error ? error.message : "Não foi possível verificar o código.");
     } finally {
       setBusy(false);
     }
@@ -325,6 +413,11 @@ export default function AdminPanel() {
     }
     setIsAdmin(false);
     setSession(null);
+    setMfaStage("none");
+    setMfaFactorId("");
+    setMfaQrCode("");
+    setMfaSecret("");
+    setMfaCode("");
     setNotice("");
   }
 
@@ -357,6 +450,59 @@ export default function AdminPanel() {
           </section>
         ) : checkingSession ? (
           <p role="status" className="text-zinc-300">Verificando sessão e permissões...</p>
+        ) : mfaStage !== "none" ? (
+          <form onSubmit={verifyMfa} className="mx-auto max-w-xl space-y-5 rounded-3xl border border-white/10 bg-white/[0.03] p-6">
+            <div className="flex items-center gap-3">
+              <ShieldCheck className="h-6 w-6 text-[#A3FF12]" aria-hidden="true" />
+              <h2 className="text-xl font-black">
+                {mfaStage === "enroll" ? "Ative a verificação em duas etapas" : "Verificação em duas etapas"}
+              </h2>
+            </div>
+            {mfaStage === "enroll" ? (
+              <div className="space-y-4">
+                <p className="text-sm leading-6 text-zinc-300">
+                  Escaneie o QR code com um aplicativo autenticador. Depois, informe o código de 6 dígitos para concluir a ativação.
+                </p>
+                <img
+                  src={mfaQrCode}
+                  alt="QR code para configurar o autenticador"
+                  className="mx-auto h-52 w-52 rounded-xl bg-white p-3"
+                />
+                <details className="rounded-xl border border-white/10 p-4">
+                  <summary className="cursor-pointer text-sm font-semibold text-zinc-300">Não consegue escanear?</summary>
+                  <p className="mt-3 text-xs text-zinc-400">Insira esta chave manualmente no aplicativo autenticador:</p>
+                  <code className="mt-2 block break-all rounded-lg bg-zinc-950 p-3 text-sm text-[#A3FF12]">{mfaSecret}</code>
+                </details>
+              </div>
+            ) : (
+              <p className="text-sm leading-6 text-zinc-300">
+                Informe o código atual de 6 dígitos do seu aplicativo autenticador para liberar o painel.
+              </p>
+            )}
+            <label className="block space-y-2 text-sm font-semibold">
+              Código do autenticador
+              <input
+                autoComplete="one-time-code"
+                autoFocus
+                className={inputClass}
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]{6}"
+                maxLength={6}
+                minLength={6}
+                required
+                value={mfaCode}
+                onChange={(event) => setMfaCode(event.currentTarget.value.replace(/\D/g, "").slice(0, 6))}
+              />
+            </label>
+            {errorMessage && <p role="alert" className="rounded-xl border border-red-400/30 bg-red-400/10 p-3 text-sm text-red-200">{errorMessage}</p>}
+            <button disabled={busy || mfaCode.length !== 6} type="submit" className="w-full rounded-full bg-[#A3FF12] px-5 py-3 text-sm font-black text-zinc-950 disabled:opacity-50">
+              {busy ? "Verificando..." : mfaStage === "enroll" ? "Ativar e continuar" : "Verificar código"}
+            </button>
+            <p className="text-xs leading-5 text-zinc-500">
+              Se perder acesso ao autenticador, um administrador do projeto Supabase precisará ajudar a recuperar a conta.
+            </p>
+          </form>
         ) : !isAdmin ? (
           recoveryMode ? (
             <form onSubmit={sendPasswordRecovery} className="mx-auto max-w-md space-y-5 rounded-3xl border border-white/10 bg-white/[0.03] p-6">
