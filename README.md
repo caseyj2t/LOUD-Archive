@@ -115,28 +115,6 @@ vite.config.ts
 - `index.css`: estilos globais e classes visuais do projeto.
 - `vite.config.ts`: configuração do Vite, React, Tailwind CSS e saída de arquivo único.
 
-## Configuração do painel administrativo
-
-O painel usa Supabase Auth e Postgres; a autorização de escrita é verificada no banco por RLS, não apenas pelo React.
-
-1. Crie um projeto Supabase e execute a migration `202612210001_admin_content.sql`. Se ela já foi aplicada, não é necessário executá-la novamente.
-2. No Supabase, habilite o fator **Authenticator App / TOTP** em **Authentication → Multi-Factor Authentication**, habilite **Require current password when changing password** nas configurações de Auth e desative o cadastro público. Crie as contas administrativas individualmente em **Authentication → Users** e use senhas fortes.
-3. Conceda acesso somente às contas autorizadas, executando no SQL Editor (substitua pelo UUID copiado da conta):
-
-   ```sql
-   insert into public.admin_users (user_id)
-   values ('UUID-DO-USUARIO');
-   ```
-
-4. Configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no ambiente local e no provedor de hospedagem. O valor anon/public ou publishable pode ser usado no navegador graças às políticas RLS; nunca configure a `service_role` key no frontend.
-5. Em **Authentication → URL Configuration → Redirect URLs**, permita `http://localhost:5173/admin/reset-password`, `http://127.0.0.1:5173/admin/reset-password` e `https://SEU-DOMINIO/admin/reset-password`.
-6. Antes de liberar o painel atualizado, execute `202612210002_require_admin_aal2.sql` e `202612210003_admin_audit.sql`, nessa ordem. A primeira exige `aal2` nas políticas; a segunda cria a auditoria protegida por RLS.
-7. Publique/reinicie o site e acesse `/admin`. No primeiro login, configure um autenticador TOTP pelo QR code e confirme o código de 6 dígitos; nos próximos logins, informe o código do autenticador. Em **Administração → Configurações**, altere a senha informando a senha atual e uma nova senha de pelo menos 12 caracteres. A área **Auditoria** registra logins bem-sucedidos, mudanças de senha e publicações, incluindo o responsável e os dados de conteúdo antes/depois. Use **Esqueci minha senha** para solicitar um link; ele abre `/admin/reset-password`. No primeiro acesso, os dados estáticos atuais são carregados como base; clique em **Publicar alterações** para inicializar o conteúdo no Supabase.
-
-Guarde acesso administrativo ao projeto Supabase para recuperação caso o autenticador seja perdido. Não remova nem recrie a conta para recuperar o fator: a autorização em `admin_users` está vinculada ao UUID.
-
-O painel oferece formulários organizados por tipo de conteúdo, com listas e resultados competitivos editáveis individualmente. As alterações só ficam públicas depois de publicadas. Contas sem entrada em `admin_users` não podem alterar conteúdo nem ler linhas não publicadas, mesmo que consigam criar uma conta no Auth.
-
 ## Privacidade e fontes
 
 O site público não possui formulários de cadastro ou compras. O login é restrito ao painel administrativo e não há cadastro público pelo site. Google Analytics e cookies publicitários não são utilizados.
