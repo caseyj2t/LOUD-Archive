@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { ArrowLeft, LogOut, Plus, Save, ShieldCheck, Trash2 } from "lucide-react";
+import { ArrowLeft, ClipboardList, KeyRound, LogOut, Plus, Save, ShieldCheck, Trash2 } from "lucide-react";
 import ContentRecordEditor from "./ContentRecordEditor";
+import AdminAuditPanel from "./AdminAuditPanel";
+import AdminSettingsPanel from "./AdminSettingsPanel";
 import {
   createDefaultContent,
   isGameData,
@@ -27,6 +29,7 @@ const inputClass =
 const buttonClass =
   "inline-flex items-center justify-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-sm font-bold text-white transition hover:border-[#A3FF12]/40 hover:text-[#A3FF12] disabled:cursor-not-allowed disabled:opacity-50";
 type MfaStage = "none" | "enroll" | "challenge";
+type AdminView = "content" | "settings" | "audit";
 
 function entriesFor(content: SiteContent, section: ContentSection): ContentItem[] {
   switch (section) {
@@ -97,6 +100,7 @@ export default function AdminPanel() {
   const [mfaCode, setMfaCode] = useState("");
   const [content, setContent] = useState<SiteContent>(createDefaultContent);
   const [hasRemoteContent, setHasRemoteContent] = useState(false);
+  const [adminView, setAdminView] = useState<AdminView>("content");
   const [section, setSection] = useState<ContentSection>("modalities");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [draftItem, setDraftItem] = useState<ContentItem | null>(null);
@@ -174,6 +178,9 @@ export default function AdminPanel() {
         setErrorMessage("Esta conta não tem permissão administrativa.");
         return;
       }
+
+      const { error: auditError } = await supabase.rpc("record_admin_login");
+      if (auditError) throw auditError;
 
       const remoteContent = await fetchAdminContent();
       setIsAdmin(true);
@@ -388,6 +395,27 @@ export default function AdminPanel() {
     setErrorMessage("");
   }
 
+  function navigateToView(nextView: AdminView) {
+    if (draftHasUnappliedChanges && !window.confirm("Descartar as alterações não aplicadas deste registro?")) return;
+    if (draftHasUnappliedChanges) {
+      setSelectedId(null);
+      setDraftItem(null);
+      setDraftHasUnappliedChanges(false);
+    }
+    setAdminView(nextView);
+  }
+
+  function navigateToSection(nextSection: ContentSection) {
+    if (draftHasUnappliedChanges && !window.confirm("Descartar as alterações não aplicadas deste registro?")) return;
+    if (draftHasUnappliedChanges) {
+      setSelectedId(null);
+      setDraftItem(null);
+      setDraftHasUnappliedChanges(false);
+    }
+    setAdminView("content");
+    setSection(nextSection);
+  }
+
   async function publishChanges() {
     setBusy(true);
     setErrorMessage("");
@@ -579,14 +607,13 @@ export default function AdminPanel() {
                   {hasRemoteContent ? "Conteúdo conectado ao Supabase." : "Versão local carregada; a primeira publicação inicializará o conteúdo remoto."}
                 </p>
               </div>
-              <button type="button" onClick={() => void publishChanges()} disabled={busy || draftHasUnappliedChanges} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#A3FF12] px-5 py-3 text-sm font-black text-zinc-950 disabled:opacity-50">
-                <Save className="h-4 w-4" aria-hidden="true" />
-                {busy ? "Publicando..." : "Publicar alterações"}
-              </button>
+              {adminView === "content" && (
+                <button type="button" onClick={() => void publishChanges()} disabled={busy || draftHasUnappliedChanges} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#A3FF12] px-5 py-3 text-sm font-black text-zinc-950 disabled:opacity-50">
+                  <Save className="h-4 w-4" aria-hidden="true" />
+                  {busy ? "Publicando..." : "Publicar alterações"}
+                </button>
+              )}
             </section>
-
-            {errorMessage && <p role="alert" className="rounded-xl border border-red-400/30 bg-red-400/10 p-4 text-sm text-red-200">{errorMessage}</p>}
-            {notice && <p role="status" className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-zinc-200">{notice}</p>}
 
             <div className="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
               <aside className="space-y-2 rounded-3xl border border-white/10 bg-white/[0.03] p-4">
@@ -595,22 +622,47 @@ export default function AdminPanel() {
                   <button
                     key={key}
                     type="button"
-                    onClick={() => {
-                      if (draftHasUnappliedChanges && !window.confirm("Descartar as alterações não aplicadas deste registro?")) return;
-                      setSection(key);
-                    }}
-                    aria-pressed={section === key}
-                    className={`w-full rounded-xl px-3 py-3 text-left text-sm font-bold transition ${section === key ? "bg-[#A3FF12]/10 text-[#A3FF12]" : "text-zinc-300 hover:bg-white/5"}`}
+                    onClick={() => navigateToSection(key)}
+                    aria-pressed={adminView === "content" && section === key}
+                    className={`w-full rounded-xl px-3 py-3 text-left text-sm font-bold transition ${adminView === "content" && section === key ? "bg-[#A3FF12]/10 text-[#A3FF12]" : "text-zinc-300 hover:bg-white/5"}`}
                   >
                     {sectionLabels[key]}
                   </button>
                 ))}
-                <p className="px-3 pt-4 text-xs leading-5 text-zinc-500">
-                  As conquistas, movimentações e resultados do arquivo competitivo ficam dentro do registro de cada modalidade.
-                </p>
+                {adminView === "content" && (
+                  <p className="px-3 pt-4 text-xs leading-5 text-zinc-500">
+                    As conquistas, movimentações e resultados do arquivo competitivo ficam dentro do registro de cada modalidade.
+                  </p>
+                )}
+                <h2 className="px-3 pt-5 text-xs font-black uppercase tracking-[0.2em] text-zinc-500">Administração</h2>
+                <button
+                  type="button"
+                  onClick={() => navigateToView("settings")}
+                  aria-pressed={adminView === "settings"}
+                  className={`flex w-full items-center gap-2 rounded-xl px-3 py-3 text-left text-sm font-bold transition ${adminView === "settings" ? "bg-[#A3FF12]/10 text-[#A3FF12]" : "text-zinc-300 hover:bg-white/5"}`}
+                >
+                  <KeyRound className="h-4 w-4" aria-hidden="true" />
+                  Configurações
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigateToView("audit")}
+                  aria-pressed={adminView === "audit"}
+                  className={`flex w-full items-center gap-2 rounded-xl px-3 py-3 text-left text-sm font-bold transition ${adminView === "audit" ? "bg-[#A3FF12]/10 text-[#A3FF12]" : "text-zinc-300 hover:bg-white/5"}`}
+                >
+                  <ClipboardList className="h-4 w-4" aria-hidden="true" />
+                  Auditoria
+                </button>
               </aside>
 
+              {adminView === "settings" ? (
+                <AdminSettingsPanel />
+              ) : adminView === "audit" ? (
+                <AdminAuditPanel />
+              ) : (
               <section className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
+                {errorMessage && <p role="alert" className="mb-4 rounded-xl border border-red-400/30 bg-red-400/10 p-4 text-sm text-red-200">{errorMessage}</p>}
+                {notice && <p role="status" className="mb-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-zinc-200">{notice}</p>}
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h2 className="text-xl font-black">{sectionLabels[section]}</h2>
@@ -679,6 +731,7 @@ export default function AdminPanel() {
                   </div>
                 </div>
               </section>
+              )}
             </div>
           </div>
         )}

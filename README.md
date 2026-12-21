@@ -44,7 +44,7 @@ O conteúdo editorial pode ser mantido no Supabase pelo painel administrativo; o
 - Layout responsivo para computadores, tablets e celulares.
 - Menu móvel e efeitos visuais que respeitam a preferência de movimento reduzido.
 - Consentimento de privacidade para medição opcional de desempenho.
-- Painel administrativo em `/admin` para manter modalidades, resultados, jogadores/staff e linha do tempo.
+- Painel administrativo em `/admin` para manter modalidades, resultados, jogadores/staff e linha do tempo, alterar a senha com confirmação da atual e consultar auditoria de acessos e publicações.
 - Páginas de Política de Privacidade e Termos de Serviço.
 - Links externos seguros para redes e fontes oficiais.
 
@@ -99,7 +99,8 @@ src/
 supabase/
 └── migrations/
     ├── 202612210001_admin_content.sql
-    └── 202612210002_require_admin_aal2.sql
+    ├── 202612210002_require_admin_aal2.sql
+    └── 202612210003_admin_audit.sql
 public/
 README.md
 package.json
@@ -119,7 +120,7 @@ vite.config.ts
 O painel usa Supabase Auth e Postgres; a autorização de escrita é verificada no banco por RLS, não apenas pelo React.
 
 1. Crie um projeto Supabase e execute a migration `202612210001_admin_content.sql`. Se ela já foi aplicada, não é necessário executá-la novamente.
-2. No Supabase, habilite o fator **Authenticator App / TOTP** em **Authentication → Multi-Factor Authentication** e desative o cadastro público. Crie as contas administrativas individualmente em **Authentication → Users** e use senhas fortes.
+2. No Supabase, habilite o fator **Authenticator App / TOTP** em **Authentication → Multi-Factor Authentication**, habilite **Require current password when changing password** nas configurações de Auth e desative o cadastro público. Crie as contas administrativas individualmente em **Authentication → Users** e use senhas fortes.
 3. Conceda acesso somente às contas autorizadas, executando no SQL Editor (substitua pelo UUID copiado da conta):
 
    ```sql
@@ -129,8 +130,8 @@ O painel usa Supabase Auth e Postgres; a autorização de escrita é verificada 
 
 4. Configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no ambiente local e no provedor de hospedagem. O valor anon/public ou publishable pode ser usado no navegador graças às políticas RLS; nunca configure a `service_role` key no frontend.
 5. Em **Authentication → URL Configuration → Redirect URLs**, permita `http://localhost:5173/admin/reset-password`, `http://127.0.0.1:5173/admin/reset-password` e `https://SEU-DOMINIO/admin/reset-password`.
-6. Antes de liberar o painel atualizado, execute `202612210002_require_admin_aal2.sql`. Ela faz a função usada pelas políticas RLS exigir `aal2`; uma sessão só com senha não pode ler conteúdo administrativo nem gravar alterações.
-7. Publique/reinicie o site e acesse `/admin`. No primeiro login, configure um autenticador TOTP pelo QR code e confirme o código de 6 dígitos; nos próximos logins, informe o código do autenticador. Use **Esqueci minha senha** para solicitar um link; ele abre `/admin/reset-password`, onde a nova senha deve ter pelo menos 12 caracteres. No primeiro acesso, os dados estáticos atuais são carregados como base; clique em **Publicar alterações** para inicializar o conteúdo no Supabase.
+6. Antes de liberar o painel atualizado, execute `202612210002_require_admin_aal2.sql` e `202612210003_admin_audit.sql`, nessa ordem. A primeira exige `aal2` nas políticas; a segunda cria a auditoria protegida por RLS.
+7. Publique/reinicie o site e acesse `/admin`. No primeiro login, configure um autenticador TOTP pelo QR code e confirme o código de 6 dígitos; nos próximos logins, informe o código do autenticador. Em **Administração → Configurações**, altere a senha informando a senha atual e uma nova senha de pelo menos 12 caracteres. A área **Auditoria** registra logins bem-sucedidos, mudanças de senha e publicações, incluindo o responsável e os dados de conteúdo antes/depois. Use **Esqueci minha senha** para solicitar um link; ele abre `/admin/reset-password`. No primeiro acesso, os dados estáticos atuais são carregados como base; clique em **Publicar alterações** para inicializar o conteúdo no Supabase.
 
 Guarde acesso administrativo ao projeto Supabase para recuperação caso o autenticador seja perdido. Não remova nem recrie a conta para recuperar o fator: a autorização em `admin_users` está vinculada ao UUID.
 
