@@ -30,7 +30,7 @@ O LOUD Archive funciona como um arquivo digital de consulta sobre a LOUD. Seu ob
 - Como diferentes categorias esportivas se desenvolveram dentro da marca.
 - Quais fontes públicas podem ser consultadas para conferir os dados.
 
-O conteúdo é organizado a partir de dados estáticos da aplicação e apresenta avisos editoriais quando uma informação depende de apuração ou atualização contínua. O projeto não é um sistema de apostas, compra de ingressos, votação ou cadastro de usuários.
+O conteúdo editorial pode ser mantido no Supabase pelo painel administrativo; os dados incluídos no código servem como conteúdo inicial e contingência quando a integração não está configurada. O projeto não é um sistema de apostas, compra de ingressos, votação ou cadastro público de usuários.
 
 ## Funcionalidades
 
@@ -44,6 +44,7 @@ O conteúdo é organizado a partir de dados estáticos da aplicação e apresent
 - Layout responsivo para computadores, tablets e celulares.
 - Menu móvel e efeitos visuais que respeitam a preferência de movimento reduzido.
 - Consentimento de privacidade para medição opcional de desempenho.
+- Painel administrativo em `/admin` para manter modalidades, resultados, jogadores/staff e linha do tempo.
 - Páginas de Política de Privacidade e Termos de Serviço.
 - Links externos seguros para redes e fontes oficiais.
 
@@ -61,6 +62,7 @@ O conteúdo é organizado a partir de dados estáticos da aplicação e apresent
 ### Recursos e serviços
 
 - **Vite Single File**: geração do projeto como arquivos estáticos simplificados.
+- **Supabase Auth + Postgres**: autenticação administrativa e publicação de conteúdo protegido por Row Level Security (RLS).
 - **Vercel Speed Insights**: medição opcional de desempenho, ativada somente após consentimento.
 - **Web Storage**: armazenamento local da preferência de idioma e consentimento.
 - **Intersection Observer**: animações de entrada dos elementos durante a navegação.
@@ -76,17 +78,27 @@ O conteúdo é organizado a partir de dados estáticos da aplicação e apresent
 ```text
 src/
 ├── components/
+│   ├── AdminPanel.tsx
 │   ├── CookieConsent.tsx
 │   ├── LegalPages.tsx
 │   └── PlayersHub.tsx
 ├── data/
 │   ├── loudData.ts
-│   └── playerData.ts
+│   ├── playerData.ts
+│   └── siteContent.ts
+├── hooks/
+│   └── useSiteContent.ts
+├── lib/
+│   ├── contentService.ts
+│   └── supabase.ts
 ├── App.tsx
 ├── i18n.ts
 ├── index.css
 ├── main.tsx
 └── vite-env.d.ts
+supabase/
+└── migrations/
+    └── 202612210001_admin_content.sql
 public/
 README.md
 package.json
@@ -101,9 +113,28 @@ vite.config.ts
 - `index.css`: estilos globais e classes visuais do projeto.
 - `vite.config.ts`: configuração do Vite, React, Tailwind CSS e saída de arquivo único.
 
+## Configuração do painel administrativo
+
+O painel usa Supabase Auth e Postgres; a autorização de escrita é verificada no banco por RLS, não apenas pelo React.
+
+1. Crie um projeto Supabase e execute [`supabase/migrations/202612210001_admin_content.sql`](./supabase/migrations/202612210001_admin_content.sql) no SQL Editor.
+2. No Supabase, desative o cadastro público de usuários. Crie as contas administrativas individualmente em **Authentication → Users** e use senhas fortes.
+3. Conceda acesso somente às contas autorizadas, executando no SQL Editor (substitua pelo UUID copiado da conta):
+
+   ```sql
+   insert into public.admin_users (user_id)
+   values ('UUID-DO-USUARIO');
+   ```
+
+4. Configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` no ambiente local e no provedor de hospedagem. O valor anon/public ou publishable pode ser usado no navegador graças às políticas RLS; nunca configure a `service_role` key no frontend.
+5. Em **Authentication → URL Configuration → Redirect URLs**, permita `http://localhost:5173/admin/reset-password`, `http://127.0.0.1:5173/admin/reset-password` e `https://SEU-DOMINIO/admin/reset-password`.
+6. Publique/reinicie o site e acesse `/admin`. Use **Esqueci minha senha** para solicitar um link; ele abre `/admin/reset-password`, onde a nova senha deve ter pelo menos 12 caracteres. No primeiro acesso, os dados estáticos atuais são carregados como base; clique em **Publicar alterações** para inicializar o conteúdo no Supabase.
+
+O painel oferece formulários organizados por tipo de conteúdo, com listas e resultados competitivos editáveis individualmente. As alterações só ficam públicas depois de publicadas. Contas sem entrada em `admin_users` não podem alterar conteúdo nem ler linhas não publicadas, mesmo que consigam criar uma conta no Auth.
+
 ## Privacidade e fontes
 
-O LOUD Archive não possui formulários de cadastro, compras ou autenticação. Google Analytics e cookies publicitários não são utilizados.
+O site público não possui formulários de cadastro ou compras. O login é restrito ao painel administrativo e não há cadastro público pelo site. Google Analytics e cookies publicitários não são utilizados.
 
 A medição opcional do Vercel Speed Insights só é carregada depois que o usuário autoriza a preferência no painel de privacidade. O idioma selecionado e o consentimento são armazenados no navegador por meio do Web Storage.
 

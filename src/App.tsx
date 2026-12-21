@@ -24,19 +24,18 @@ import {
 } from "lucide-react";
 import {
   institutionalHighlights,
-  loudGames,
-  organizationMilestones,
   quickFacts,
-  resultYears,
   securityChecklist,
   siteMeta,
   socialLinks,
   sources,
+  type GameData,
 } from "./data/loudData";
 import PlayersHub from "./components/PlayersHub";
 import CookieConsent, { type ConsentChoice } from "./components/CookieConsent";
 import LegalPages from "./components/LegalPages";
 import { getInitialLanguage, translate, type Language } from "./i18n";
+import { useSiteContent } from "./hooks/useSiteContent";
 
 type SocialIconMap = Record<string, LucideIcon>;
 
@@ -59,6 +58,20 @@ const navItems = [
   { label: "Arquivo competitivo", href: "#arquivo-competitivo" },
   { label: "Redes & fontes", href: "#redes-fontes" },
 ];
+
+const EMPTY_GAME: GameData = {
+  id: "",
+  label: "Nenhuma modalidade cadastrada",
+  description: "",
+  status: "",
+  currentRoster: [],
+  staff: [],
+  achievements: [],
+  recentMoves: [],
+  marketWatch: "",
+  results: [],
+  archiveUrl: "",
+};
 
 function ExternalAnchor({
   href,
@@ -142,6 +155,7 @@ function LanguageSwitcher({
 
 export default function App() {
   const [language, setLanguage] = useState<Language>(getInitialLanguage);
+  const { content, loadWarning } = useSiteContent();
   const t = (text: string) => translate(text, language);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedGameId, setSelectedGameId] = useState("valorant");
@@ -217,8 +231,22 @@ export default function App() {
   }, []);
 
   const selectedGame = useMemo(
-    () => loudGames.find((game) => game.id === selectedGameId) ?? loudGames[0],
-    [selectedGameId]
+    () => content.modalities.find((game) => game.id === selectedGameId) ?? content.modalities[0] ?? EMPTY_GAME,
+    [content.modalities, selectedGameId]
+  );
+
+  const resultYears = useMemo(
+    () => [
+      "Todos",
+      ...Array.from(
+        new Set(
+          content.modalities.flatMap((game) =>
+            game.results.map((result) => result.date.match(/\d{4}$/)?.[0]).filter((year): year is string => Boolean(year))
+          )
+        )
+      ).sort((left, right) => Number(left) - Number(right)),
+    ],
+    [content.modalities]
   );
 
   const filteredResults = useMemo(() => {
@@ -231,6 +259,11 @@ export default function App() {
     <>
       {consentChoice === "analytics" && <SpeedInsights />}
       <div className="min-h-screen bg-zinc-950 text-white">
+      {loadWarning && (
+        <p role="status" className="border-b border-amber-400/30 bg-amber-400/10 px-4 py-3 text-center text-sm text-amber-100">
+          {loadWarning}
+        </p>
+      )}
       <a
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#A3FF12] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-zinc-950"
@@ -481,9 +514,9 @@ export default function App() {
             />
 
             <div className="mt-12 grid gap-5 lg:grid-cols-2">
-              {organizationMilestones.map((item) => (
+              {content.timeline.map((item) => (
                 <article
-                  key={item.year + item.title}
+                  key={item.id}
                   className="relative overflow-hidden rounded-[30px] border border-white/10 bg-white/[0.03] p-6"
                 >
                   <div className="absolute inset-y-0 left-0 w-1 bg-[#A3FF12]" aria-hidden="true" />
@@ -507,7 +540,7 @@ export default function App() {
             />
 
             <div className="mt-12 grid gap-5 xl:grid-cols-3">
-              {loudGames.map((game) => (
+              {content.modalities.map((game) => (
                 <article
                   key={game.id}
                   className="flex h-full flex-col rounded-[30px] border border-white/10 bg-white/[0.03] p-6"
@@ -572,7 +605,7 @@ export default function App() {
           </div>
         </section>
 
-        <PlayersHub language={language} />
+        <PlayersHub language={language} players={content.players} modalities={content.modalities} />
 
         <section id="arquivo-competitivo" className="scroll-mt-28 border-b border-white/10 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -589,7 +622,7 @@ export default function App() {
                 </div>
 
                 <div className="space-y-3">
-                  {loudGames.map((game) => {
+                  {content.modalities.map((game) => {
                     const isActive = selectedGame.id === game.id;
                     return (
                       <button
@@ -884,6 +917,12 @@ export default function App() {
                 className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-bold text-white transition hover:border-[#A3FF12]/40 hover:text-[#A3FF12]"
               >
                 {t("Voltar ao topo")}
+              </a>
+              <a
+                href="/admin"
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-bold text-white transition hover:border-[#A3FF12]/40 hover:text-[#A3FF12]"
+              >
+                {t("Administração")}
               </a>
               <a
                 href="#politica-de-privacidade"

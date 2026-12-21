@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import type { CSSProperties } from "react";
 import {
   Award,
   CalendarDays,
@@ -13,10 +14,9 @@ import {
 import {
   initialsFor,
   playerCategories,
-  playerModalities,
-  players,
   type Player,
 } from "../data/playerData";
+import type { GameData } from "../data/loudData";
 import { translate, type Language } from "../i18n";
 
 const playerThemeClassMap: Record<string, string> = {
@@ -32,6 +32,16 @@ function getPlayerThemeClass(player: Player) {
   return playerThemeClassMap[player.signaturePalette.join("|")] ?? "player-theme-0";
 }
 
+function getPlayerThemeStyle(player: Player): CSSProperties & {
+  "--player-accent": string;
+  "--player-base": string;
+} {
+  return {
+    "--player-accent": player.signaturePalette[0],
+    "--player-base": player.signaturePalette[1],
+  };
+}
+
 function PlayerAvatar({ player, size = "md" }: { player: Player; size?: "sm" | "md" | "lg" }) {
   const themeClass = getPlayerThemeClass(player);
   const dimension = size === "lg" ? "h-32 w-32" : size === "sm" ? "h-12 w-12" : "h-20 w-20";
@@ -41,6 +51,7 @@ function PlayerAvatar({ player, size = "md" }: { player: Player; size?: "sm" | "
     <div
       className={`relative ${dimension} shrink-0 overflow-hidden rounded-2xl border border-white/10 shadow-lg shadow-black/30 player-avatar ${themeClass}`}
       aria-hidden="true"
+      style={getPlayerThemeStyle(player)}
     >
       <div className="absolute inset-0 opacity-30 player-avatar-pattern" />
       <div className={`relative flex h-full w-full items-center justify-center ${fontSize} font-black text-white`}>
@@ -181,7 +192,7 @@ function PlayerModal({ player, onClose, language }: { player: Player; onClose: (
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
 
-        <div className={`relative h-40 w-full player-modal-hero ${themeClass}`} aria-hidden="true" />
+        <div className={`relative h-40 w-full player-modal-hero ${themeClass}`} aria-hidden="true" style={getPlayerThemeStyle(player)} />
 
         <div className="-mt-16 px-6 pb-6 sm:px-8 sm:pb-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end">
@@ -237,11 +248,30 @@ function PlayerModal({ player, onClose, language }: { player: Player; onClose: (
   );
 }
 
-export default function PlayersHub({ language }: { language: Language }) {
+export default function PlayersHub({
+  language,
+  players,
+  modalities,
+}: {
+  language: Language;
+  players: Player[];
+  modalities: GameData[];
+}) {
   const t = (text: string) => translate(text, language);
   const [activeModality, setActiveModality] = useState("all");
   const [activeCategory, setActiveCategory] = useState("all");
   const [selected, setSelected] = useState<Player | null>(null);
+
+  const playerModalities = useMemo(() => {
+    const labels = new Map(modalities.map((modality) => [modality.id, modality.label]));
+    players.forEach((player) => {
+      if (!labels.has(player.modalityId)) labels.set(player.modalityId, player.modality);
+    });
+    return [
+      { id: "all", label: "Todas modalidades" },
+      ...Array.from(labels, ([id, label]) => ({ id, label })),
+    ];
+  }, [modalities, players]);
 
   const filtered = useMemo(() => {
     return players.filter((player) => {
