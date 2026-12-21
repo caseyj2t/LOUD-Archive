@@ -4,7 +4,13 @@ import { fetchPublishedContent } from "../lib/contentService";
 import { isSupabaseConfigured, supabaseConfigurationError } from "../lib/supabase";
 
 export function useSiteContent() {
-  const [content, setContent] = useState<SiteContent>(createDefaultContent);
+  const [content, setContent] = useState<SiteContent>(() => {
+    const localContent = createDefaultContent();
+    // Once Supabase is configured, bundled player data is only a fallback for
+    // a standalone local build. It must not reintroduce removed profiles when
+    // the public content request is missing or fails.
+    return isSupabaseConfigured ? { ...localContent, players: [] } : localContent;
+  });
   const [loadWarning, setLoadWarning] = useState(
     supabaseConfigurationError
       ? `${supabaseConfigurationError} Exibindo a versão local deste site.`
@@ -17,7 +23,14 @@ export function useSiteContent() {
     let active = true;
     fetchPublishedContent()
       .then((published) => {
-        if (active && published) setContent(published);
+        if (!active) return;
+        if (published) {
+          setContent(published);
+          setLoadWarning("");
+          return;
+        }
+
+        setLoadWarning("Ainda nao ha conteudo publicado no Supabase.");
       })
       .catch((error: unknown) => {
         if (!active) return;

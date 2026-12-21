@@ -279,7 +279,7 @@ export default function PlayersHub({
       const categoryOk = activeCategory === "all" || player.roleCategory === activeCategory;
       return modalityOk && categoryOk;
     });
-  }, [activeModality, activeCategory]);
+  }, [players, activeModality, activeCategory]);
 
   const grouped = useMemo(() => {
     const map = new Map<string, Player[]>();
