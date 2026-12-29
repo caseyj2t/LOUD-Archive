@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { ArrowLeft, ClipboardList, KeyRound, LogOut, Plus, Save, ShieldCheck, Trash2 } from "lucide-react";
+import { ArrowLeft, Check, ClipboardList, Cloud, KeyRound, LogOut, Plus, Search, Save, ShieldCheck, Trash2, X } from "lucide-react";
 import ContentRecordEditor from "./ContentRecordEditor";
 import AdminAuditPanel from "./AdminAuditPanel";
 import AdminSettingsPanel from "./AdminSettingsPanel";
@@ -46,6 +46,16 @@ function itemLabel(section: ContentSection, item: ContentItem): string {
   if (section === "modalities" && isGameData(item)) return item.label || item.id;
   if (section === "players" && isPlayer(item)) return item.nickname || item.id;
   if (section === "timeline" && isTimelineItem(item)) return `${item.year} — ${item.title}`;
+  return item.id;
+}
+
+function itemContext(section: ContentSection, item: ContentItem): string {
+  if (section === "modalities" && isGameData(item)) return `${item.status} · ${item.currentRoster.length} no elenco`;
+  if (section === "players" && isPlayer(item)) {
+    const category = item.roleCategory === "player" ? "Jogador" : item.roleCategory === "coach" ? "Coach" : "Staff";
+    return `${item.modality} · ${category}`;
+  }
+  if (section === "timeline" && isTimelineItem(item)) return `${item.year} · Linha do tempo`;
   return item.id;
 }
 
@@ -105,6 +115,9 @@ export default function AdminPanel() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [draftItem, setDraftItem] = useState<ContentItem | null>(null);
   const [draftHasUnappliedChanges, setDraftHasUnappliedChanges] = useState(false);
+  const [hasUnpublishedChanges, setHasUnpublishedChanges] = useState(false);
+  const [recordSearch, setRecordSearch] = useState("");
+  const [mobileEditorOpen, setMobileEditorOpen] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -186,6 +199,7 @@ export default function AdminPanel() {
       setIsAdmin(true);
       setContent(remoteContent ?? createDefaultContent());
       setHasRemoteContent(Boolean(remoteContent));
+      setHasUnpublishedChanges(false);
       setErrorMessage("");
       setNotice(
         remoteContent
@@ -228,11 +242,22 @@ export default function AdminPanel() {
   }, [loadSession]);
 
   const entries = useMemo(() => entriesFor(content, section), [content, section]);
+  const visibleEntries = useMemo(() => {
+    const query = recordSearch.trim().toLocaleLowerCase("pt-BR");
+    if (!query) return entries;
+    return entries.filter((item) =>
+      `${itemLabel(section, item)} ${item.id} ${itemContext(section, item)}`
+        .toLocaleLowerCase("pt-BR")
+        .includes(query)
+    );
+  }, [entries, recordSearch, section]);
 
   useEffect(() => {
     setSelectedId(null);
     setDraftItem(null);
     setDraftHasUnappliedChanges(false);
+    setRecordSearch("");
+    setMobileEditorOpen(false);
   }, [section]);
 
   async function signIn(event: FormEvent<HTMLFormElement>) {
@@ -304,6 +329,7 @@ export default function AdminPanel() {
     setDraftHasUnappliedChanges(false);
     setNotice("");
     setErrorMessage("");
+    setMobileEditorOpen(true);
   }
 
   function startNewEntry() {
@@ -314,6 +340,7 @@ export default function AdminPanel() {
     setDraftHasUnappliedChanges(true);
     setNotice("");
     setErrorMessage("");
+    setMobileEditorOpen(true);
   }
 
   function updateSection(item: ContentItem, previousId: string | null) {
@@ -356,6 +383,7 @@ export default function AdminPanel() {
       setSelectedId(item.id);
       setDraftItem(item);
       setDraftHasUnappliedChanges(false);
+      setHasUnpublishedChanges(true);
       setNotice("Alteração preparada. Clique em “Publicar alterações” para salvar no site.");
       setErrorMessage("");
     } catch (error) {
@@ -384,6 +412,8 @@ export default function AdminPanel() {
     setSelectedId(null);
     setDraftItem(null);
     setDraftHasUnappliedChanges(false);
+    setHasUnpublishedChanges(true);
+    setMobileEditorOpen(false);
     setNotice("Remoção preparada. Clique em “Publicar alterações” para aplicar no site.");
     setErrorMessage("");
   }
@@ -425,6 +455,7 @@ export default function AdminPanel() {
       setHasRemoteContent(true);
       try {
         const sync = await syncPublishedContentToGitHub();
+        setHasUnpublishedChanges(false);
         setNotice(sync.committed ? "Conteúdo publicado e commit criado no GitHub." : "Conteúdo publicado. O snapshot no GitHub já estava atualizado.");
       } catch (syncError) {
         const reason = syncError instanceof Error ? syncError.message : "Falha desconhecida na sincronização.";
@@ -605,18 +636,24 @@ export default function AdminPanel() {
           )
         ) : (
           <div className="space-y-6">
-            <section className="flex flex-col justify-between gap-4 rounded-3xl border border-[#A3FF12]/25 bg-[#A3FF12]/[0.06] p-5 sm:flex-row sm:items-center">
+            <section className="sticky top-2 z-30 flex flex-col justify-between gap-4 rounded-3xl border border-white/10 bg-zinc-950/95 p-4 shadow-2xl shadow-black/30 backdrop-blur-xl sm:flex-row sm:items-center sm:p-5">
               <div>
                 <p className="text-sm font-bold text-[#A3FF12]">Sessão administrativa</p>
                 <p className="mt-1 text-sm text-zinc-300">{session?.user.email}</p>
-                <p className="mt-2 text-xs text-zinc-400">
-                  {hasRemoteContent ? "Conteúdo conectado ao Supabase." : "Versão local carregada; a primeira publicação inicializará o conteúdo remoto."}
-                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold ${hasRemoteContent ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-200" : "border-amber-400/25 bg-amber-400/10 text-amber-100"}`}>
+                    <Cloud className="h-3.5 w-3.5" aria-hidden="true" />
+                    {hasRemoteContent ? "Supabase conectado" : "Conteúdo inicial"}
+                  </span>
+                  <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold ${draftHasUnappliedChanges ? "border-amber-400/25 bg-amber-400/10 text-amber-100" : hasUnpublishedChanges ? "border-[#A3FF12]/25 bg-[#A3FF12]/10 text-[#A3FF12]" : "border-white/10 bg-white/[0.04] text-zinc-300"}`}>
+                    {draftHasUnappliedChanges ? "Rascunho sem aplicar" : hasUnpublishedChanges ? "Alterações pendentes" : hasRemoteContent ? <><Check className="h-3.5 w-3.5" aria-hidden="true" /> Publicado</> : "Aguardando publicação"}
+                  </span>
+                </div>
               </div>
               {adminView === "content" && (
-                <button type="button" onClick={() => void publishChanges()} disabled={busy || draftHasUnappliedChanges} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#A3FF12] px-5 py-3 text-sm font-black text-zinc-950 disabled:opacity-50">
+                <button type="button" onClick={() => void publishChanges()} disabled={busy || draftHasUnappliedChanges || (!hasUnpublishedChanges && hasRemoteContent)} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#A3FF12] px-5 py-3 text-sm font-black text-zinc-950 transition hover:bg-[#b4ff40] disabled:cursor-not-allowed disabled:opacity-50">
                   <Save className="h-4 w-4" aria-hidden="true" />
-                  {busy ? "Publicando..." : "Publicar alterações"}
+                  {busy ? "Publicando e sincronizando..." : hasRemoteContent && !hasUnpublishedChanges ? "Tudo publicado" : "Publicar alterações"}
                 </button>
               )}
             </section>
@@ -630,9 +667,10 @@ export default function AdminPanel() {
                     type="button"
                     onClick={() => navigateToSection(key)}
                     aria-pressed={adminView === "content" && section === key}
-                    className={`w-full rounded-xl px-3 py-3 text-left text-sm font-bold transition ${adminView === "content" && section === key ? "bg-[#A3FF12]/10 text-[#A3FF12]" : "text-zinc-300 hover:bg-white/5"}`}
+                    className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-3 text-left text-sm font-bold transition ${adminView === "content" && section === key ? "bg-[#A3FF12]/10 text-[#A3FF12]" : "text-zinc-300 hover:bg-white/5"}`}
                   >
-                    {sectionLabels[key]}
+                    <span>{sectionLabels[key]}</span>
+                    <span className="rounded-full bg-white/[0.06] px-2 py-0.5 text-[10px] font-black text-zinc-500">{entriesFor(content, key).length}</span>
                   </button>
                 ))}
                 {adminView === "content" && (
@@ -680,24 +718,60 @@ export default function AdminPanel() {
                   </button>
                 </div>
 
-                <div className="grid gap-5 xl:grid-cols-[260px_minmax(0,1fr)]">
-                  <div className="max-h-[55vh] space-y-2 overflow-y-auto rounded-2xl border border-white/10 bg-zinc-950/60 p-2">
-                    {entries.length === 0 ? (
-                      <p className="p-3 text-sm text-zinc-500">Nenhum registro cadastrado.</p>
-                    ) : entries.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => chooseEntry(item)}
-                        className={`w-full rounded-xl px-3 py-3 text-left text-sm font-semibold ${selectedId === item.id ? "bg-[#A3FF12]/10 text-[#A3FF12]" : "text-zinc-300 hover:bg-white/5"}`}
-                      >
-                        <span className="block truncate">{itemLabel(section, item)}</span>
-                        <span className="mt-1 block truncate text-xs text-zinc-500">{item.id}</span>
-                      </button>
-                    ))}
+                <div className="grid gap-5 xl:grid-cols-[300px_minmax(0,1fr)]">
+                  <div className={`${mobileEditorOpen ? "hidden" : ""} space-y-3 xl:block`}>
+                    <label className="relative block">
+                      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
+                      <input
+                        type="search"
+                        value={recordSearch}
+                        onChange={(event) => setRecordSearch(event.currentTarget.value)}
+                        placeholder="Buscar nome, modalidade ou ID"
+                        aria-label="Buscar registros"
+                        className="w-full rounded-xl border border-white/10 bg-zinc-950/70 py-3 pl-10 pr-10 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-[#A3FF12]/50 focus:ring-2 focus:ring-[#A3FF12]/10"
+                      />
+                      {recordSearch && (
+                        <button type="button" onClick={() => setRecordSearch("")} aria-label="Limpar busca" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-zinc-500 hover:bg-white/5 hover:text-white">
+                          <X className="h-4 w-4" aria-hidden="true" />
+                        </button>
+                      )}
+                    </label>
+                    <div className="flex items-center justify-between px-1 text-xs text-zinc-500">
+                      <span>{visibleEntries.length} de {entries.length} registros</span>
+                      {recordSearch && <span>Busca ativa</span>}
+                    </div>
+                    {draftHasUnappliedChanges && (
+                      <div className="rounded-xl border border-amber-400/25 bg-amber-400/[0.07] p-3">
+                        <p className="text-xs font-semibold text-amber-100">Há um rascunho sem aplicar.</p>
+                        <button type="button" onClick={() => setMobileEditorOpen(true)} className="mt-2 text-xs font-bold text-[#A3FF12] hover:text-white">Continuar edição</button>
+                      </div>
+                    )}
+                    <div className="max-h-[65vh] space-y-1.5 overflow-y-auto rounded-2xl border border-white/10 bg-zinc-950/60 p-2 xl:max-h-[calc(100vh-22rem)]">
+                      {entries.length === 0 ? (
+                        <p className="p-3 text-sm text-zinc-500">Nenhum registro cadastrado.</p>
+                      ) : visibleEntries.length === 0 ? (
+                        <p className="p-3 text-sm leading-6 text-zinc-500">Nenhum registro corresponde a “{recordSearch}”. Tente outro nome, modalidade ou ID.</p>
+                      ) : visibleEntries.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => chooseEntry(item)}
+                          aria-pressed={selectedId === item.id}
+                          className={`w-full rounded-xl border px-3 py-3 text-left transition ${selectedId === item.id ? "border-[#A3FF12]/25 bg-[#A3FF12]/10 text-[#A3FF12]" : "border-transparent text-zinc-300 hover:border-white/5 hover:bg-white/[0.04]"}`}
+                        >
+                          <span className="block truncate text-sm font-bold">{itemLabel(section, item)}</span>
+                          <span className="mt-1 block truncate text-xs text-zinc-500">{itemContext(section, item)}</span>
+                          <span className="mt-1 block truncate font-mono text-[10px] text-zinc-600">{item.id}</span>
+                        </button>
+                      ))}
+                    </div>
                   </div>
 
-                  <div className="min-w-0 space-y-4">
+                  <div className={`${mobileEditorOpen ? "" : "hidden"} min-w-0 space-y-4 xl:block`}>
+                    <button type="button" onClick={() => setMobileEditorOpen(false)} className="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-2 text-xs font-bold text-zinc-300 hover:border-[#A3FF12]/40 hover:text-[#A3FF12] xl:hidden">
+                      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                      Voltar à lista
+                    </button>
                     {draftItem ? (
                       <>
                         {draftHasUnappliedChanges && (
@@ -717,17 +791,24 @@ export default function AdminPanel() {
                           }}
                         />
                         <div className="flex flex-wrap gap-3">
-                          <button type="button" className="rounded-full bg-[#A3FF12] px-5 py-2.5 text-sm font-black text-zinc-950" onClick={saveEntry}>Aplicar alterações</button>
+                          <button type="button" className={buttonClass} onClick={saveEntry}>
+                            <Check className="h-4 w-4" aria-hidden="true" />
+                            Aplicar edição
+                          </button>
                           {draftHasUnappliedChanges && (
                             <button type="button" className={buttonClass} onClick={discardDraft}>Descartar alterações</button>
                           )}
-                          {selectedId && (
-                            <button type="button" className={`${buttonClass} border-red-400/30 text-red-200 hover:border-red-300`} onClick={deleteEntry}>
-                              <Trash2 className="h-4 w-4" aria-hidden="true" />
-                              Remover
-                            </button>
-                          )}
                         </div>
+                        {selectedId && (
+                          <details className="group rounded-2xl border border-red-400/15 bg-red-400/[0.03] p-4">
+                            <summary className="cursor-pointer text-xs font-bold uppercase tracking-[0.16em] text-zinc-400 transition hover:text-red-200">Ações de risco</summary>
+                            <p className="mt-3 text-xs leading-5 text-zinc-500">A remoção fica pendente até publicar as alterações no site.</p>
+                            <button type="button" className="mt-3 inline-flex items-center gap-2 rounded-full border border-red-400/30 px-4 py-2 text-xs font-bold text-red-200 transition hover:bg-red-400/10" onClick={deleteEntry}>
+                              <Trash2 className="h-4 w-4" aria-hidden="true" />
+                              Remover registro
+                            </button>
+                          </details>
+                        )}
                       </>
                     ) : (
                       <div className="flex min-h-64 items-center justify-center rounded-2xl border border-dashed border-white/10 p-6 text-center text-sm text-zinc-500">

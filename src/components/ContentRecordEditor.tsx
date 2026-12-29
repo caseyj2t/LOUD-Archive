@@ -187,6 +187,10 @@ function ModalityEditor({
   return (
     <div className="space-y-6">
       <section className="grid gap-4 rounded-2xl border border-white/10 bg-zinc-950/40 p-4 sm:grid-cols-2">
+        <div className="sm:col-span-2">
+          <h3 className="text-sm font-bold text-zinc-100">Identidade da modalidade</h3>
+          <p className="mt-1 text-xs leading-5 text-zinc-500">Nome, status e links que aparecem na página da modalidade.</p>
+        </div>
         <Field
           label="ID interno"
           value={item.id}
@@ -242,7 +246,7 @@ function ModalityEditor({
       <section className="space-y-4 rounded-2xl border border-white/10 bg-zinc-950/40 p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-bold text-zinc-100">Arquivo competitivo</h3>
+            <h3 className="text-sm font-bold text-zinc-100">Resultados e arquivo competitivo</h3>
             <p className="mt-1 text-xs text-zinc-500">Cada resultado tem data, colocação, evento e resumo.</p>
           </div>
           <button
@@ -301,6 +305,10 @@ function PlayerEditor({
   return (
     <div className="space-y-5">
       <section className="grid gap-4 rounded-2xl border border-white/10 bg-zinc-950/40 p-4 sm:grid-cols-2">
+        <div className="sm:col-span-2">
+          <h3 className="text-sm font-bold text-zinc-100">Perfil do integrante</h3>
+          <p className="mt-1 text-xs leading-5 text-zinc-500">Dados de identificação, modalidade, categoria e posição no grid.</p>
+        </div>
         <Field
           label="ID interno"
           value={item.id}
@@ -347,10 +355,14 @@ function PlayerEditor({
         </label>
       </section>
 
-      <TextareaField label="Destaque / biografia" value={item.highlight} onChange={(highlight) => onChange({ ...item, highlight })} rows={5} />
+      <section className="rounded-2xl border border-white/10 bg-zinc-950/40 p-4">
+        <h3 className="mb-3 text-sm font-bold text-zinc-100">Apresentação</h3>
+        <TextareaField label="Destaque / biografia" value={item.highlight} onChange={(highlight) => onChange({ ...item, highlight })} rows={5} />
+      </section>
 
       <section className="rounded-2xl border border-white/10 bg-zinc-950/40 p-4">
-        <h3 className="mb-3 text-sm font-bold text-zinc-200">Cores do perfil</h3>
+        <h3 className="mb-1 text-sm font-bold text-zinc-100">Identidade visual</h3>
+        <p className="mb-3 text-xs leading-5 text-zinc-500">Ajuste as cores usadas no avatar estilizado do perfil.</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Cor de destaque" type="color" value={item.signaturePalette[0]} onChange={(color) => onChange({ ...item, signaturePalette: [color, item.signaturePalette[1]] })} />
           <Field label="Cor de fundo" type="color" value={item.signaturePalette[1]} onChange={(color) => onChange({ ...item, signaturePalette: [item.signaturePalette[0], color] })} />
@@ -371,6 +383,10 @@ function TimelineEditor({
 }) {
   return (
     <div className="grid gap-4 rounded-2xl border border-white/10 bg-zinc-950/40 p-4 sm:grid-cols-2">
+      <div className="sm:col-span-2">
+        <h3 className="text-sm font-bold text-zinc-100">Marco da linha do tempo</h3>
+        <p className="mt-1 text-xs leading-5 text-zinc-500">Título, ano e descrição exibidos no histórico da organização.</p>
+      </div>
       <Field
         label="ID interno"
         value={item.id}
