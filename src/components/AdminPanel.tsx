@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { ArrowLeft, Check, ClipboardList, Cloud, KeyRound, LogOut, Plus, Search, Save, ShieldCheck, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Award, Check, ClipboardList, Cloud, Eye, Gamepad2, GripVertical, KeyRound, LayoutDashboard, LogOut, Plus, Search, Save, ShieldCheck, Sparkles, Trash2, Users, X } from "lucide-react";
 import ContentRecordEditor from "./ContentRecordEditor";
 import AdminAuditPanel from "./AdminAuditPanel";
 import AdminSettingsPanel from "./AdminSettingsPanel";
@@ -29,7 +29,7 @@ const inputClass =
 const buttonClass =
   "inline-flex items-center justify-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-sm font-bold text-white transition hover:border-[#A3FF12]/40 hover:text-[#A3FF12] disabled:cursor-not-allowed disabled:opacity-50";
 type MfaStage = "none" | "enroll" | "challenge";
-type AdminView = "content" | "settings" | "audit";
+type AdminView = "overview" | "content" | "settings" | "audit";
 
 function entriesFor(content: SiteContent, section: ContentSection): ContentItem[] {
   switch (section) {
@@ -95,6 +95,213 @@ function newEntry(section: ContentSection): ContentItem {
   return { id, year: new Date().getFullYear().toString(), title: "Novo marco", description: "" };
 }
 
+function RecordPreview({ section, item }: { section: ContentSection; item: ContentItem }) {
+  if (section === "players" && isPlayer(item)) {
+    return (
+      <article className="max-w-lg rounded-[26px] border border-white/10 bg-zinc-950 p-5 shadow-xl shadow-black/20">
+        <div className="flex items-start gap-4">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-white/10 text-2xl font-black text-white" style={{ background: `linear-gradient(145deg, ${item.signaturePalette[0]}, ${item.signaturePalette[1]})` }}>
+            {item.nickname.trim().slice(0, 2).toUpperCase() || "??"}
+          </div>
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500">{item.modality || "Modalidade"}</p>
+            <h3 className="mt-1 truncate text-xl font-black uppercase text-white">{item.nickname || "Nome do integrante"}</h3>
+            <p className="mt-1 truncate text-sm text-zinc-400">{item.realName || "Nome real"}</p>
+            <span className="mt-3 inline-flex rounded-full border border-[#A3FF12]/25 bg-[#A3FF12]/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#A3FF12]">{item.role || "Função"}</span>
+          </div>
+        </div>
+        <p className="mt-4 line-clamp-3 text-sm leading-6 text-zinc-300">{item.highlight || "O destaque do perfil aparecerá aqui."}</p>
+        <div className="mt-4 flex justify-between border-t border-white/10 pt-4 text-xs text-zinc-500">
+          <span>{item.flag || "BR"} · {item.nationality || "Nacionalidade"}</span>
+          <span>Desde {item.joinDate || "—"}</span>
+        </div>
+      </article>
+    );
+  }
+
+  if (section === "modalities" && isGameData(item)) {
+    return (
+      <article className="max-w-2xl rounded-[26px] border border-white/10 bg-zinc-950 p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#A3FF12]">Modalidade</p>
+            <h3 className="mt-2 text-2xl font-black uppercase text-white">{item.label || "Nome da modalidade"}</h3>
+          </div>
+          <span className="rounded-full border border-white/10 px-3 py-1 text-xs font-bold text-zinc-300">{item.status || "Status"}</span>
+        </div>
+        <p className="mt-4 text-sm leading-6 text-zinc-300">{item.description || "A descrição aparecerá aqui."}</p>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">Elenco</p>
+            <p className="mt-2 text-sm text-white">{item.currentRoster.filter(Boolean).join(" · ") || "Nenhum nome cadastrado"}</p>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">Staff</p>
+            <p className="mt-2 text-sm text-white">{item.staff.filter(Boolean).join(" · ") || "Nenhum nome cadastrado"}</p>
+          </div>
+        </div>
+      </article>
+    );
+  }
+
+  if (section === "timeline" && isTimelineItem(item)) {
+    return (
+      <article className="max-w-2xl rounded-[26px] border border-white/10 bg-zinc-950 p-5">
+        <p className="text-sm font-black text-[#A3FF12]">{item.year || "Ano"}</p>
+        <h3 className="mt-2 text-xl font-black text-white">{item.title || "Título do marco"}</h3>
+        <p className="mt-3 text-sm leading-6 text-zinc-300">{item.description || "A descrição aparecerá aqui."}</p>
+      </article>
+    );
+  }
+
+  return <p className="rounded-xl border border-amber-400/25 bg-amber-400/10 p-4 text-sm text-amber-100">Complete os campos obrigatórios para visualizar a prévia.</p>;
+}
+
+function AdminOverview({
+  content,
+  hasRemoteContent,
+  hasUnpublishedChanges,
+  onOpenSection,
+}: {
+  content: SiteContent;
+  hasRemoteContent: boolean;
+  hasUnpublishedChanges: boolean;
+  onOpenSection: (section: ContentSection) => void;
+}) {
+  const playerCount = content.players.filter((player) => player.roleCategory === "player").length;
+  const coachCount = content.players.filter((player) => player.roleCategory === "coach").length;
+  const staffCount = content.players.filter((player) => player.roleCategory === "staff").length;
+  const recentTimeline = [...content.timeline]
+    .sort((a, b) => Number.parseInt(b.year, 10) - Number.parseInt(a.year, 10))
+    .slice(0, 5);
+  const metrics = [
+    { label: "Modalidades", value: content.modalities.length, detail: "frentes cadastradas", icon: Gamepad2, section: "modalities" as const },
+    { label: "Perfis", value: content.players.length, detail: "no Players Hub", icon: Users, section: "players" as const },
+    { label: "Jogadores", value: playerCount, detail: `${coachCount} coaches · ${staffCount} staff`, icon: Sparkles, section: "players" as const },
+    { label: "Marcos", value: content.timeline.length, detail: "na linha do tempo", icon: Award, section: "timeline" as const },
+  ];
+
+  return (
+    <section className="min-w-0 space-y-6 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-[#A3FF12]">Central de controle</p>
+          <h2 className="mt-2 text-2xl font-black tracking-tight text-white sm:text-3xl">Visão geral</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">Acompanhe o conteúdo do site e abra qualquer área do painel diretamente daqui.</p>
+        </div>
+        <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-bold ${hasRemoteContent ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-200" : "border-amber-400/25 bg-amber-400/10 text-amber-100"}`}>
+          <Cloud className="h-4 w-4" aria-hidden="true" />
+          {hasRemoteContent ? "Conteúdo remoto ativo" : "Conteúdo inicial"}
+        </span>
+      </div>
+
+      {hasUnpublishedChanges && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#A3FF12]/25 bg-[#A3FF12]/[0.07] p-4">
+          <div>
+            <p className="text-sm font-bold text-[#A3FF12]">Há alterações pendentes de publicação</p>
+            <p className="mt-1 text-xs text-zinc-400">Os dados estão preparados no painel, mas ainda não foram aplicados ao site.</p>
+          </div>
+          <span className="rounded-full bg-[#A3FF12]/10 px-3 py-1.5 text-xs font-bold text-[#A3FF12]">Publicação pendente</span>
+        </div>
+      )}
+
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {metrics.map(({ label, value, detail, icon: Icon, section }) => (
+          <button key={label} type="button" onClick={() => onOpenSection(section)} className="group rounded-2xl border border-white/10 bg-zinc-950/60 p-4 text-left transition hover:border-[#A3FF12]/30 hover:bg-zinc-950">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-xs font-bold uppercase tracking-[0.16em] text-zinc-500">{label}</span>
+              <Icon className="h-4 w-4 text-[#A3FF12]" aria-hidden="true" />
+            </div>
+            <p className="mt-4 text-3xl font-black text-white">{value}</p>
+            <div className="mt-1 flex items-center justify-between gap-3">
+              <span className="text-xs text-zinc-500">{detail}</span>
+              <ArrowRight className="h-4 w-4 text-zinc-600 transition group-hover:translate-x-1 group-hover:text-[#A3FF12]" aria-hidden="true" />
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
+        <section className="rounded-2xl border border-white/10 bg-zinc-950/50 p-4 sm:p-5">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="text-base font-black text-white">Modalidades e elencos</h3>
+              <p className="mt-1 text-xs text-zinc-500">Contagem de perfis e informações editoriais por frente.</p>
+            </div>
+            <button type="button" onClick={() => onOpenSection("modalities")} className="text-xs font-bold text-[#A3FF12] hover:text-white">Gerenciar modalidades</button>
+          </div>
+          {content.modalities.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-white/10 p-4 text-sm text-zinc-500">Nenhuma modalidade cadastrada.</p>
+          ) : (
+            <div className="space-y-2">
+              {content.modalities.map((modality) => {
+                const roster = content.players.filter((player) => player.modalityId === modality.id);
+                const players = roster.filter((player) => player.roleCategory === "player").length;
+                const staff = roster.length - players;
+                return (
+                  <button key={modality.id} type="button" onClick={() => onOpenSection("modalities")} className="flex w-full flex-wrap items-center justify-between gap-3 rounded-xl border border-white/5 bg-white/[0.025] px-4 py-3 text-left transition hover:border-white/10 hover:bg-white/[0.045]">
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm font-bold text-white">{modality.label}</span>
+                      <span className="mt-1 block truncate text-xs text-zinc-500">{modality.currentRoster.length} no elenco · {modality.staff.length} na comissão</span>
+                    </span>
+                    <span className="flex shrink-0 items-center gap-2">
+                      <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] font-bold text-zinc-400">{players} jogadores · {staff} staff</span>
+                      <span className="h-2 w-2 rounded-full bg-[#A3FF12]" aria-hidden="true" />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        <section className="rounded-2xl border border-white/10 bg-zinc-950/50 p-4 sm:p-5">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <div>
+              <h3 className="text-base font-black text-white">Marcos recentes</h3>
+              <p className="mt-1 text-xs text-zinc-500">Últimos registros da linha do tempo.</p>
+            </div>
+            <button type="button" onClick={() => onOpenSection("timeline")} className="text-xs font-bold text-[#A3FF12] hover:text-white">Ver todos</button>
+          </div>
+          {recentTimeline.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-white/10 p-4 text-sm text-zinc-500">Nenhum marco cadastrado.</p>
+          ) : (
+            <ol className="space-y-3">
+              {recentTimeline.map((item) => (
+                <li key={item.id} className="flex gap-3 border-l border-[#A3FF12]/25 pl-3">
+                  <span className="min-w-10 pt-0.5 text-xs font-black text-[#A3FF12]">{item.year}</span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-zinc-100">{item.title}</p>
+                    <p className="mt-1 line-clamp-2 text-xs leading-5 text-zinc-500">{item.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        <button type="button" onClick={() => onOpenSection("modalities")} className="rounded-2xl border border-white/10 bg-white/[0.025] p-4 text-left transition hover:border-[#A3FF12]/25">
+          <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">Arquivo competitivo</p>
+          <p className="mt-2 text-sm font-bold text-white">{content.modalities.reduce((total, item) => total + item.results.length, 0)} resultados cadastrados</p>
+          <p className="mt-1 text-xs text-zinc-500">Conquistas e movimentações também ficam nas modalidades.</p>
+        </button>
+        <button type="button" onClick={() => onOpenSection("players")} className="rounded-2xl border border-white/10 bg-white/[0.025] p-4 text-left transition hover:border-[#A3FF12]/25">
+          <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">Equipe administrativa</p>
+          <p className="mt-2 text-sm font-bold text-white">{coachCount} coaches · {staffCount} staff</p>
+          <p className="mt-1 text-xs text-zinc-500">Perfis, categorias e posição no grid do Players Hub.</p>
+        </button>
+        <button type="button" onClick={() => onOpenSection("timeline")} className="rounded-2xl border border-white/10 bg-white/[0.025] p-4 text-left transition hover:border-[#A3FF12]/25">
+          <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">Linha do tempo</p>
+          <p className="mt-2 text-sm font-bold text-white">{content.timeline.length} marcos registrados</p>
+          <p className="mt-1 text-xs text-zinc-500">Adicione, edite ou restaure eventos históricos.</p>
+        </button>
+      </div>
+    </section>
+  );
+}
+
 export default function AdminPanel() {
   const [session, setSession] = useState<Session | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -110,7 +317,7 @@ export default function AdminPanel() {
   const [mfaCode, setMfaCode] = useState("");
   const [content, setContent] = useState<SiteContent>(createDefaultContent);
   const [hasRemoteContent, setHasRemoteContent] = useState(false);
-  const [adminView, setAdminView] = useState<AdminView>("content");
+  const [adminView, setAdminView] = useState<AdminView>("overview");
   const [section, setSection] = useState<ContentSection>("modalities");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [draftItem, setDraftItem] = useState<ContentItem | null>(null);
@@ -118,6 +325,9 @@ export default function AdminPanel() {
   const [hasUnpublishedChanges, setHasUnpublishedChanges] = useState(false);
   const [recordSearch, setRecordSearch] = useState("");
   const [mobileEditorOpen, setMobileEditorOpen] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [draggingPlayerId, setDraggingPlayerId] = useState<string | null>(null);
+  const [dragOverPlayerId, setDragOverPlayerId] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -242,15 +452,29 @@ export default function AdminPanel() {
   }, [loadSession]);
 
   const entries = useMemo(() => entriesFor(content, section), [content, section]);
+  const orderedEntries = useMemo(() => {
+    if (section !== "players") return entries;
+    const modalityOrder = new Map(content.modalities.map((modality, index) => [modality.id, index]));
+    return entries
+      .map((item, index) => ({ item, index }))
+      .sort((a, b) => {
+        if (!isPlayer(a.item) || !isPlayer(b.item)) return a.index - b.index;
+        const modalityDifference = (modalityOrder.get(a.item.modalityId) ?? Number.MAX_SAFE_INTEGER) - (modalityOrder.get(b.item.modalityId) ?? Number.MAX_SAFE_INTEGER);
+        if (modalityDifference !== 0) return modalityDifference;
+        const positionDifference = (a.item.gridPosition ?? Number.MAX_SAFE_INTEGER) - (b.item.gridPosition ?? Number.MAX_SAFE_INTEGER);
+        return positionDifference || a.index - b.index;
+      })
+      .map(({ item }) => item);
+  }, [content.modalities, entries, section]);
   const visibleEntries = useMemo(() => {
     const query = recordSearch.trim().toLocaleLowerCase("pt-BR");
-    if (!query) return entries;
-    return entries.filter((item) =>
+    if (!query) return orderedEntries;
+    return orderedEntries.filter((item) =>
       `${itemLabel(section, item)} ${item.id} ${itemContext(section, item)}`
         .toLocaleLowerCase("pt-BR")
         .includes(query)
     );
-  }, [entries, recordSearch, section]);
+  }, [orderedEntries, recordSearch, section]);
 
   useEffect(() => {
     setSelectedId(null);
@@ -330,6 +554,7 @@ export default function AdminPanel() {
     setNotice("");
     setErrorMessage("");
     setMobileEditorOpen(true);
+    setPreviewOpen(false);
   }
 
   function startNewEntry() {
@@ -341,6 +566,7 @@ export default function AdminPanel() {
     setNotice("");
     setErrorMessage("");
     setMobileEditorOpen(true);
+    setPreviewOpen(false);
   }
 
   function updateSection(item: ContentItem, previousId: string | null) {
@@ -418,6 +644,51 @@ export default function AdminPanel() {
     setErrorMessage("");
   }
 
+  function reorderPlayer(playerId: string, targetId: string) {
+    if (draftHasUnappliedChanges || playerId === targetId) return;
+    const source = content.players.find((player) => player.id === playerId);
+    const target = content.players.find((player) => player.id === targetId);
+    if (!source || !target || source.modalityId !== target.modalityId) return;
+
+    const roster = orderedEntries.filter((item): item is Extract<ContentItem, { roleCategory: "player" | "coach" | "staff" }> =>
+      isPlayer(item) && item.modalityId === source.modalityId
+    );
+    const sourceIndex = roster.findIndex((player) => player.id === playerId);
+    const targetIndex = roster.findIndex((player) => player.id === targetId);
+    if (sourceIndex < 0 || targetIndex < 0) return;
+
+    const nextRoster = [...roster];
+    const [movedPlayer] = nextRoster.splice(sourceIndex, 1);
+    nextRoster.splice(targetIndex, 0, movedPlayer);
+    const positionById = new Map(nextRoster.map((player, index) => [player.id, index + 1]));
+    setContent((current) => ({
+      ...current,
+      players: current.players.map((player) => {
+        const gridPosition = positionById.get(player.id);
+        return gridPosition === undefined ? player : { ...player, gridPosition };
+      }),
+    }));
+    setDraftItem((current) => {
+      if (!current || !isPlayer(current)) return current;
+      const gridPosition = positionById.get(current.id);
+      return gridPosition === undefined ? current : { ...current, gridPosition };
+    });
+    setHasUnpublishedChanges(true);
+    setNotice(`Ordem de ${source.modality} alterada. Publique para salvar a nova posição no grid.`);
+    setErrorMessage("");
+  }
+
+  function movePlayerBy(playerId: string, offset: -1 | 1) {
+    const player = content.players.find((entry) => entry.id === playerId);
+    if (!player) return;
+    const roster = orderedEntries.filter((item): item is Extract<ContentItem, { roleCategory: "player" | "coach" | "staff" }> =>
+      isPlayer(item) && item.modalityId === player.modalityId
+    );
+    const currentIndex = roster.findIndex((entry) => entry.id === playerId);
+    const target = roster[currentIndex + offset];
+    if (target) reorderPlayer(playerId, target.id);
+  }
+
   function discardDraft() {
     const existingItem = selectedId ? entries.find((item) => item.id === selectedId) : null;
     setDraftItem(existingItem ?? null);
@@ -444,6 +715,25 @@ export default function AdminPanel() {
     }
     setAdminView("content");
     setSection(nextSection);
+  }
+
+  function restoreAuditSnapshot(snapshot: SiteContent, createdAt: string) {
+    const dateLabel = new Date(createdAt).toLocaleString("pt-BR");
+    if (!window.confirm(`Restaurar o conteúdo de ${dateLabel}? As edições atuais não publicadas serão substituídas. A restauração ficará pendente até você publicar.`)) return;
+
+    setContent(snapshot);
+    setHasRemoteContent(true);
+    setHasUnpublishedChanges(true);
+    setSection("modalities");
+    setAdminView("content");
+    setSelectedId(null);
+    setDraftItem(null);
+    setDraftHasUnappliedChanges(false);
+    setMobileEditorOpen(false);
+    setPreviewOpen(false);
+    setRecordSearch("");
+    setErrorMessage("");
+    setNotice(`Versão de ${dateLabel} restaurada como rascunho. Publique para aplicá-la no site.`);
   }
 
   async function publishChanges() {
@@ -650,7 +940,7 @@ export default function AdminPanel() {
                   </span>
                 </div>
               </div>
-              {adminView === "content" && (
+              {(adminView === "content" || adminView === "overview") && (
                 <button type="button" onClick={() => void publishChanges()} disabled={busy || draftHasUnappliedChanges || (!hasUnpublishedChanges && hasRemoteContent)} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#A3FF12] px-5 py-3 text-sm font-black text-zinc-950 transition hover:bg-[#b4ff40] disabled:cursor-not-allowed disabled:opacity-50">
                   <Save className="h-4 w-4" aria-hidden="true" />
                   {busy ? "Publicando e sincronizando..." : hasRemoteContent && !hasUnpublishedChanges ? "Tudo publicado" : "Publicar alterações"}
@@ -658,8 +948,20 @@ export default function AdminPanel() {
               )}
             </section>
 
+            {adminView === "overview" && errorMessage && <p role="alert" className="rounded-xl border border-red-400/30 bg-red-400/10 p-4 text-sm text-red-200">{errorMessage}</p>}
+            {adminView === "overview" && notice && <p role="status" className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-zinc-200">{notice}</p>}
+
             <div className="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
               <aside className="space-y-2 rounded-3xl border border-white/10 bg-white/[0.03] p-4">
+                <button
+                  type="button"
+                  onClick={() => navigateToView("overview")}
+                  aria-pressed={adminView === "overview"}
+                  className={`flex w-full items-center gap-2 rounded-xl px-3 py-3 text-left text-sm font-bold transition ${adminView === "overview" ? "bg-[#A3FF12]/10 text-[#A3FF12]" : "text-zinc-300 hover:bg-white/5"}`}
+                >
+                  <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+                  Visão geral
+                </button>
                 <h2 className="px-3 py-2 text-xs font-black uppercase tracking-[0.2em] text-zinc-500">Conteúdo</h2>
                 {(Object.keys(sectionLabels) as ContentSection[]).map((key) => (
                   <button
@@ -702,7 +1004,14 @@ export default function AdminPanel() {
               {adminView === "settings" ? (
                 <AdminSettingsPanel />
               ) : adminView === "audit" ? (
-                <AdminAuditPanel />
+                <AdminAuditPanel onRestore={restoreAuditSnapshot} />
+              ) : adminView === "overview" ? (
+                <AdminOverview
+                  content={content}
+                  hasRemoteContent={hasRemoteContent}
+                  hasUnpublishedChanges={hasUnpublishedChanges}
+                  onOpenSection={navigateToSection}
+                />
               ) : (
               <section className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
                 {errorMessage && <p role="alert" className="mb-4 rounded-xl border border-red-400/30 bg-red-400/10 p-4 text-sm text-red-200">{errorMessage}</p>}
@@ -740,6 +1049,9 @@ export default function AdminPanel() {
                       <span>{visibleEntries.length} de {entries.length} registros</span>
                       {recordSearch && <span>Busca ativa</span>}
                     </div>
+                    {section === "players" && !recordSearch.trim() && (
+                      <p className="px-1 text-xs leading-5 text-zinc-500">Arraste os perfis para ajustar a ordem do grid. As setas também funcionam no celular.</p>
+                    )}
                     {draftHasUnappliedChanges && (
                       <div className="rounded-xl border border-amber-400/25 bg-amber-400/[0.07] p-3">
                         <p className="text-xs font-semibold text-amber-100">Há um rascunho sem aplicar.</p>
@@ -751,19 +1063,68 @@ export default function AdminPanel() {
                         <p className="p-3 text-sm text-zinc-500">Nenhum registro cadastrado.</p>
                       ) : visibleEntries.length === 0 ? (
                         <p className="p-3 text-sm leading-6 text-zinc-500">Nenhum registro corresponde a “{recordSearch}”. Tente outro nome, modalidade ou ID.</p>
-                      ) : visibleEntries.map((item) => (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => chooseEntry(item)}
-                          aria-pressed={selectedId === item.id}
-                          className={`w-full rounded-xl border px-3 py-3 text-left transition ${selectedId === item.id ? "border-[#A3FF12]/25 bg-[#A3FF12]/10 text-[#A3FF12]" : "border-transparent text-zinc-300 hover:border-white/5 hover:bg-white/[0.04]"}`}
-                        >
-                          <span className="block truncate text-sm font-bold">{itemLabel(section, item)}</span>
-                          <span className="mt-1 block truncate text-xs text-zinc-500">{itemContext(section, item)}</span>
-                          <span className="mt-1 block truncate font-mono text-[10px] text-zinc-600">{item.id}</span>
-                        </button>
-                      ))}
+                      ) : visibleEntries.map((item) => {
+                        const playerRecord = section === "players" && isPlayer(item) ? item : null;
+                        const roster = playerRecord
+                          ? visibleEntries.filter((entry): entry is Extract<ContentItem, { roleCategory: "player" | "coach" | "staff" }> => isPlayer(entry) && entry.modalityId === playerRecord.modalityId)
+                          : [];
+                        const rosterIndex = playerRecord ? roster.findIndex((entry) => entry.id === playerRecord.id) : -1;
+                        const canReorder = Boolean(playerRecord && !recordSearch.trim() && !draftHasUnappliedChanges);
+                        return (
+                          <div
+                            key={item.id}
+                            draggable={canReorder}
+                            onDragStart={(event) => {
+                              if (!canReorder || !playerRecord) return;
+                              event.dataTransfer.effectAllowed = "move";
+                              event.dataTransfer.setData("text/plain", playerRecord.id);
+                              setDraggingPlayerId(playerRecord.id);
+                            }}
+                            onDragOver={(event) => {
+                              if (!canReorder || !playerRecord || !draggingPlayerId) return;
+                              const draggedPlayer = content.players.find((player) => player.id === draggingPlayerId);
+                              if (draggedPlayer?.modalityId !== playerRecord.modalityId) return;
+                              event.preventDefault();
+                              event.dataTransfer.dropEffect = "move";
+                              setDragOverPlayerId(playerRecord.id);
+                            }}
+                            onDrop={(event) => {
+                              if (!playerRecord) return;
+                              event.preventDefault();
+                              reorderPlayer(event.dataTransfer.getData("text/plain") || draggingPlayerId || "", playerRecord.id);
+                              setDraggingPlayerId(null);
+                              setDragOverPlayerId(null);
+                            }}
+                            onDragEnd={() => {
+                              setDraggingPlayerId(null);
+                              setDragOverPlayerId(null);
+                            }}
+                            className={`flex items-center gap-1 rounded-xl border p-1 transition ${dragOverPlayerId === item.id ? "border-[#A3FF12]/50 bg-[#A3FF12]/[0.07]" : "border-transparent"} ${draggingPlayerId === item.id ? "opacity-50" : ""}`}
+                          >
+                            {playerRecord && canReorder && <GripVertical className="ml-1 h-4 w-4 shrink-0 cursor-grab text-zinc-600 active:cursor-grabbing" aria-hidden="true" />}
+                            <button
+                              type="button"
+                              onClick={() => chooseEntry(item)}
+                              aria-pressed={selectedId === item.id}
+                              className={`min-w-0 flex-1 rounded-lg px-2 py-2 text-left transition ${selectedId === item.id ? "text-[#A3FF12]" : "text-zinc-300 hover:text-white"}`}
+                            >
+                              <span className="block truncate text-sm font-bold">{itemLabel(section, item)}</span>
+                              <span className="mt-1 block truncate text-xs text-zinc-500">{itemContext(section, item)}</span>
+                              <span className="mt-1 block truncate font-mono text-[10px] text-zinc-600">{item.id}</span>
+                            </button>
+                            {playerRecord && !recordSearch.trim() && (
+                              <div className="flex shrink-0 flex-col">
+                                <button type="button" aria-label={`Mover ${playerRecord.nickname} para cima no grid`} title="Mover para cima" disabled={!canReorder || rosterIndex <= 0} onClick={() => movePlayerBy(playerRecord.id, -1)} className="rounded-md p-1 text-zinc-500 hover:bg-white/5 hover:text-[#A3FF12] disabled:cursor-not-allowed disabled:opacity-30">
+                                  <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                                <button type="button" aria-label={`Mover ${playerRecord.nickname} para baixo no grid`} title="Mover para baixo" disabled={!canReorder || rosterIndex === roster.length - 1} onClick={() => movePlayerBy(playerRecord.id, 1)} className="rounded-md p-1 text-zinc-500 hover:bg-white/5 hover:text-[#A3FF12] disabled:cursor-not-allowed disabled:opacity-30">
+                                  <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -795,10 +1156,23 @@ export default function AdminPanel() {
                             <Check className="h-4 w-4" aria-hidden="true" />
                             Aplicar edição
                           </button>
+                          <button type="button" className={buttonClass} onClick={() => setPreviewOpen((open) => !open)} aria-expanded={previewOpen}>
+                            <Eye className="h-4 w-4" aria-hidden="true" />
+                            {previewOpen ? "Fechar prévia" : "Prévia no site"}
+                          </button>
                           {draftHasUnappliedChanges && (
                             <button type="button" className={buttonClass} onClick={discardDraft}>Descartar alterações</button>
                           )}
                         </div>
+                        {previewOpen && (
+                          <section className="space-y-3 rounded-2xl border border-[#A3FF12]/20 bg-[#A3FF12]/[0.035] p-4 sm:p-5" aria-label="Prévia do registro no site">
+                            <div>
+                              <p className="text-xs font-black uppercase tracking-[0.18em] text-[#A3FF12]">Prévia do site</p>
+                              <p className="mt-1 text-xs text-zinc-500">Mostra o conteúdo atual do formulário, incluindo edições ainda não aplicadas.</p>
+                            </div>
+                            <RecordPreview section={section} item={draftItem} />
+                          </section>
+                        )}
                         {selectedId && (
                           <details className="group rounded-2xl border border-red-400/15 bg-red-400/[0.03] p-4">
                             <summary className="cursor-pointer text-xs font-bold uppercase tracking-[0.16em] text-zinc-400 transition hover:text-red-200">Ações de risco</summary>

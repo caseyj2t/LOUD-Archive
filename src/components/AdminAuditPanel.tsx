@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { RefreshCw, ScrollText } from "lucide-react";
-import type { ContentSection } from "../data/siteContent";
+import { isSiteContent, type ContentSection, type SiteContent } from "../data/siteContent";
 import { supabase } from "../lib/supabase";
 
 type AuditEntry = {
@@ -94,7 +94,7 @@ function contentChanges(entry: AuditEntry): ContentChange[] {
   return changes;
 }
 
-export default function AdminAuditPanel() {
+export default function AdminAuditPanel({ onRestore }: { onRestore: (content: SiteContent, createdAt: string) => void }) {
   const [entries, setEntries] = useState<AuditEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
@@ -162,6 +162,16 @@ export default function AdminAuditPanel() {
                   </div>
                   {entry.record_id && <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-400">Registro: {entry.record_id}</span>}
                 </div>
+                {entry.event_type.startsWith("content_") && isSiteContent(entry.after_content) && (
+                  <button
+                    type="button"
+                    onClick={() => onRestore(entry.after_content, entry.created_at)}
+                    className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#A3FF12]/25 px-3 py-2 text-xs font-bold text-[#A3FF12] transition hover:bg-[#A3FF12]/10"
+                  >
+                    <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                    Restaurar esta versão
+                  </button>
+                )}
                 {entry.event_type.startsWith("content_") && (
                   <details className="mt-4 border-t border-white/10 pt-3">
                     <summary className="cursor-pointer text-sm font-semibold text-[#A3FF12]">
