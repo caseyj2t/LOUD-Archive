@@ -1,1 +1,1406 @@
-null
+{
+  "players": [
+    {
+      "id": "ff-bzp10",
+      "flag": "BR",
+      "role": "Rusher",
+      "joinDate": "28/01/2026",
+      "modality": "Free Fire",
+      "nickname": "Bzp10",
+      "realName": "Gabriel Marinho",
+      "highlight": "Reforço da nova base montada para a temporada 2026 sob a alcunha LOUD Snickers.",
+      "modalityId": "free-fire",
+      "nationality": "Brasil",
+      "gridPosition": 1,
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#A3FF12",
+        "#0a3a05"
+      ]
+    },
+    {
+      "id": "ff-guaxa",
+      "flag": "BR",
+      "role": "Support",
+      "joinDate": "28/01/2026",
+      "modality": "Free Fire",
+      "nickname": "GUAXA",
+      "realName": "Lucas Lores",
+      "highlight": "Integra o elenco que conquistou a FFWS Brazil 2026 Split 1.",
+      "modalityId": "free-fire",
+      "nationality": "Brasil",
+      "gridPosition": 2,
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#84cc16",
+        "#1a2e05"
+      ]
+    },
+    {
+      "id": "ff-trap",
+      "flag": "BR",
+      "role": "IGL Bomber",
+      "joinDate": "28/01/2026",
+      "modality": "Free Fire",
+      "nickname": "Trap",
+      "realName": "Luis Henrique",
+      "highlight": "Completou o squad inicial da LOUD Snickers para a temporada 2026.",
+      "modalityId": "free-fire",
+      "nationality": "Brasil",
+      "gridPosition": 3,
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#bef264",
+        "#1c1917"
+      ]
+    },
+    {
+      "id": "ff-joker",
+      "flag": "BR",
+      "role": "Coach",
+      "joinDate": "28/01/2026",
+      "modality": "Free Fire",
+      "nickname": "JOKER",
+      "realName": "Ângelo Gabriel",
+      "highlight": "Responsável pela estratégia e preparo competitivo do projeto 2026.",
+      "modalityId": "free-fire",
+      "nationality": "Brasil",
+      "gridPosition": 4,
+      "roleCategory": "coach",
+      "signaturePalette": [
+        "#A3FF12",
+        "#000000"
+      ]
+    },
+    {
+      "id": "ff-jhan",
+      "flag": "BR",
+      "role": "Assistant Coach",
+      "joinDate": "16/06/2026",
+      "modality": "Free Fire",
+      "nickname": "Jhan",
+      "realName": "Jhan Medeiros",
+      "highlight": "Analista recém-contratado responsável por métricas, VODs e performance da equipe de Free Fire.",
+      "modalityId": "free-fire",
+      "nationality": "Brasil",
+      "gridPosition": 5,
+      "roleCategory": "coach",
+      "signaturePalette": [
+        "#A3FF12",
+        "#0a3a05"
+      ]
+    },
+    {
+      "id": "lol-xyno",
+      "flag": "BR",
+      "role": "Top Laner",
+      "joinDate": "19/12/2025",
+      "modality": "League of Legends",
+      "nickname": "Xyno",
+      "realName": "Carlos Felipe Ferreira",
+      "highlight": "Promovido para a equipe principal e campeão da CBLOL Cup 2026.",
+      "modalityId": "lol",
+      "nationality": "Brasil",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#84cc16",
+        "#1a2e05"
+      ]
+    },
+    {
+      "id": "lol-sinatra",
+      "flag": "BR",
+      "role": "Jungler",
+      "joinDate": "16/06/2026",
+      "modality": "League of Legends",
+      "nickname": "Sinatra",
+      "realName": "Enzo Candido",
+      "highlight": "Jovem promessa que chegou da Estral Esports para ser o novo dono da selva da LOUD na sequência da temporada 2026.",
+      "modalityId": "lol",
+      "nationality": "Brasil",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#A3FF12",
+        "#1f2937"
+      ]
+    },
+    {
+      "id": "lol-kaze",
+      "flag": "AR",
+      "role": "Mid Laner",
+      "joinDate": "10/07/2026",
+      "modality": "League of Legends",
+      "nickname": "Kaze",
+      "realName": "Lucas Sebastian Fe",
+      "highlight": "Chega ao mid lane da LOUD para substituir Envy e reforçar a equipe para o 2º split do CBLOL 2026.",
+      "modalityId": "lol",
+      "nationality": "Argentina",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#65a30d",
+        "#052e16"
+      ]
+    },
+    {
+      "id": "lol-ceo",
+      "flag": "AR",
+      "role": "Bot Laner",
+      "joinDate": "-",
+      "modality": "League of Legends",
+      "nickname": "Ceo",
+      "realName": "Mauro Lorenzo Tévez",
+      "highlight": "AD Carry que chega para subistituir Rabelo e reforçar a equipe no ano de 2027.",
+      "modalityId": "lol",
+      "nationality": "Argentina",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#bef264",
+        "#1c1917"
+      ]
+    },
+    {
+      "id": "lol-uzent",
+      "flag": "BR",
+      "role": "Suporte",
+      "joinDate": "24/04/2026",
+      "modality": "League of Legends",
+      "nickname": "uZent",
+      "realName": "Matheus Ferreira",
+      "highlight": "Anunciado como novo suporte do elenco após a saída de RedBert.",
+      "modalityId": "lol",
+      "nationality": "Brasil",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#A3FF12",
+        "#000000"
+      ]
+    },
+    {
+      "id": "lol-tioben",
+      "flag": "BR",
+      "role": "Head Coach",
+      "joinDate": "-",
+      "modality": "League of Legends",
+      "nickname": "Tiobenlol",
+      "realName": "André Martinez",
+      "highlight": "O novo Head Coach da equipe, que assume o lugar de Raise e passa a comandar a equipe.",
+      "modalityId": "lol",
+      "nationality": "Brasil",
+      "roleCategory": "coach",
+      "signaturePalette": [
+        "#A3FF12",
+        "#0a3a05"
+      ]
+    },
+    {
+      "id": "lol-croc",
+      "flag": "KR",
+      "role": "Assistant Coach",
+      "joinDate": "-",
+      "modality": "League of Legends",
+      "nickname": "croc",
+      "realName": "JongHoon Park",
+      "highlight": "4x Campeão pela LOUD como jogador e o novo Assistant Coach da equipe, que assume o lugar do Sephis e passa a comandar a equipe.",
+      "modalityId": "lol",
+      "nationality": "Coréia do Sul",
+      "roleCategory": "coach",
+      "signaturePalette": [
+        "#84cc16",
+        "#1a2e05"
+      ]
+    },
+    {
+      "id": "vlr-davih",
+      "flag": "PT",
+      "role": "Initiator",
+      "joinDate": "16/07/2026",
+      "modality": "VALORANT",
+      "nickname": "davih",
+      "realName": "Davi Cruz",
+      "highlight": "Campeão do Champions Shanghai 2026 e Iniciador da equipe.",
+      "modalityId": "valorant",
+      "nationality": "Portugal",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#A3FF12",
+        "#1f2937"
+      ]
+    },
+    {
+      "id": "vlr-cortezia",
+      "flag": "BR",
+      "role": "Sentinel",
+      "joinDate": "04/12/2026",
+      "modality": "VALORANT",
+      "nickname": "Cortezia",
+      "realName": "Gabriel Araujo Lobo Cortez",
+      "highlight": "Cortezia chega a equipe e assume o papel de Sentinela após a saída de Lukxo.",
+      "modalityId": "valorant",
+      "nationality": "Brasil",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#65a30d",
+        "#052e16"
+      ]
+    },
+    {
+      "id": "vlr-tkzin",
+      "flag": "BR",
+      "role": "Duelist",
+      "joinDate": "15/07/2026",
+      "modality": "VALORANT",
+      "nickname": "Tkzin",
+      "realName": "Enzo Zimiani",
+      "highlight": "Campeão do Champions Shanghai 2026 e Duelista da equipe.",
+      "modalityId": "valorant",
+      "nationality": "Brasil",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#bef264",
+        "#1c1917"
+      ]
+    },
+    {
+      "id": "vlr-basic",
+      "flag": "BR",
+      "role": "Flex",
+      "joinDate": "04/12/2026",
+      "modality": "VALORANT",
+      "nickname": "Basic",
+      "realName": "Luiz Henrique Ferlin Tessaro",
+      "highlight": "Basic chega a equipe para o lugar de Darker e se torna o novo Flex da equipe.",
+      "modalityId": "valorant",
+      "nationality": "Brasil",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#A3FF12",
+        "#000000"
+      ]
+    },
+    {
+      "id": "vlr-artzin",
+      "flag": "BR",
+      "role": "IGL",
+      "joinDate": "04/12/2026",
+      "modality": "VALORANT",
+      "nickname": "Artzin",
+      "realName": "Arthur Araujo",
+      "highlight": "Artzin chega a equipe e assume o papel de IGL após a saída de Erde.",
+      "modalityId": "valorant",
+      "nationality": "Brasil",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#A3FF12",
+        "#0a3a05"
+      ]
+    },
+    {
+      "id": "vlr-romanilly",
+      "flag": "AR",
+      "role": "Head Coach",
+      "joinDate": "06/12/2025",
+      "modality": "VALORANT",
+      "nickname": "Romanilly",
+      "realName": "Gonzalo Manzano",
+      "highlight": "Campeão do Champions Shanghai 2026 e Head Coach da equipe.",
+      "modalityId": "valorant",
+      "nationality": "Argentina",
+      "roleCategory": "coach",
+      "signaturePalette": [
+        "#84cc16",
+        "#1a2e05"
+      ]
+    },
+    {
+      "id": "vlr-bati",
+      "flag": "PT",
+      "role": "Assistant Coach",
+      "joinDate": "01/04/2026",
+      "modality": "VALORANT",
+      "nickname": "Bati",
+      "realName": "Miguel Batista",
+      "highlight": "Campeão do Champions Shanghai 2026 e Assistant Coach da equipe.",
+      "modalityId": "valorant",
+      "nationality": "Portugal",
+      "roleCategory": "coach",
+      "signaturePalette": [
+        "#A3FF12",
+        "#1f2937"
+      ]
+    },
+    {
+      "id": "vlr-wenty",
+      "flag": "BR",
+      "role": "Team Manager",
+      "joinDate": "10/12/2024",
+      "modality": "VALORANT",
+      "nickname": "Wenty",
+      "realName": "Carlos Lira Portela",
+      "highlight": "Gestor responsável pela operação diária do time desde dezembro de 2024.",
+      "modalityId": "valorant",
+      "nationality": "Brasil",
+      "roleCategory": "staff",
+      "signaturePalette": [
+        "#65a30d",
+        "#052e16"
+      ]
+    },
+    {
+      "id": "bs-edinho",
+      "flag": "BR",
+      "role": "Jogador",
+      "joinDate": "08/02/2025",
+      "modality": "Brawl Stars",
+      "nickname": "Edinho",
+      "realName": "Edson Hideki Takahashi",
+      "highlight": "Integra o trio que levou a LOUD ao World Finals 2025 já na temporada de estreia.",
+      "modalityId": "brawl-stars",
+      "nationality": "Brasil",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#bef264",
+        "#1c1917"
+      ]
+    },
+    {
+      "id": "bs-firecrow",
+      "flag": "BR",
+      "role": "Jogador",
+      "joinDate": "08/02/2025",
+      "modality": "Brawl Stars",
+      "nickname": "FireCrow",
+      "realName": "Raphael Lucca",
+      "highlight": "Uma das figuras-chave da campanha campeã do Pre-Season Invitational 2026.",
+      "modalityId": "brawl-stars",
+      "nationality": "Brasil",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#A3FF12",
+        "#000000"
+      ]
+    },
+    {
+      "id": "bs-trekking",
+      "flag": "AR",
+      "role": "Assistant Coach",
+      "joinDate": "25/01/2026",
+      "modality": "Brawl Stars",
+      "nickname": "Trekking",
+      "realName": "Trekking",
+      "highlight": "Devolta como Assistant Coach com a volta do Role ao time.",
+      "modalityId": "brawl-stars",
+      "nationality": "Argentina",
+      "roleCategory": "coach",
+      "signaturePalette": [
+        "#A3FF12",
+        "#1f2937"
+      ]
+    },
+    {
+      "id": "bs-vtzim",
+      "flag": "BR",
+      "role": "Creator Oficial",
+      "joinDate": "22/05/2025",
+      "modality": "Brawl Stars",
+      "nickname": "VTzim",
+      "realName": "Vitor Albiano Ferreira",
+      "highlight": "Representa o conteúdo do projeto Brawl Stars dentro da LOUD.",
+      "modalityId": "brawl-stars",
+      "nationality": "Brasil",
+      "roleCategory": "staff",
+      "signaturePalette": [
+        "#65a30d",
+        "#052e16"
+      ]
+    },
+    {
+      "id": "r6-live",
+      "flag": "BR",
+      "role": "Capitão",
+      "joinDate": "24/03/2025",
+      "modality": "Rainbow Six",
+      "nickname": "live",
+      "realName": "Vinícius dos Santos Monteiro",
+      "highlight": "Capitão da equipe desde a chegada da line da RazaH Company Academy.",
+      "modalityId": "rainbow-six",
+      "nationality": "Brasil",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#65a30d",
+        "#052e16"
+      ]
+    },
+    {
+      "id": "r6-flastry",
+      "flag": "BR",
+      "role": "Jogador",
+      "joinDate": "21/08/2025",
+      "modality": "Rainbow Six",
+      "nickname": "Flastry",
+      "realName": "Henrique Luiz Alves Pennacchia",
+      "highlight": "Reforço de meio de 2025, premiado em rodadas da Copa Sul-Americana.",
+      "modalityId": "rainbow-six",
+      "nationality": "Brasil",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#bef264",
+        "#1c1917"
+      ]
+    },
+    {
+      "id": "r6-gabu",
+      "flag": "BR",
+      "role": "Jogador",
+      "joinDate": "20/03/2026",
+      "modality": "Rainbow Six",
+      "nickname": "Gabu",
+      "realName": "Gabriel Ogassawara",
+      "highlight": "Parte da reformulação que entrou em março de 2026.",
+      "modalityId": "rainbow-six",
+      "nationality": "Brasil",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#A3FF12",
+        "#000000"
+      ]
+    },
+    {
+      "id": "r6-resetz",
+      "flag": "BR",
+      "role": "Jogador",
+      "joinDate": "20/03/2026",
+      "modality": "Rainbow Six",
+      "nickname": "resetz",
+      "realName": "Pablo Barros Duarte",
+      "highlight": "Anunciado junto a Gabu e Stemp no novo ciclo competitivo da LOUD.",
+      "modalityId": "rainbow-six",
+      "nationality": "Brasil",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#A3FF12",
+        "#0a3a05"
+      ]
+    },
+    {
+      "id": "r6-stemp",
+      "flag": "BR",
+      "role": "Jogador",
+      "joinDate": "20/03/2026",
+      "modality": "Rainbow Six",
+      "nickname": "Stemp",
+      "realName": "Vinicius da Silva Stempnhak",
+      "highlight": "Mais um nome jovem inserido na nova base da equipe de R6.",
+      "modalityId": "rainbow-six",
+      "nationality": "Brasil",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#84cc16",
+        "#1a2e05"
+      ]
+    },
+    {
+      "id": "r6-gdnn1",
+      "flag": "BR",
+      "role": "Coach",
+      "joinDate": "24/03/2025",
+      "modality": "Rainbow Six",
+      "nickname": "GdNN1",
+      "realName": "Gleidson Nunes Marcones",
+      "highlight": "Comanda a equipe desde a estreia oficial da org no Rainbow Six.",
+      "modalityId": "rainbow-six",
+      "nationality": "Brasil",
+      "roleCategory": "coach",
+      "signaturePalette": [
+        "#A3FF12",
+        "#1f2937"
+      ]
+    },
+    {
+      "id": "r6-gu1lz",
+      "flag": "BR",
+      "role": "Manager",
+      "joinDate": "24/03/2025",
+      "modality": "Rainbow Six",
+      "nickname": "GU1LZ",
+      "realName": "Guilherme Luiz",
+      "highlight": "Faz a gestão operacional do projeto de R6 desde o início.",
+      "modalityId": "rainbow-six",
+      "nationality": "Brasil",
+      "roleCategory": "staff",
+      "signaturePalette": [
+        "#65a30d",
+        "#052e16"
+      ]
+    },
+    {
+      "id": "r6-septe",
+      "flag": "BR",
+      "role": "Manager",
+      "joinDate": "09/07/2025",
+      "modality": "Rainbow Six",
+      "nickname": "Septe",
+      "realName": "Alessandro Magno",
+      "highlight": "Reforço na estrutura administrativa do time de R6 em 2025.",
+      "modalityId": "rainbow-six",
+      "nationality": "Brasil",
+      "roleCategory": "staff",
+      "signaturePalette": [
+        "#bef264",
+        "#1c1917"
+      ]
+    },
+    {
+      "id": "fn-diguera",
+      "flag": "BR",
+      "role": "Pro Player",
+      "joinDate": "13/06/2024",
+      "modality": "Fortnite",
+      "nickname": "Diguera",
+      "realName": "Rodrigo Eifler Santa Helena",
+      "highlight": "Eleito melhor jogador de Fortnite do Brasil em 2023; rosto da volta da LOUD ao jogo.",
+      "modalityId": "fortnite",
+      "nationality": "Brasil",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#A3FF12",
+        "#000000"
+      ]
+    },
+    {
+      "id": "bs-acee",
+      "flag": "BR",
+      "role": "Coach",
+      "joinDate": "",
+      "modality": "Brawl Stars",
+      "nickname": "Acee",
+      "realName": "",
+      "highlight": "",
+      "modalityId": "brawl-stars",
+      "nationality": "",
+      "roleCategory": "coach",
+      "signaturePalette": [
+        "#A3FF12",
+        "#0a3a05"
+      ]
+    },
+    {
+      "id": "bs-lipizin",
+      "flag": "BR",
+      "role": "Jogador",
+      "joinDate": "",
+      "modality": "Brawl Stars",
+      "nickname": "Lipizin",
+      "realName": "",
+      "highlight": "",
+      "modalityId": "brawl-stars",
+      "nationality": "Brasil",
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#A3FF12",
+        "#0a3a05"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "id": "timeline-2019-1",
+      "year": "2019",
+      "title": "Nascimento da LOUD",
+      "description": "Fundação em 28 de fevereiro. A primeira grande frente competitiva foi no Free Fire, modalidade que ajudou a construir a identidade da organização."
+    },
+    {
+      "id": "timeline-2020-2",
+      "year": "2020",
+      "title": "Explosão de alcance e primeiro grande título continental",
+      "description": "A LOUD venceu a Copa América de Free Fire e virou a primeira marca de e-sports a ultrapassar 1 bilhão de views no YouTube."
+    },
+    {
+      "id": "timeline-2021-3",
+      "year": "2021",
+      "title": "Fortalecimento competitivo",
+      "description": "A org consolidou o Free Fire em cenário internacional com vice mundial no FFWS 2021 e seguiu ganhando tração nas redes e no streaming."
+    },
+    {
+      "id": "timeline-2022-4",
+      "year": "2022",
+      "title": "Ano de virada global",
+      "description": "Entrada no VALORANT, título mundial no Champions 2022, primeiro CBLOL da história da LOUD e prêmios internacionais de melhor equipe/creative team."
+    },
+    {
+      "id": "timeline-2023-5",
+      "year": "2023",
+      "title": "Domínio regional e expansão de legado",
+      "description": "Títulos consecutivos no CBLOL, título do VCT Americas, vice do LOCK//IN São Paulo, bronze no Champions 2023 e entrada de Vinícius Júnior na sociedade."
+    },
+    {
+      "id": "timeline-2024-6",
+      "year": "2024",
+      "title": "EWC, novas modalidades e fortalecimento de marca",
+      "description": "A LOUD voltou/entrou em Fortnite, Rocket League e EA FC para a EWC, venceu o CBLOL Split 1 e seguiu ampliando sua presença institucional."
+    },
+    {
+      "id": "timeline-2025-7",
+      "year": "2025",
+      "title": "Chegada ao Brawl Stars e Rainbow Six",
+      "description": "A organização abriu novas frentes competitivas, levou a divisão de Brawl Stars ao World Finals e iniciou sua trajetória no Rainbow Six."
+    },
+    {
+      "id": "timeline-2026-8",
+      "year": "2026",
+      "title": "Nova fase de reconstrução e títulos recentes",
+      "description": "No início de 2026, a LOUD venceu a CBLOL Cup, conquistou a FFWS Brazil Split 1 e manteve a renovação de elencos em várias modalidades."
+    }
+  ],
+  "modalities": [
+    {
+      "id": "free-fire",
+      "label": "Free Fire",
+      "staff": [
+        "JOKER (coach) ",
+        "Jhan (assistant coach)"
+      ],
+      "status": "Ativa — equipe joga sob a nomenclatura LOUD Snickers em 2026 por motivo de patrocínio.",
+      "results": [
+        {
+          "date": "09/11/2019",
+          "note": "Primeiro grande pódio competitivo da história da LOUD no jogo.",
+          "event": "Free Fire Pro League Brazil Season 3",
+          "place": "2º"
+        },
+        {
+          "date": "16/11/2019",
+          "note": "Primeira aparição mundial da organização no Free Fire.",
+          "event": "Free Fire World Series 2019",
+          "place": "9º"
+        },
+        {
+          "date": "11/01/2020",
+          "note": "Primeiro grande título internacional/continental da LOUD no Free Fire.",
+          "event": "Copa América 2020",
+          "place": "Campeã"
+        },
+        {
+          "date": "15/03/2020",
+          "note": "Top 3 nacional em ano de forte crescimento da marca.",
+          "event": "LBFF 2020 Série A - Etapa 1",
+          "place": "3º"
+        },
+        {
+          "date": "20/03/2021",
+          "note": "A LOUD voltou a disputar título nacional em alto nível.",
+          "event": "LBFF 2021 Série A - Etapa 1",
+          "place": "2º"
+        },
+        {
+          "date": "30/05/2021",
+          "note": "Melhor campanha internacional da LOUD no Free Fire até hoje.",
+          "event": "Free Fire World Series 2021 Singapore",
+          "place": "2º"
+        },
+        {
+          "date": "16/04/2022",
+          "note": "Título histórico da LOUD no principal circuito brasileiro.",
+          "event": "LBFF 2022 Série A - Etapa 1",
+          "place": "Campeã"
+        },
+        {
+          "date": "21/05/2022",
+          "note": "Representação mundial após a conquista da LBFF.",
+          "event": "Free Fire World Series 2022 Sentosa",
+          "place": "7º"
+        },
+        {
+          "date": "02/07/2022",
+          "note": "A equipe seguiu brigando por finais nacionais em 2022.",
+          "event": "C.O.P.A. Free Fire 2022",
+          "place": "2º"
+        },
+        {
+          "date": "25/03/2023",
+          "note": "Nova final importante no calendário nacional.",
+          "event": "C.O.P.A. Free Fire 2023",
+          "place": "Vice"
+        },
+        {
+          "date": "01/07/2023",
+          "note": "Segundo título de LBFF da organização.",
+          "event": "LBFF 2023 Série A - Etapa 1",
+          "place": "Campeã"
+        },
+        {
+          "date": "26/11/2023",
+          "note": "Mais uma presença internacional na história da org.",
+          "event": "Free Fire World Series 2023",
+          "place": "7º"
+        },
+        {
+          "date": "05/10/2025",
+          "note": "Competitividade mantida na transição de elencos.",
+          "event": "FFWS Brazil 2025 Split 2",
+          "place": "4º"
+        },
+        {
+          "date": "22/02/2026",
+          "note": "Início do novo projeto competitivo da temporada.",
+          "event": "C.O.P.A. Free Fire 2026",
+          "place": "4º"
+        },
+        {
+          "date": "31/05/2026",
+          "note": "Título mais recente em mapa aberto e um dos registros centrais da LOUD em 2026.",
+          "event": "FFWS Brazil 2026 Split 1",
+          "place": "Campeã"
+        },
+        {
+          "date": "05/07/2026",
+          "note": "A LOUD conquistou o título do Free Fire Clash Masters 2026, sendo campeã invicta, sem perder uma partida.",
+          "event": "FFCM 2026",
+          "place": "Campeã"
+        },
+        {
+          "date": "18/07/2026",
+          "note": "A LOUD terminou em 3º lugar na Esports World Cup 2026, mantendo-se entre os protagonistas do cenário internacional.",
+          "event": "Esports World Cup 2026",
+          "place": "3º"
+        },
+        {
+          "date": "11/10/2026",
+          "note": "A LOUD terminou em 2º lugar na FFWS Brazil 2026 Split 2, mantendo-se entre os protagonistas do cenário nacional.",
+          "event": "FFWS Brazil 2026 Split 2",
+          "place": "2º"
+        },
+        {
+          "date": "28/11/2026",
+          "note": "A LOUD terminou em 3º lugar na Free Fire World Series - Global Finals 2026, mantendo-se entre os protagonistas do cenário internacional.",
+          "event": "Free Fire World Series - Global Finals 2026",
+          "place": "3º"
+        },
+        {
+          "date": "16/12/2026",
+          "note": "A LOUD terminou em 4º lugar na FFCM 2026 Split 2, encerrando o ciclo do time de Free Fire no ano de 2026.",
+          "event": "FFCM 2026 Split 2",
+          "place": "4º"
+        }
+      ],
+      "archiveUrl": "https://liquipedia.net/freefire/LOUD/Results",
+      "description": "Modalidade fundadora da história competitiva da LOUD e uma das maiores responsáveis pelo crescimento da marca no Brasil.",
+      "marketWatch": "A apuração pública até novembro de 2026 mostra a LOUD já reconstruída para a temporada; não apareceu rumor confiável e amplamente corroborado de novo reforço além do elenco oficial de janeiro.",
+      "recentMoves": [
+        "16/12/2025: grande reformulação do elenco anterior.",
+        "28/01/2026: entrada de Bzp10, Hak, Trap, GUAXA7, Nickz7 e JOKER.",
+        "31/05/2026: título da FFWS Brazil 2026 Split 1.",
+        "16/06/2026: Jhan, novo assistant coach, entrou no dia 16 de junho de 2026, logo após a conquista da FFWS Brazil Split 1.",
+        "16/12/2026: a LOUD cai para a Alpha7 e é eliminada da FFCM split 2, encerrando o ciclo do time de Free Fire no ano de 2026.",
+        "18/12/2026: a LOUD anuncia a saída de Hak, o reserva da equipe de Free Fire, encerrando o ciclo do jogador na organização.",
+        "28/12/2026: A LOUD anuncia a saída de Nickz da equipe de Free Fire, Foram muitos momentos compartilhados, desafios superados e conquistas construídas ao longo desse período."
+      ],
+      "achievements": [
+        "Campeã da Copa América 2020.",
+        "Vice-campeã do Free Fire World Series 2021 Singapore.",
+        "Campeã da LBFF 2022 Série A - Etapa 1.",
+        "Campeã da LBFF 2023 Série A - Etapa 1.",
+        "Campeã da Free Fire World Series Brazil 2026 Split 1.",
+        "Campeã do Free Fire Clash Masters Split 1 2026."
+      ],
+      "currentRoster": [
+        "Bzp10",
+        "GUAXA7",
+        "Trap"
+      ]
+    },
+    {
+      "id": "lol",
+      "label": "League of Legends",
+      "staff": [
+        "Tiobenlol (head coach)",
+        "Croc (assistant/strategic staff)"
+      ],
+      "status": "Ativa — disputa o ecossistema regional sul-americano em meio à transição do CBLOL para o modelo LTA.",
+      "results": [
+        {
+          "date": "27/03/2021",
+          "note": "Estreia da LOUD no topo do LoL brasileiro com campanha de playoffs.",
+          "event": "CBLOL 2021 Split 1",
+          "place": "5º-6º"
+        },
+        {
+          "date": "07/08/2021",
+          "note": "Primeiro ano serviu de base para a reconstrução campeã posterior.",
+          "event": "CBLOL 2021 Split 2",
+          "place": "5º-6º"
+        },
+        {
+          "date": "20/03/2022",
+          "note": "Semifase difícil antes da virada de chave histórica do segundo split.",
+          "event": "CBLOL 2022 Split 1",
+          "place": "7º"
+        },
+        {
+          "date": "03/09/2022",
+          "note": "Primeiro título de LoL da LOUD, com 3-0 sobre a paiN Gaming.",
+          "event": "CBLOL 2022 Split 2",
+          "place": "Campeã"
+        },
+        {
+          "date": "03/10/2022",
+          "note": "Primeira participação da LOUD em Worlds.",
+          "event": "World Championship 2022",
+          "place": "19º-20º"
+        },
+        {
+          "date": "15/04/2023",
+          "note": "Início da sequência de títulos consecutivos da organização.",
+          "event": "CBLOL 2023 Split 1",
+          "place": "Campeã"
+        },
+        {
+          "date": "06/05/2023",
+          "note": "Representação internacional no Mid-Season Invitational.",
+          "event": "MSI 2023",
+          "place": "10º-11º"
+        },
+        {
+          "date": "09/09/2023",
+          "note": "Terceiro troféu nacional da LOUD no LoL e novo passe para Worlds.",
+          "event": "CBLOL 2023 Split 2",
+          "place": "Campeã"
+        },
+        {
+          "date": "14/10/2023",
+          "note": "Segunda aparição consecutiva no mundial.",
+          "event": "World Championship 2023",
+          "place": "19º-20º"
+        },
+        {
+          "date": "20/04/2024",
+          "note": "Quarto título importante em sequência no LoL brasileiro.",
+          "event": "CBLOL 2024 Split 1",
+          "place": "Campeã"
+        },
+        {
+          "date": "04/05/2024",
+          "note": "Novo internacional, agora com a base campeã de 2024.",
+          "event": "MSI 2024",
+          "place": "11º-12º"
+        },
+        {
+          "date": "23/08/2024",
+          "note": "Fim da hegemonia absoluta, mas mantendo-se entre os protagonistas.",
+          "event": "CBLOL 2024 Split 2",
+          "place": "4º"
+        },
+        {
+          "date": "09/02/2025",
+          "note": "Transição para o novo ecossistema competitivo regional.",
+          "event": "LTA South 2025 Split 1",
+          "place": "3º"
+        },
+        {
+          "date": "01/03/2026",
+          "note": "Título mais recente do LoL da LOUD, com 3-0 sobre a RED Canids.",
+          "event": "CBLOL Cup 2026",
+          "place": "Campeã"
+        },
+        {
+          "date": "19/03/2026",
+          "note": "Participação internacional em 2026.",
+          "event": "First Stand 2026",
+          "place": "7º-8º"
+        },
+        {
+          "date": "25/05/2026",
+          "note": "Campanha instável após a nova reformulação do elenco.",
+          "event": "CBLOL 2026 Split 1",
+          "place": "5º"
+        },
+        {
+          "date": "03/10/2026",
+          "note": "A equipe da LOUD terminou em 3º lugar no CBLOL 2026 Split 2 após uma campanha de altos e baixos.",
+          "event": "CBLOL 2026 Split 2",
+          "place": "3º"
+        }
+      ],
+      "archiveUrl": "https://liquipedia.net/leagueoflegends/LOUD/Results",
+      "description": "A divisão de LoL transformou a LOUD em referência de franquia no Brasil, com uma sequência histórica de títulos no CBLOL.",
+      "marketWatch": "Até novembro de 2026, o que existe em fonte pública é basicamente janela já concluída: a LOUD já oficializou as últimas entradas e não apareceu rumor sólido extra que mereça ser tratado como provável reforço.",
+      "recentMoves": [
+        "19/12/2025: chegaram Xyno, Youngjae e Bull para a temporada 2026.",
+        "19/02/2026: Envy entrou no mid lane.",
+        "24/04/2026: uZent assumiu o suporte após a saída de RedBert.",
+        "16/06/2026: Sinatra, o mais novo jogador da LOUD, se junta a equipe para seguir no lugar de Youngjae para o 2º split do CBLOL.",
+        "01/07/2026: saídas confirmadas de Envy (mid) e Bull (ADC) da equipe.",
+        "10/07/2026: Chegada de Kaze, o novo mid laner da LOUD, para substituir Envy e Rabelo para o lugar do Bull.",
+        "05/11/2026: A LOUD oficializa a saída do head coach Raise, após uma campanha instável no CBLOL 2026 Split 2, encerrando o ciclo do treinador na organização.",
+        "02/12/2026: A LOUD anuncia a saída de Rabelo da equipe."
+      ],
+      "achievements": [
+        "Campeã do CBLOL 2022 Split 2.",
+        "Campeã do CBLOL 2023 Split 1.",
+        "Campeã do CBLOL 2023 Split 2.",
+        "Campeã do CBLOL 2024 Split 1.",
+        "Campeã da CBLOL Cup 2026."
+      ],
+      "currentRoster": [
+        "Xyno",
+        "Sinatra",
+        "Kaze",
+        "Ceo",
+        "uZent"
+      ]
+    },
+    {
+      "id": "valorant",
+      "label": "VALORANT",
+      "staff": [
+        "Romanilly (head coach)",
+        "Bati (assistant coach)",
+        "Wenty (manager)"
+      ],
+      "status": "Ativa — segue no circuito VCT Americas, mesmo após grande reformulação em 2025 e 2026.",
+      "results": [
+        {
+          "date": "27/03/2022",
+          "note": "Início avassalador do projeto comandado por saadhak e companhia.",
+          "event": "VCT 2022 Brazil Stage 1 Challengers",
+          "place": "Campeã"
+        },
+        {
+          "date": "24/04/2022",
+          "note": "Primeira final internacional da história da LOUD no VALORANT.",
+          "event": "Masters Reykjavík 2022",
+          "place": "2º"
+        },
+        {
+          "date": "26/06/2022",
+          "note": "A equipe confirmou domínio doméstico no primeiro ano.",
+          "event": "VCT 2022 Brazil Stage 2 Challengers",
+          "place": "Campeã"
+        },
+        {
+          "date": "12/07/2022",
+          "note": "Resultado abaixo do esperado antes da redenção no mundial.",
+          "event": "Masters Copenhagen 2022",
+          "place": "11º-12º"
+        },
+        {
+          "date": "18/09/2022",
+          "note": "Título mundial em Istambul, derrotando a OpTic por 3-1.",
+          "event": "VALORANT Champions 2022",
+          "place": "Campeã"
+        },
+        {
+          "date": "04/03/2023",
+          "note": "Final épica contra a Fnatic diante da torcida brasileira.",
+          "event": "VCT 2023 LOCK//IN São Paulo",
+          "place": "2º"
+        },
+        {
+          "date": "28/05/2023",
+          "note": "LOUD campeã da liga das Américas com 3-0 sobre a NRG.",
+          "event": "VCT 2023 Americas League",
+          "place": "Campeã"
+        },
+        {
+          "date": "18/06/2023",
+          "note": "Queda precoce no internacional do meio de temporada.",
+          "event": "Masters Tokyo 2023",
+          "place": "7º-8º"
+        },
+        {
+          "date": "25/08/2023",
+          "note": "A LOUD voltou ao top 3 do mundo um ano após o título.",
+          "event": "VALORANT Champions 2023",
+          "place": "3º"
+        },
+        {
+          "date": "03/03/2024",
+          "note": "Campanha forte na abertura da temporada internacional.",
+          "event": "VCT 2024 Americas Kickoff",
+          "place": "2º"
+        },
+        {
+          "date": "22/03/2024",
+          "note": "Melhor resultado internacional da LOUD em 2024.",
+          "event": "Masters Madrid 2024",
+          "place": "4º"
+        },
+        {
+          "date": "08/05/2024",
+          "note": "Temporada de oscilação e perda de fôlego competitivo.",
+          "event": "VCT 2024 Americas Stage 1",
+          "place": "5º-6º"
+        },
+        {
+          "date": "14/07/2024",
+          "note": "Ano abaixo do padrão histórico do projeto.",
+          "event": "VCT 2024 Americas Stage 2",
+          "place": "10º"
+        },
+        {
+          "date": "03/02/2025",
+          "note": "Reinício com nova base, mas sem vaga internacional.",
+          "event": "VCT 2025 Americas Kickoff",
+          "place": "5º-6º"
+        },
+        {
+          "date": "20/04/2025",
+          "note": "Campanha fraca que acelerou novas mudanças no roster.",
+          "event": "VCT 2025 Americas Stage 1",
+          "place": "11º-12º"
+        },
+        {
+          "date": "17/08/2025",
+          "note": "A LOUD terminou 2025 sem classificar para internacionais.",
+          "event": "VCT 2025 Americas Stage 2",
+          "place": "11º-12º"
+        },
+        {
+          "date": "31/01/2026",
+          "note": "Começo de 2026 ainda em processo de reconstrução.",
+          "event": "VCT 2026 Americas Kickoff",
+          "place": "12º"
+        },
+        {
+          "date": "16/05/2026",
+          "note": "Melhora relativa, mas ainda abaixo da elite continental.",
+          "event": "VCT 2026 Americas Stage 1",
+          "place": "7º"
+        },
+        {
+          "date": "01/06/2026",
+          "note": "A equipe ficou perto da vaga, mas caiu na fase final da classificatória.",
+          "event": "Esports World Cup 2026 Americas Qualifier",
+          "place": "4º"
+        },
+        {
+          "date": "06/09/2026",
+          "note": "A LOUD terminou 2026 com a clasificação para o Champions Shangai e top 2 no VCT Americas Stage 2.",
+          "event": "VCT 2026 Americas Stage 2",
+          "place": "2º"
+        },
+        {
+          "date": "09/10/2026",
+          "note": "A LOUD conquista o top 3 do Champions e está na final da Upper Bracket.",
+          "event": "Champions Shanghai 2026",
+          "place": "3º"
+        },
+        {
+          "date": "18/10/2026",
+          "note": "A LOUD conquista o Champions e consolida o Bi Campeonato Mundial de VALORANT, derrotando a Vitallity por 3-1 na final.",
+          "event": "Champions Shanghai 2026",
+          "place": "CAMPEÃ"
+        },
+        {
+          "date": "12/12/2026",
+          "note": "A LOUD terminou em 4º lugar no RedBull Home Ground 2026, após perder para a equipe da Fnatic, encerrando o ciclo do torneio para a organização.",
+          "event": "RedBull Home Ground 2026",
+          "place": "4º"
+        }
+      ],
+      "archiveUrl": "https://liquipedia.net/valorant/LOUD/Results",
+      "description": "A divisão mais internacionalmente vitoriosa da LOUD e um dos capítulos mais importantes da história do esporte eletrônico brasileiro.",
+      "marketWatch": "É a modalidade com mercado mais sensível da LOUD neste momento. Há sinais de janela ainda viva após a saída de Darker, mas, até novembro de 2026, a apuração pública não encontrou um novo nome fortemente confirmado além das entradas já oficializadas de Darker e erde. Este site não trata especulação fraca como fato.",
+      "recentMoves": [
+        "05/12/2025: Darker foi oficializado como flex.",
+        "04/03/2026: erde entrou no elenco principal.",
+        "01/04/2026: Bati chegou como assistant coach.",
+        "04/05/2026: pANcada encerrou o ciclo mais recente com a organização.",
+        "15/07/2026: Virtyy encerra ciclo no time e Tkzin entra por empréstimo no lugar como o novo duelista da equipe.",
+        "16/07/2026: Davih é oficializado como novo Iniciador da LOUD, substituindo Cauanzin no roster principal.",
+        "13/11/2026: A LOUD oficializa a saída de Darker após uma grande campanha no Champions Shanghai 2026, encerrando o ciclo do jogador na organização.",
+        "26/11/2026: A LOUD anunciou a saída de Lukxo e Erde da equipe de valorant, assim finalizando o ciclo de ambos na organização.",
+        "04/12/2026: Cortezia, Basic e Artzin entram no roster principal da LOUD, completando a reformulação do time de VALORANT para o ano de 2027.",
+        "12/12/2026: A LOUD encerra a sua participação no RedBull Home Ground em 4º lugar, após perder para a equipe da Fnatic, encerrando o ciclo do torneio para a organização."
+      ],
+      "achievements": [
+        "Campeã do VCT Brazil Stage 1 2022.",
+        "Vice do Masters Reykjavík 2022.",
+        "Campeã do VCT Brazil Stage 2 2022.",
+        "Campeã do VALORANT Champions 2022.",
+        "Vice do LOCK//IN São Paulo 2023.",
+        "Campeã do VCT Americas 2023.",
+        "3º lugar no VALORANT Champions 2023.",
+        "Vice do VCT Americas Stage 2 2026.",
+        "Campeão do Champions Shanghai 2026."
+      ],
+      "currentRoster": [
+        "Davih",
+        "Cortezia",
+        "Tkzin",
+        "Basic",
+        "Artzin"
+      ]
+    },
+    {
+      "id": "brawl-stars",
+      "label": "Brawl Stars",
+      "staff": [
+        "Trekking (assistant coach)",
+        "Acee (coach)"
+      ],
+      "status": "Ativa — projeto estreou em 2025 e já colocou a LOUD entre os nomes fortes da América do Sul.",
+      "results": [
+        {
+          "date": "22/02/2025",
+          "note": "Primeira final importante da LOUD no cenário.",
+          "event": "Brawl Stars Championship 2025: February SA Monthly Finals",
+          "place": "2º"
+        },
+        {
+          "date": "27/04/2025",
+          "note": "Primeiro grande título da organização no Brawl Stars.",
+          "event": "Brawl Stars Championship 2025: April SA Monthly Finals",
+          "place": "Campeã"
+        },
+        {
+          "date": "02/05/2025",
+          "note": "Troféu nacional relevante no circuito brasileiro.",
+          "event": "Copa Brasileira Brawl Stars Season 8",
+          "place": "Campeã"
+        },
+        {
+          "date": "21/06/2025",
+          "note": "A equipe confirmou consistência continental.",
+          "event": "Brawl Stars Championship 2025: June SA Monthly Finals",
+          "place": "Campeã"
+        },
+        {
+          "date": "19/07/2025",
+          "note": "LOUD seguiu em decisão atrás de decisão.",
+          "event": "Brawl Stars Championship 2025: July SA Monthly Finals",
+          "place": "2º"
+        },
+        {
+          "date": "28/07/2025",
+          "note": "Outro título doméstico no primeiro ano do projeto.",
+          "event": "Copa Brasileira Brawl Stars Season 10",
+          "place": "Campeã"
+        },
+        {
+          "date": "16/08/2025",
+          "note": "Último grande pódio continental antes do mundial.",
+          "event": "Brawl Stars Championship 2025: August SA Monthly Finals",
+          "place": "2º"
+        },
+        {
+          "date": "30/11/2025",
+          "note": "Participação mundial da LOUD logo na temporada inaugural da modalidade.",
+          "event": "Brawl Stars World Finals 2025",
+          "place": "5º-8º"
+        },
+        {
+          "date": "26/01/2026",
+          "note": "Título de abertura da temporada 2026.",
+          "event": "Brawl Stars Championship 2026: Pre-Season Invitational SA",
+          "place": "Campeã"
+        },
+        {
+          "date": "21/03/2026",
+          "note": "A LOUD continua entre as candidatas mais fortes da região.",
+          "event": "Brawl Stars Championship 2026: March SA Monthly Finals",
+          "place": "2º"
+        },
+        {
+          "date": "15/08/2026",
+          "note": "Mais um título continental para a LOUD em 2026 e vaga na LCQ para tentar disputar o mundial.",
+          "event": "Brawl Stars Championship 2026: August SA Monthly Finals",
+          "place": "Campeã"
+        }
+      ],
+      "archiveUrl": "https://liquipedia.net/brawlstars/LOUD/Results",
+      "description": "Frente competitiva recente e já extremamente relevante, com classificação para o World Finals logo no primeiro ano do projeto.",
+      "marketWatch": "O projeto está relativamente estável. Até a data da apuração, não há rumor público forte e recorrente de nova contratação; o cenário mais claro é a continuidade do trio competitivo com suporte técnico do Trekking.",
+      "recentMoves": [
+        "08/02/2025: aquisição da line da Calabresos.",
+        "11/12/2025: Role anunciou aposentadoria.",
+        "25/01/2026: Trekking passou a atuar como coach.",
+        "10/07/2026: Role de volta como coach da equipe de Brawl Stars.",
+        "21/12/2026: A LOUD anuncia a saída do KaioDog da Equipe de Brawl Stars. Foram quase dois anos vestindo o manto no Brawl Stars, conquistando títulos e levando a LOUD ao palco mundial.",
+        "23/12/2026: Role anunciou que não estaria mais competindo no brawl stars no ano de 2027, assim confirmando sua saída da LOUD."
+      ],
+      "achievements": [
+        "Vice da South America Monthly Finals de fevereiro de 2025.",
+        "Campeã da South America Monthly Finals de abril de 2025.",
+        "Campeã da CBBS Season 8.",
+        "Campeã da South America Monthly Finals de junho de 2025.",
+        "Campeã da CBBS Season 10.",
+        "Top 8 do Brawl Stars World Finals 2025.",
+        "Campeã do Pre-Season Invitational South America 2026."
+      ],
+      "currentRoster": [
+        "Edinho",
+        "FireCrow",
+        "Lipizin"
+      ]
+    },
+    {
+      "id": "rainbow-six",
+      "label": "Rainbow Six",
+      "staff": [
+        "GdNN1 (coach)",
+        "GU1LZ (manager)",
+        "Septe (manager)"
+      ],
+      "status": "Ativa — projeto iniciado em 2025 e ainda buscando estabilização no cenário sul-americano.",
+      "results": [
+        {
+          "date": "18/05/2025",
+          "note": "A primeira base do projeto ganhou visibilidade e prêmios individuais na fase de grupos.",
+          "event": "RE:L0:AD 2025",
+          "place": "campanha de estreia internacional"
+        },
+        {
+          "date": "23/11/2025",
+          "note": "Melhor resultado competitivo relevante do projeto até aqui.",
+          "event": "Copa Sul-Americana 2025",
+          "place": "3º"
+        },
+        {
+          "date": "04/12/2025",
+          "note": "Fechamento do primeiro ano competitivo no R6.",
+          "event": "South America League 2025 Regional Finals",
+          "place": "6º"
+        },
+        {
+          "date": "17/01/2026",
+          "note": "A LOUD bateu na trave por vaga no principal torneio do calendário.",
+          "event": "Six Invitational 2026: South America LCQ",
+          "place": "4º"
+        },
+        {
+          "date": "19/04/2026",
+          "note": "Projeto ainda em busca de estabilidade após novas trocas de lineup.",
+          "event": "South America League 2026 Kickoff",
+          "place": "9º"
+        },
+        {
+          "date": "20/12/2026",
+          "note": "A LOUD R6 conseguiu a classificação para o Closed Qualifier do Six Invitational 2027 depois de vencer a Vita Company.",
+          "event": "Six Invitational South America LCQ",
+          "place": "1º"
+        }
+      ],
+      "archiveUrl": "https://liquipedia.net/rainbowsix/LOUD",
+      "description": "Entrada recente da LOUD no R6, ainda em fase de consolidação, mas com várias mudanças de roster em pouco tempo.",
+      "marketWatch": "O R6 é uma das frentes mais mutáveis da LOUD. Mesmo assim, até novembro de 2026, o que aparece de forma pública e sólida são as mudanças já confirmadas em março; não surgiu, na apuração, um novo nome tratado amplamente como contratação iminente.",
+      "recentMoves": [
+        "24/03/2025: aquisição do roster da RazaH Company Academy.",
+        "21/08/2025: entrada de Flastry.",
+        "03/03/2026: saídas de Bassetto e peres.",
+        "20/03/2026: chegaram Gabu, resetz e Stemp."
+      ],
+      "achievements": [
+        "Top 3 da Copa Sul-Americana 2025.",
+        "6º lugar no South America League 2025 Regional Finals.",
+        "4º lugar no Six Invitational 2026 South America LCQ.",
+        "9º South America League 2026 - Kickoff",
+        "6º South America League 2026 - Stage 1",
+        "10º South America League 2026 - Stage 2",
+        "8º South America League 2026",
+        "8º Challenger League - 2026"
+      ],
+      "currentRoster": [
+        "live",
+        "Flastry",
+        "Gabu",
+        "resetz",
+        "Stemp"
+      ]
+    },
+    {
+      "id": "fortnite",
+      "label": "Fortnite",
+      "staff": [],
+      "status": "Ativa — retomada oficial em 2024, com foco em atletas de ponta do cenário brasileiro.",
+      "results": [
+        {
+          "date": "01/11/2020",
+          "note": "Primeira grande campanha da LOUD no Fortnite competitivo.",
+          "event": "FNCS Chapter 2 Season 4 Brasil",
+          "place": "3º"
+        },
+        {
+          "date": "03/07/2021",
+          "note": "Título importante no ciclo inicial da modalidade.",
+          "event": "Twitch Rivals: LATAM Showdown",
+          "place": "Campeã"
+        },
+        {
+          "date": "05/09/2021",
+          "note": "Um dos melhores resultados históricos da org no jogo.",
+          "event": "FNCS Chapter 2 Season 7 Brasil",
+          "place": "Vice"
+        },
+        {
+          "date": "31/10/2021",
+          "note": "A LOUD permaneceu entre os nomes relevantes do país.",
+          "event": "FNCS Chapter 2 Season 8 Brasil",
+          "place": "7º"
+        },
+        {
+          "date": "01/05/2022",
+          "note": "Vitória expressiva antes da primeira saída do cenário no fim de 2022.",
+          "event": "Twitch Rivals Zero Build Showdown LATAM",
+          "place": "Campeã"
+        },
+        {
+          "date": "14/08/2022",
+          "note": "Encerramento competitivo do primeiro ciclo da LOUD no jogo.",
+          "event": "FNCS Chapter 3 Season 3 Brasil",
+          "place": "5º"
+        },
+        {
+          "date": "28/07/2024",
+          "note": "Retorno muito forte após a reentrada oficial da organização.",
+          "event": "FNCS 2024 Major 3 Brasil",
+          "place": "Vice"
+        },
+        {
+          "date": "16/02/2025",
+          "note": "Diguera manteve a LOUD em topo regional.",
+          "event": "FNCS 2025 Major 1 Brasil",
+          "place": "Vice"
+        },
+        {
+          "date": "28/06/2025",
+          "note": "Mais um troféu relevante no circuito brasileiro.",
+          "event": "FNCS Divisional Cup Finals Week 2 Brasil",
+          "place": "Campeã"
+        },
+        {
+          "date": "20/12/2025",
+          "note": "mack e Diguera fecharam 2025 com título.",
+          "event": "Unreal Cup Brasil",
+          "place": "Campeã"
+        },
+        {
+          "date": "02/08/2026",
+          "note": "Título importante para elevar a organização ao topo do cenário.",
+          "event": "FNCS Major 2",
+          "place": "Campeã"
+        }
+      ],
+      "archiveUrl": "https://liquipedia.net/fortnite/LOUD",
+      "description": "Uma modalidade em ciclos: a LOUD entrou em 2020, saiu em 2022 e voltou em 2024 mirando a Esports World Cup e o alto nível competitivo brasileiro.",
+      "marketWatch": "A LOUD voltou a trabalhar com um núcleo menor. Na apuração pública não apareceram rumores fortes de segunda peça permanente para o projeto além do Diguera como faces mais visíveis do momento.",
+      "recentMoves": [
+        "13/06/2024: retorno oficial da LOUD ao Fortnite para a EWC.",
+        "10/02/2025: saídas de Night e Gabzera.",
+        "30/04/2026: mack entrou para a line atual.",
+        "16/11/2026: A LOUD se despede de Mack, que deixa a organização após uma campanha de sucesso no FNCS Major 2 de 2026."
+      ],
+      "achievements": [
+        "Campeã do Twitch Rivals LATAM Showdown 2021.",
+        "Vice da FNCS Chapter 2 Season 7 Brasil.",
+        "Campeã do Twitch Rivals Zero Build Showdown LATAM 2022.",
+        "Vice da FNCS 2024 Major 3 Brasil.",
+        "Vice da FNCS 2025 Major 1 Brasil.",
+        "Campeã da Unreal Cup Brazil 2025.",
+        "Campeã da FNCS Major 2 em 2026."
+      ],
+      "currentRoster": [
+        "Diguera"
+      ]
+    }
+  ]
+}
