@@ -356,6 +356,7 @@
       "highlight": "Integra o trio que levou a LOUD ao World Finals 2025 já na temporada de estreia.",
       "modalityId": "brawl-stars",
       "nationality": "Brasil",
+      "gridPosition": 1,
       "roleCategory": "player",
       "signaturePalette": [
         "#bef264",
@@ -373,6 +374,7 @@
       "highlight": "Uma das figuras-chave da campanha campeã do Pre-Season Invitational 2026.",
       "modalityId": "brawl-stars",
       "nationality": "Brasil",
+      "gridPosition": 2,
       "roleCategory": "player",
       "signaturePalette": [
         "#A3FF12",
@@ -390,6 +392,7 @@
       "highlight": "Devolta como Assistant Coach com a volta do Role ao time.",
       "modalityId": "brawl-stars",
       "nationality": "Argentina",
+      "gridPosition": 5,
       "roleCategory": "coach",
       "signaturePalette": [
         "#A3FF12",
@@ -407,6 +410,7 @@
       "highlight": "Representa o conteúdo do projeto Brawl Stars dentro da LOUD.",
       "modalityId": "brawl-stars",
       "nationality": "Brasil",
+      "gridPosition": 6,
       "roleCategory": "staff",
       "signaturePalette": [
         "#65a30d",
@@ -577,6 +581,7 @@
       "highlight": "",
       "modalityId": "brawl-stars",
       "nationality": "",
+      "gridPosition": 4,
       "roleCategory": "coach",
       "signaturePalette": [
         "#A3FF12",
