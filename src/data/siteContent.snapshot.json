@@ -101,6 +101,7 @@
       "highlight": "Promovido para a equipe principal e campeão da CBLOL Cup 2026.",
       "modalityId": "lol",
       "nationality": "Brasil",
+      "gridPosition": 1,
       "roleCategory": "player",
       "signaturePalette": [
         "#84cc16",
@@ -118,6 +119,7 @@
       "highlight": "Jovem promessa que chegou da Estral Esports para ser o novo dono da selva da LOUD na sequência da temporada 2026.",
       "modalityId": "lol",
       "nationality": "Brasil",
+      "gridPosition": 2,
       "roleCategory": "player",
       "signaturePalette": [
         "#A3FF12",
@@ -135,6 +137,7 @@
       "highlight": "Chega ao mid lane da LOUD para substituir Envy e reforçar a equipe para o 2º split do CBLOL 2026.",
       "modalityId": "lol",
       "nationality": "Argentina",
+      "gridPosition": 3,
       "roleCategory": "player",
       "signaturePalette": [
         "#65a30d",
@@ -152,6 +155,7 @@
       "highlight": "AD Carry que chega para subistituir Rabelo e reforçar a equipe no ano de 2027.",
       "modalityId": "lol",
       "nationality": "Argentina",
+      "gridPosition": 4,
       "roleCategory": "player",
       "signaturePalette": [
         "#bef264",
@@ -169,6 +173,7 @@
       "highlight": "Anunciado como novo suporte do elenco após a saída de RedBert.",
       "modalityId": "lol",
       "nationality": "Brasil",
+      "gridPosition": 5,
       "roleCategory": "player",
       "signaturePalette": [
         "#A3FF12",
@@ -186,6 +191,7 @@
       "highlight": "O novo Head Coach da equipe, que assume o lugar de Raise e passa a comandar a equipe.",
       "modalityId": "lol",
       "nationality": "Brasil",
+      "gridPosition": 6,
       "roleCategory": "coach",
       "signaturePalette": [
         "#A3FF12",
@@ -203,6 +209,7 @@
       "highlight": "4x Campeão pela LOUD como jogador e o novo Assistant Coach da equipe, que assume o lugar do Sephis e passa a comandar a equipe.",
       "modalityId": "lol",
       "nationality": "Coréia do Sul",
+      "gridPosition": 7,
       "roleCategory": "coach",
       "signaturePalette": [
         "#84cc16",
@@ -215,11 +222,12 @@
       "role": "Initiator",
       "joinDate": "16/07/2026",
       "modality": "VALORANT",
-      "nickname": "davih",
+      "nickname": "Davih",
       "realName": "Davi Cruz",
       "highlight": "Campeão do Champions Shanghai 2026 e Iniciador da equipe.",
       "modalityId": "valorant",
       "nationality": "Portugal",
+      "gridPosition": 5,
       "roleCategory": "player",
       "signaturePalette": [
         "#A3FF12",
@@ -237,6 +245,7 @@
       "highlight": "Cortezia chega a equipe e assume o papel de Sentinela após a saída de Lukxo.",
       "modalityId": "valorant",
       "nationality": "Brasil",
+      "gridPosition": 4,
       "roleCategory": "player",
       "signaturePalette": [
         "#65a30d",
@@ -254,6 +263,7 @@
       "highlight": "Campeão do Champions Shanghai 2026 e Duelista da equipe.",
       "modalityId": "valorant",
       "nationality": "Brasil",
+      "gridPosition": 3,
       "roleCategory": "player",
       "signaturePalette": [
         "#bef264",
@@ -271,6 +281,7 @@
       "highlight": "Basic chega a equipe para o lugar de Darker e se torna o novo Flex da equipe.",
       "modalityId": "valorant",
       "nationality": "Brasil",
+      "gridPosition": 2,
       "roleCategory": "player",
       "signaturePalette": [
         "#A3FF12",
@@ -288,6 +299,7 @@
       "highlight": "Artzin chega a equipe e assume o papel de IGL após a saída de Erde.",
       "modalityId": "valorant",
       "nationality": "Brasil",
+      "gridPosition": 1,
       "roleCategory": "player",
       "signaturePalette": [
         "#A3FF12",
@@ -305,6 +317,7 @@
       "highlight": "Campeão do Champions Shanghai 2026 e Head Coach da equipe.",
       "modalityId": "valorant",
       "nationality": "Argentina",
+      "gridPosition": 6,
       "roleCategory": "coach",
       "signaturePalette": [
         "#84cc16",
@@ -322,6 +335,7 @@
       "highlight": "Campeão do Champions Shanghai 2026 e Assistant Coach da equipe.",
       "modalityId": "valorant",
       "nationality": "Portugal",
+      "gridPosition": 7,
       "roleCategory": "coach",
       "signaturePalette": [
         "#A3FF12",
@@ -339,6 +353,7 @@
       "highlight": "Gestor responsável pela operação diária do time desde dezembro de 2024.",
       "modalityId": "valorant",
       "nationality": "Brasil",
+      "gridPosition": 8,
       "roleCategory": "staff",
       "signaturePalette": [
         "#65a30d",
