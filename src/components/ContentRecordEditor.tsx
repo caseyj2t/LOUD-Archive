@@ -33,7 +33,7 @@ function Field({
   required = false,
 }: {
   label: string;
-  value: string;
+  value: string | number;
   onChange: (value: string) => void;
   type?: string;
   help?: string;
@@ -46,6 +46,8 @@ function Field({
       <input
         className={`${fieldClass} ${type === "color" ? "h-12 cursor-pointer p-1" : ""}`}
         type={type}
+        min={type === "number" ? 1 : undefined}
+        step={type === "number" ? 1 : undefined}
         value={value}
         readOnly={readOnly}
         required={required}
@@ -324,6 +326,16 @@ function PlayerEditor({
             <option value="staff">Staff</option>
           </select>
         </label>
+        <Field
+          label="Posição no grid"
+          type="number"
+          value={item.gridPosition ?? ""}
+          help="Número menor aparece primeiro na modalidade. Deixe vazio para manter a ordem atual."
+          onChange={(value) => {
+            const gridPosition = value === "" ? undefined : Number(value);
+            onChange({ ...item, gridPosition });
+          }}
+        />
         <Field label="Na LOUD desde" value={item.joinDate} onChange={(joinDate) => onChange({ ...item, joinDate })} />
         <label className="block space-y-2 text-sm font-semibold">
           Modalidade

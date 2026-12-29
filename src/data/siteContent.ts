@@ -89,6 +89,7 @@ export function isPlayer(value: unknown): value is Player {
     typeof item.flag === "string" &&
     typeof item.role === "string" &&
     (item.roleCategory === "player" || item.roleCategory === "coach" || item.roleCategory === "staff") &&
+    (item.gridPosition === undefined || (typeof item.gridPosition === "number" && Number.isInteger(item.gridPosition) && item.gridPosition >= 1)) &&
     typeof item.joinDate === "string" &&
     typeof item.modality === "string" &&
     typeof item.modalityId === "string" &&

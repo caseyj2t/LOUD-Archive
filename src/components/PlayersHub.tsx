@@ -288,6 +288,9 @@ export default function PlayersHub({
       list.push(player);
       map.set(player.modality, list);
     }
+    for (const list of map.values()) {
+      list.sort((a, b) => (a.gridPosition ?? Number.MAX_SAFE_INTEGER) - (b.gridPosition ?? Number.MAX_SAFE_INTEGER));
+    }
     return Array.from(map.entries());
   }, [filtered]);
 

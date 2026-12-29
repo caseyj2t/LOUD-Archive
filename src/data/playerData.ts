@@ -6,6 +6,7 @@ export type Player = {
   flag: string;
   role: string;
   roleCategory: "player" | "coach" | "staff";
+  gridPosition?: number;
   joinDate: string;
   modality: string;
   modalityId: string;
