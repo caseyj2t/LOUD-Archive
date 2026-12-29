@@ -173,8 +173,8 @@ export const loudGames: GameData[] = [
     description:
       "Modalidade fundadora da história competitiva da LOUD e uma das maiores responsáveis pelo crescimento da marca no Brasil.",
     status: "Ativa — equipe joga sob a nomenclatura LOUD Snickers em 2026 por motivo de patrocínio.",
-    currentRoster: ["Bzp10", "GUAXA7", "-", "Nickz7", "Trap"],
-    staff: ["JOKER (coach) ", "Jhan (assistant coach)"],
+    currentRoster: ["Bzp", "Guaxa", "Trap"],
+    staff: ["Joker (coach) ", "Jhan (assistant coach)"],
     achievements: [
       "Campeã da Copa América 2020.",
       "Vice-campeã do Free Fire World Series 2021 Singapore.",
@@ -641,8 +641,8 @@ export const loudGames: GameData[] = [
     description:
       "Frente competitiva recente e já extremamente relevante, com classificação para o World Finals logo no primeiro ano do projeto.",
     status: "Ativa — projeto estreou em 2025 e já colocou a LOUD entre os nomes fortes da América do Sul.",
-    currentRoster: ["Edinho", "FireCrow", "KaioDog"],
-    staff: ["Trekking (assistant coach)", "Role (coach)"],
+    currentRoster: ["Edinho", "FireCrow", "Lipizin"],
+    staff: ["Trekking (assistant coach)", "Acee (coach)"],
     achievements: [
       "Vice da South America Monthly Finals de fevereiro de 2025.",
       "Campeã da South America Monthly Finals de abril de 2025.",

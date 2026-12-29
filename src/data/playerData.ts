@@ -503,20 +503,6 @@ export const players: Player[] = [
     highlight: "Eleito melhor jogador de Fortnite do Brasil em 2023; rosto da volta da LOUD ao jogo.",
     signaturePalette: palette(5),
   },
-  {
-    id: "fn-",
-    nickname: "",
-    realName: "Pro Player",
-    nationality: "Brasil",
-    flag: "BR",
-    role: "Pro Player",
-    roleCategory: "player",
-    joinDate: "-",
-    modality: "Fortnite",
-    modalityId: "fortnite",
-    highlight: ".",
-    signaturePalette: palette(0),
-  },
 ];
 
 export const playerModalities = [
