@@ -32,6 +32,12 @@ O LOUD Archive funciona como um arquivo digital de consulta sobre a LOUD. Seu ob
 
 O conteúdo editorial pode ser mantido no Supabase pelo painel administrativo; os dados incluídos no código servem como conteúdo inicial e contingência quando a integração não está configurada. O projeto não é um sistema de apostas, compra de ingressos, votação ou cadastro público de usuários.
 
+### Sincronização automática com o GitHub
+
+Ao publicar conteúdo pelo painel, o site salva primeiro no Supabase e depois atualiza `src/data/siteContent.snapshot.json` por meio da Edge Function `sync-site-content-to-github`. A alteração gera um commit na branch `main` do repositório `caseyj2t/LOUD-Archive`; se o snapshot já estiver igual, nenhum commit repetido é criado. Esse snapshot também vira a contingência local usada pelo build do site.
+
+Para habilitar a integração, crie um token do GitHub com permissão de leitura e escrita em **Contents** apenas no repositório `caseyj2t/LOUD-Archive` e cadastre-o como o secret `GITHUB_CONTENT_SYNC_TOKEN` nos secrets de Edge Functions do projeto Supabase. Não coloque esse token em `.env`, no navegador ou no código-fonte. Depois, implante a função com `supabase functions deploy sync-site-content-to-github --project-ref <SUPABASE_PROJECT_REF>` e mantenha a verificação JWT ativa. O conteúdo continuará sendo publicado no Supabase mesmo se a etapa do commit falhar; o painel exibirá essa falha para que possa ser corrigida.
+
 ## Funcionalidades
 
 - Página inicial com visão geral e dados rápidos sobre a organização.

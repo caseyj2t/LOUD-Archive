@@ -57,3 +57,15 @@ export async function saveSiteContent(content: SiteContent): Promise<void> {
 
   if (error) throw error;
 }
+
+export async function syncPublishedContentToGitHub(): Promise<{ committed: boolean; commitUrl?: string }> {
+  if (!supabase) throw new Error("Configure o Supabase antes de sincronizar o GitHub.");
+
+  const { data, error } = await supabase.functions.invoke<{ committed: boolean; commitUrl?: string }>(
+    "sync-site-content-to-github",
+    { body: {} }
+  );
+  if (error) throw error;
+  if (!data) throw new Error("O GitHub não retornou o resultado do commit.");
+  return data;
+}

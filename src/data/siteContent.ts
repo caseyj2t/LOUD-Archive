@@ -1,5 +1,6 @@
 import { loudGames, organizationMilestones, type GameData } from "./loudData";
 import { players, type Player } from "./playerData";
+import siteContentSnapshot from "./siteContent.snapshot.json";
 
 export type TimelineItem = {
   id: string;
@@ -18,7 +19,7 @@ export type ContentSection = keyof SiteContent;
 export type ContentItem = GameData | Player | TimelineItem;
 
 export function createDefaultContent(): SiteContent {
-  return {
+  const sourceContent: SiteContent = {
     modalities: loudGames.map((item) => ({
       ...item,
       currentRoster: [...item.currentRoster],
@@ -33,6 +34,12 @@ export function createDefaultContent(): SiteContent {
       id: `timeline-${item.year}-${index + 1}`,
     })),
   };
+
+  if (isSiteContent(siteContentSnapshot)) {
+    return JSON.parse(JSON.stringify(siteContentSnapshot)) as SiteContent;
+  }
+
+  return sourceContent;
 }
 
 export function isSiteContent(value: unknown): value is SiteContent {

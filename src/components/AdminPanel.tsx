@@ -15,7 +15,7 @@ import {
   type ContentSection,
   type SiteContent,
 } from "../data/siteContent";
-import { fetchAdminContent, saveSiteContent } from "../lib/contentService";
+import { fetchAdminContent, saveSiteContent, syncPublishedContentToGitHub } from "../lib/contentService";
 import { isSupabaseConfigured, supabase, supabaseConfigurationError } from "../lib/supabase";
 
 const sectionLabels: Record<ContentSection, string> = {
@@ -423,7 +423,13 @@ export default function AdminPanel() {
       if (!isSiteContent(content)) throw new Error("O conteúdo possui dados inválidos.");
       await saveSiteContent(content);
       setHasRemoteContent(true);
-      setNotice("Conteúdo publicado com sucesso.");
+      try {
+        const sync = await syncPublishedContentToGitHub();
+        setNotice(sync.committed ? "Conteúdo publicado e commit criado no GitHub." : "Conteúdo publicado. O snapshot no GitHub já estava atualizado.");
+      } catch (syncError) {
+        const reason = syncError instanceof Error ? syncError.message : "Falha desconhecida na sincronização.";
+        throw new Error(`Conteúdo publicado no site, mas não foi possível criar o commit automático: ${reason}`);
+      }
     } catch (error) {
       console.error("Falha ao publicar conteúdo administrativo.", error);
       setErrorMessage(error instanceof Error ? error.message : "Não foi possível publicar as alterações.");
