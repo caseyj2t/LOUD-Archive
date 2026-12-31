@@ -444,7 +444,7 @@ export default function App() {
                   {["Home of Champions", "Make it LOUDer", "Follow the noise", "Faz o L", "Casa dos Campeões", "#goLOUD"].map((phrase) => (
                     <span className="loud-marquee-item" key={phrase}>
                       {phrase}
-                      <span className="loud-marquee-star" aria-hidden="true">✳</span>
+                      <img className="loud-marquee-logo" src="/loudgg.jpg" alt="" />
                     </span>
                   ))}
                 </div>
