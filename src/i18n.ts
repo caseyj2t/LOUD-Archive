@@ -1,6 +1,7 @@
 export type Language = "pt" | "en" | "es";
 
 const translations: Record<string, Partial<Record<Language, string>>> = {
+  "Lema da LOUD": { en: "LOUD slogans", es: "Lemas de LOUD" },
   "Casa dos Campeões": { en: "Home of Champions", es: "Casa de los Campeones" },
   "Visão geral": { en: "Overview", es: "Resumen" },
   "Linha do tempo": { en: "Timeline", es: "Línea de tiempo" },

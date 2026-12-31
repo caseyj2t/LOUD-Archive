@@ -435,6 +435,24 @@ export default function App() {
           </div>
         </section>
 
+        <section className="loud-marquee border-b border-white/10 bg-[#0d0d0f] py-5 sm:py-6" aria-label={t("Lema da LOUD")}>
+          <p className="sr-only">Home of Champions · Make it LOUDer · Follow the noise · Faz o L · Casa dos Campeões · #goLOUD</p>
+          <div className="loud-marquee-viewport" aria-hidden="true">
+            <div className="loud-marquee-track">
+              {[0, 1].map((copy) => (
+                <div className="loud-marquee-group" key={copy}>
+                  {["Home of Champions", "Make it LOUDer", "Follow the noise", "Faz o L", "Casa dos Campeões", "#goLOUD"].map((phrase) => (
+                    <span className="loud-marquee-item" key={phrase}>
+                      {phrase}
+                      <span className="loud-marquee-star" aria-hidden="true">✳</span>
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="border-b border-white/10 bg-black/30 py-10">
           <div className="mx-auto grid max-w-7xl gap-4 px-4 sm:px-6 md:grid-cols-2 xl:grid-cols-4 xl:px-8">
             {quickFacts.map((fact) => (
