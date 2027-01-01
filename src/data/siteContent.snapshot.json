@@ -65,7 +65,7 @@
       "highlight": "Responsável pela estratégia e preparo competitivo do projeto 2026.",
       "modalityId": "free-fire",
       "nationality": "Brasil",
-      "gridPosition": 4,
+      "gridPosition": 5,
       "roleCategory": "coach",
       "signaturePalette": [
         "#A3FF12",
@@ -83,7 +83,7 @@
       "highlight": "Analista recém-contratado responsável por métricas, VODs e performance da equipe de Free Fire.",
       "modalityId": "free-fire",
       "nationality": "Brasil",
-      "gridPosition": 5,
+      "gridPosition": 6,
       "roleCategory": "coach",
       "signaturePalette": [
         "#A3FF12",
@@ -615,6 +615,24 @@
       "modalityId": "brawl-stars",
       "nationality": "Brasil",
       "gridPosition": 3,
+      "roleCategory": "player",
+      "signaturePalette": [
+        "#A3FF12",
+        "#0a3a05"
+      ]
+    },
+    {
+      "id": "ff-kauanxp",
+      "flag": "BR",
+      "role": "Jogador",
+      "joinDate": "",
+      "modality": "Free Fire",
+      "nickname": "Kauan XP",
+      "realName": "",
+      "highlight": "",
+      "modalityId": "free-fire",
+      "nationality": "Brasil",
+      "gridPosition": 4,
       "roleCategory": "player",
       "signaturePalette": [
         "#A3FF12",
